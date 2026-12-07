@@ -319,7 +319,6 @@
 <div class="wrap">
   <header>
     <h1>共同项目配置实验</h1>
-    <span class="status-pill" id="feishu-badge">本地记录模式</span>
   </header>
 
   <!-- 1. Card Selector -->
@@ -338,7 +337,7 @@
       <span id="pos-tag" style="color:var(--accent);font-weight:600;">边界 / 前沿</span>
     </div>
     <div class="stage-wrap">
-      <svg id="plot" viewBox="0 0 340 290" aria-label="可行集交互示意图"></svg>
+      <svg id="plot" viewBox="0 0 360 330" aria-label="可行集交互示意图"></svg>
     </div>
     <div class="plot-tools">
       <label><input type="checkbox" id="snap-frontier"> 仅吸附右上方前沿</label>
@@ -393,23 +392,14 @@
     <div class="toast" id="toast"></div>
   </section>
 
-  <!-- 4. Local History & Researcher Feishu Webhook Settings -->
+  <!-- 4. Local History & Export -->
   <details class="admin-box">
-    <summary>本机记录与实验员设置（飞书 Webhook / 导出 CSV）</summary>
-    <div style="margin-top:10px;">
-      <div class="field">
-        <label for="webhook-input">飞书多维表格 Webhook 地址</label>
-        <input id="webhook-input" type="url" placeholder="https://www.feishu.cn/flow/api/trigger-webhook/...">
-      </div>
-      <p class="hint">配置后，每次提交将自动写入飞书多维表格，同时在本机保留备份。也可在网址后加 <code>?webhook=你的地址</code> 分发给学生，打开即自动生效。</p>
-      <div class="btn-row">
-        <button type="button" class="sm-btn" id="save-webhook">保存 Webhook</button>
-        <button type="button" class="sm-btn" id="export-csv">导出本机 CSV</button>
-        <button type="button" class="sm-btn" id="copy-all">复制全部记录</button>
-        <button type="button" class="sm-btn" id="clear-hist" style="color:var(--danger);">清空本机记录</button>
-      </div>
+    <summary>已提交记录（<span id="hist-count">0</span> 条｜导出 CSV / 复制）</summary>
+    <div class="btn-row">
+      <button type="button" class="sm-btn" id="export-csv">导出 CSV</button>
+      <button type="button" class="sm-btn" id="copy-all">复制全部记录</button>
+      <button type="button" class="sm-btn" id="clear-hist" style="color:var(--danger);">清空本机记录</button>
     </div>
-    <div style="margin-top:12px;font-weight:600;color:var(--muted);">本机已保存记录（<span id="hist-count">0</span> 条）</div>
     <div class="history-list" id="history-list"></div>
   </details>
 </div>
@@ -579,20 +569,13 @@ function weightsToState(weights, task, pf) {
 // ==================== 状态管理 ====================
 const LS_HIST = "coop_exp_history_v2";
 const LS_META = "coop_exp_meta_v2";
-const LS_HOOK = "coop_exp_webhook_v1";
 
 let currentIdx = 0;
 let agreed = true;
 let curState = null;
 
-function getWebhookUrl() {
-  const saved = localStorage.getItem(LS_HOOK);
-  return (saved !== null && saved.trim() !== "") ? saved.trim() : DEFAULT_FEISHU_WEBHOOK;
-}
-
 function initFromQueryAndStorage() {
   const params = new URLSearchParams(location.search);
-  if (params.get("webhook")) localStorage.setItem(LS_HOOK, params.get("webhook").trim());
   if (params.get("card")) {
     const idx = TASKS.findIndex(t => t.card.toLowerCase() === params.get("card").toLowerCase());
     if (idx >= 0) currentIdx = idx;
@@ -603,9 +586,6 @@ function initFromQueryAndStorage() {
   if (meta.gid) document.getElementById("gid").value = meta.gid;
   if (meta.role) document.getElementById("role").value = meta.role;
   if (meta.roundNo) document.getElementById("round-no").value = meta.roundNo;
-
-  document.getElementById("webhook-input").value = getWebhookUrl();
-  updateWebhookBadge();
 }
 
 function saveMeta() {
@@ -618,24 +598,17 @@ function saveMeta() {
   }));
 }
 
-function updateWebhookBadge() {
-  const hook = getWebhookUrl();
-  const el = document.getElementById("feishu-badge");
-  if (hook) { el.textContent = "飞书同步已连接"; el.classList.remove("warn"); }
-  else { el.textContent = "本地记录模式"; el.classList.add("warn"); }
-}
-
-// ==================== 浮动非方格映射（无坐标轴、无虚线方格框） ====================
-const SVG_W = 340, SVG_H = 290;
+// ==================== 放大版浮动非方格映射（无坐标轴、无虚线方格框） ====================
+const SVG_W = 360, SVG_H = 330;
 
 function getPlotTransform(task) {
   const [ax, ay] = task.aspect || [1.25, 0.95];
-  // Polygon floats cleanly in upper-right region away from bottom-left detached compass
-  const maxW = 215, maxH = 185;
+  // Maximized clickable polygon area (302 x 236) above the detached bottom-left compass
+  const maxW = 302, maxH = 236;
   const sc = Math.min(maxW / ax, maxH / ay);
   const W = ax * sc, H = ay * sc;
-  const ox = 86 + (maxW - W) / 2;
-  const oy = 32 + (maxH - H) / 2;
+  const ox = 30 + (maxW - W) / 2;
+  const oy = 22 + (maxH - H) / 2;
   return {
     sx: x => ox + x * W,
     sy: y => oy + (1 - y) * H,
@@ -684,11 +657,11 @@ function renderPlot() {
         <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309"/>
       </marker>
     </defs>
-    <!-- Detached compact direction compass (NOT attached to the polygon, NO coordinate frame) -->
-    <line x1="26" y1="262" x2="86" y2="262" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
-    <text x="26" y="278" font-size="11.5" font-weight="700" fill="#1d4ed8">玩家 1 更好 →</text>
-    <line x1="26" y1="262" x2="26" y2="204" stroke="#b45309" stroke-width="2" marker-end="url(#arr2)"/>
-    <text x="15" y="262" font-size="11.5" font-weight="700" fill="#b45309" transform="rotate(-90 15 262)">玩家 2 更好 →</text>
+    <!-- Detached compact direction compass tucked cleanly in bottom-left strip -->
+    <line x1="22" y1="312" x2="78" y2="312" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
+    <text x="86" y="316" font-size="11.5" font-weight="700" fill="#1d4ed8">玩家 1 更好</text>
+    <line x1="22" y1="312" x2="22" y2="274" stroke="#b45309" stroke-width="2" marker-end="url(#arr2)"/>
+    <text x="31" y="286" font-size="11.5" font-weight="700" fill="#b45309">玩家 2 更好</text>
   `;
 
   if (hull.length >= 3) {
@@ -904,9 +877,8 @@ document.getElementById("submit-btn").addEventListener("click", async () => {
   btn.disabled = true;
   btn.textContent = "正在提交…";
 
-  const hook = getWebhookUrl();
-  let statusTxt = "仅存本机";
-  if (hook) statusTxt = await sendToFeishu(hook, payload);
+  let statusTxt = "已保存";
+  if (DEFAULT_FEISHU_WEBHOOK) statusTxt = await sendToFeishu(DEFAULT_FEISHU_WEBHOOK, payload);
   payload.feishu_status = statusTxt;
 
   const hist = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
@@ -919,13 +891,7 @@ document.getElementById("submit-btn").addEventListener("click", async () => {
 
   btn.disabled = false;
   btn.textContent = "提交本轮最终决定";
-  showToast(`已提交 ${task.card}（${decText}）· 状态：${statusTxt}`, false);
-});
-
-document.getElementById("save-webhook").addEventListener("click", () => {
-  localStorage.setItem(LS_HOOK, document.getElementById("webhook-input").value.trim());
-  updateWebhookBadge();
-  showToast("飞书 Webhook 设置已保存。", false);
+  showToast(`已提交 ${task.card}（${decText}）`, false);
 });
 
 document.getElementById("export-csv").addEventListener("click", () => {
