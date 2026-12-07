@@ -417,15 +417,17 @@
 <script>
 const DEFAULT_FEISHU_WEBHOOK = "";
 
-// 首批 7 张 2 人任务卡（与打印版 K01–K07 及各自自然非方格纵横比严格一致）
+// 定稿 9 张 2 人任务卡（与打印版 K01–K09 及各自自然非方格纵横比严格一致）
 const TASKS = [
-  { card: "K01", code: "2P-SYM",       aspect: [1.28, 0.92], pts: [{l:"A",x:1.0,y:0.0},{l:"B",x:0.0,y:1.0}] },
-  { card: "K02", code: "3P-SLANT-75",  aspect: [1.32, 0.96], pts: [{l:"A",x:0.0,y:0.75},{l:"B",x:0.0,y:1.0},{l:"C",x:1.0,y:0.0}] },
-  { card: "K03", code: "3P-CAP-25",    aspect: [0.94, 1.24], pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.25}] },
-  { card: "K04", code: "3P-KINK-85",   aspect: [1.30, 0.94], pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5}] },
-  { card: "K05", code: "4P-SURG-50",   aspect: [1.38, 0.96], pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.5},{l:"D",x:0.0,y:1.0}] },
-  { card: "K06", code: "4P-KINK-85",   aspect: [0.96, 1.20], pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5},{l:"D",x:0.0,y:1.0}] },
-  { card: "K07", code: "4P-TILT-Para", aspect: [1.34, 0.92], pts: [{l:"A",x:0.2,y:0.0},{l:"B",x:1.0,y:0.3},{l:"C",x:0.8,y:1.0},{l:"D",x:0.0,y:0.7}] }
+  { card: "K01", code: "2P-SYM",         aspect: [1.35, 0.92], pts: [{l:"A",x:1.0,y:0.0},{l:"B",x:0.0,y:1.0}] },
+  { card: "K02", code: "3P-SLANT-75",    aspect: [1.32, 0.96], pts: [{l:"A",x:0.0,y:0.75},{l:"B",x:0.0,y:1.0},{l:"C",x:1.0,y:0.0}] },
+  { card: "K03", code: "3P-CAP-25",      aspect: [0.94, 1.22], pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.25}] },
+  { card: "K04", code: "3P-CAP-60",      aspect: [1.36, 0.94], pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.60}] },
+  { card: "K05", code: "3P-KINK-85",     aspect: [1.30, 0.94], pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5}] },
+  { card: "K06", code: "3P-GEB-3362",    aspect: [2.00, 1.00], pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:0.5,y:1.0},{l:"C",x:1.0,y:2/3}] },
+  { card: "K07", code: "3P-SLIVER-4WAY", aspect: [1.60, 0.95], pts: [{l:"A",x:0.0,y:0.7},{l:"B",x:0.2,y:1.0},{l:"C",x:1.0,y:0.3}] },
+  { card: "K08", code: "4P-SURG-50",     aspect: [1.38, 0.96], pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.5},{l:"D",x:0.0,y:1.0}] },
+  { card: "K09", code: "4P-KINK-85",     aspect: [0.96, 1.18], pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5},{l:"D",x:0.0,y:1.0}] }
 ];
 
 function cross(o, a, b) { return (a.x - o.x)*(b.y - o.y) - (a.y - o.y)*(b.x - o.x); }
