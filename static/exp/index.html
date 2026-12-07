@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>共同项目配置实验｜格式三交互辅助</title>
+<title>共同项目配置实验</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -131,40 +131,39 @@
     gap: 5px;
     cursor: pointer;
   }
-  .weights-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .weight-box {
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 10px;
-    background: #f8fafc;
+  .weights-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 7px;
+    margin-top: 10px;
   }
-  .weight-box.nonzero {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .weight-top {
+  .weight-row {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 12px;
+    background: #f8fafc;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12.5px;
+    gap: 10px;
+  }
+  .weight-row.nonzero {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .weight-lbl {
+    font-size: 14px;
     font-weight: 700;
   }
   .weight-input-row {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
+    width: 110px;
   }
   .weight-input-row input {
     width: 100%;
-    padding: 5px 6px;
+    padding: 5px 8px;
     font-size: 16px;
     font-weight: 700;
     text-align: center;
@@ -196,7 +195,7 @@
     border: 1.5px solid var(--border);
     background: #fff;
     color: var(--ink);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -319,7 +318,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>共同项目配置实验（格式三）</h1>
+    <h1>共同项目配置实验</h1>
     <span class="status-pill" id="feishu-badge">本地记录模式</span>
   </header>
 
@@ -332,55 +331,59 @@
     <div class="card-strip" id="card-strip"></div>
   </section>
 
-  <!-- 2. Interactive Format 3 Graph -->
+  <!-- 2. Interactive Floating Geometry Plot (NO attached axes, NO square frame) -->
   <section class="card">
     <div class="section-label">
-      <span>2. 点击或拖动图内任意位置查看比例</span>
+      <span>2. 点击或拖动图形内任意位置查看比例</span>
       <span id="pos-tag" style="color:var(--accent);font-weight:600;">边界 / 前沿</span>
     </div>
     <div class="stage-wrap">
-      <svg id="plot" viewBox="0 0 340 310" aria-label="可行集交互示意图"></svg>
+      <svg id="plot" viewBox="0 0 340 290" aria-label="可行集交互示意图"></svg>
     </div>
     <div class="plot-tools">
       <label><input type="checkbox" id="snap-frontier"> 仅吸附右上方前沿</label>
       <label><input type="checkbox" id="step5"> 5% 步长对齐</label>
     </div>
 
-    <div class="weights-grid" id="weights-grid"></div>
+    <div class="weights-list" id="weights-list"></div>
     <div class="sum-line">
       <span>当前比例合计：<span id="sum-val" class="sum-ok">100%</span></span>
-      <span class="hint" style="margin:0;">可直接点击图或手动微调数字</span>
+      <span class="hint" style="margin:0;">可点选图形或直接修改数字</span>
     </div>
 
     <div class="agree-toggle">
-      <button type="button" class="mode-btn active-ok" id="btn-agree">✓ 达成一致（按上方比例）</button>
-      <button type="button" class="mode-btn" id="btn-noagree">✕ 未达成一致（不投入）</button>
+      <button type="button" class="mode-btn active-ok" id="btn-agree">✓ 达成一致</button>
+      <button type="button" class="mode-btn" id="btn-noagree">✕ 未达成一致</button>
     </div>
   </section>
 
-  <!-- 3. Participant Info & Submit -->
+  <!-- 3. Student Info & Submit (Name + Student ID, NO Participant ID) -->
   <section class="card">
     <div class="section-label">
       <span>3. 填写信息并提交本轮最终决定</span>
-      <span style="font-weight:400;">编号/组别会自动记住</span>
+      <span style="font-weight:400;">姓名与学号会自动记住</span>
     </div>
     <div class="form-grid">
       <div class="field">
-        <label for="pid">参与者编号 *</label>
-        <input id="pid" type="text" placeholder="如 P01 或 101" autocomplete="off">
+        <label for="sname">姓名 *</label>
+        <input id="sname" type="text" placeholder="请填写姓名" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="sid">学号 *</label>
+        <input id="sid" type="text" placeholder="请填写学号" autocomplete="off">
       </div>
       <div class="field">
         <label for="gid">组别 *</label>
-        <input id="gid" type="text" placeholder="如 G01 或 第1组" autocomplete="off">
+        <input id="gid" type="text" placeholder="如 第1组" autocomplete="off">
       </div>
       <div class="field">
         <label for="role">我的角色 *</label>
         <select id="role">
-          <option value="玩家1">玩家 1（横轴 →）</option>
-          <option value="玩家2">玩家 2（纵轴 ↑）</option>
+          <option value="玩家1">玩家 1（向右更好）</option>
+          <option value="玩家2">玩家 2（向上更好）</option>
         </select>
       </div>
-      <div class="field">
+      <div class="field" style="grid-column: span 2;">
         <label for="round-no">当前轮次</label>
         <input id="round-no" type="number" min="1" step="1" value="1">
       </div>
@@ -395,10 +398,10 @@
     <summary>本机记录与实验员设置（飞书 Webhook / 导出 CSV）</summary>
     <div style="margin-top:10px;">
       <div class="field">
-        <label for="webhook-input">飞书多维表格 Webhook 地址（方案 A）</label>
+        <label for="webhook-input">飞书多维表格 Webhook 地址</label>
         <input id="webhook-input" type="url" placeholder="https://www.feishu.cn/flow/api/trigger-webhook/...">
       </div>
-      <p class="hint">配置后，每次提交将自动 POST 到飞书多维表格，同时在本机保留备份。也可在网址后加 <code>?webhook=你的地址</code> 分发给学生，打开即自动生效。</p>
+      <p class="hint">配置后，每次提交将自动写入飞书多维表格，同时在本机保留备份。也可在网址后加 <code>?webhook=你的地址</code> 分发给学生，打开即自动生效。</p>
       <div class="btn-row">
         <button type="button" class="sm-btn" id="save-webhook">保存 Webhook</button>
         <button type="button" class="sm-btn" id="export-csv">导出本机 CSV</button>
@@ -412,21 +415,19 @@
 </div>
 
 <script>
-// ==================== 配置区（研究者可在此直接填死飞书 Webhook） ====================
 const DEFAULT_FEISHU_WEBHOOK = "";
 
-// 当前首批选定的 7 张 2 人任务卡（与打印版 K01–K07 严格一致）
+// 首批 7 张 2 人任务卡（与打印版 K01–K07 及各自自然非方格纵横比严格一致）
 const TASKS = [
-  { card: "K01", code: "2P-SYM",       pts: [{l:"A",x:1.0,y:0.0},{l:"B",x:0.0,y:1.0}] },
-  { card: "K02", code: "3P-SLANT-75",  pts: [{l:"A",x:0.0,y:0.75},{l:"B",x:0.0,y:1.0},{l:"C",x:1.0,y:0.0}] },
-  { card: "K03", code: "3P-CAP-25",    pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.25}] },
-  { card: "K04", code: "3P-KINK-85",   pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5}] },
-  { card: "K05", code: "4P-SURG-50",   pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.5},{l:"D",x:0.0,y:1.0}] },
-  { card: "K06", code: "4P-KINK-85",   pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5},{l:"D",x:0.0,y:1.0}] },
-  { card: "K07", code: "4P-TILT-Para", pts: [{l:"A",x:0.2,y:0.0},{l:"B",x:1.0,y:0.3},{l:"C",x:0.8,y:1.0},{l:"D",x:0.0,y:0.7}] }
+  { card: "K01", code: "2P-SYM",       aspect: [1.28, 0.92], pts: [{l:"A",x:1.0,y:0.0},{l:"B",x:0.0,y:1.0}] },
+  { card: "K02", code: "3P-SLANT-75",  aspect: [1.32, 0.96], pts: [{l:"A",x:0.0,y:0.75},{l:"B",x:0.0,y:1.0},{l:"C",x:1.0,y:0.0}] },
+  { card: "K03", code: "3P-CAP-25",    aspect: [0.94, 1.24], pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.25}] },
+  { card: "K04", code: "3P-KINK-85",   aspect: [1.30, 0.94], pts: [{l:"A",x:0.0,y:1.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5}] },
+  { card: "K05", code: "4P-SURG-50",   aspect: [1.38, 0.96], pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.5},{l:"D",x:0.0,y:1.0}] },
+  { card: "K06", code: "4P-KINK-85",   aspect: [0.96, 1.20], pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5},{l:"D",x:0.0,y:1.0}] },
+  { card: "K07", code: "4P-TILT-Para", aspect: [1.34, 0.92], pts: [{l:"A",x:0.2,y:0.0},{l:"B",x:1.0,y:0.3},{l:"C",x:0.8,y:1.0},{l:"D",x:0.0,y:0.7}] }
 ];
 
-// ==================== 几何算法 ====================
 function cross(o, a, b) { return (a.x - o.x)*(b.y - o.y) - (a.y - o.y)*(b.x - o.x); }
 
 function convexHull(pts) {
@@ -479,7 +480,6 @@ function barycentric(p, a, b, c) {
 }
 
 function roundWeightsTo100(rawMap, labels, step) {
-  // Largest-remainder rounding in multiples of `step` (1 or 5)
   const units = Math.round(100 / step);
   const exact = labels.map(l => ({ l, val: (rawMap[l] || 0) * units }));
   const floors = exact.map(e => ({ l: e.l, f: Math.floor(e.val), r: e.val - Math.floor(e.val) }));
@@ -539,14 +539,12 @@ function decomposeClick(px, py, task, snapFrontier, step) {
     return weightsToState(weights, task, pf);
   }
 
-  // If very close to Pareto frontier (gentle touch usability on phone)
   const pfNear = closestOnChain(px, py, pf, false);
   if (pfNear && pfNear.dist < 0.032) {
     const weights = roundWeightsTo100(pfNear.raw, labels, step);
     return weightsToState(weights, task, pf);
   }
 
-  // Inside convex hull? Use canonical triangulation from hull[0]
   if (pointInPoly(px, py, hull)) {
     for (let i = 1; i < hull.length - 1; i++) {
       const a = hull[0], b = hull[i], c = hull[i + 1];
@@ -560,7 +558,6 @@ function decomposeClick(px, py, task, snapFrontier, step) {
     }
   }
 
-  // Outside hull -> project to nearest boundary edge
   const edge = closestOnChain(px, py, hull, true);
   const weights = roundWeightsTo100(edge.raw, labels, step);
   return weightsToState(weights, task, pf);
@@ -574,13 +571,12 @@ function weightsToState(weights, task, pf) {
     x += (w / 100) * p.x;
     y += (w / 100) * p.y;
   }
-  const onFrontier = isPointOnFrontier(x, y, pf);
-  return { weights, x, y, sum, onFrontier };
+  return { weights, x, y, sum, onFrontier: isPointOnFrontier(x, y, pf) };
 }
 
 // ==================== 状态管理 ====================
-const LS_HIST = "coop_exp_history_v1";
-const LS_META = "coop_exp_meta_v1";
+const LS_HIST = "coop_exp_history_v2";
+const LS_META = "coop_exp_meta_v2";
 const LS_HOOK = "coop_exp_webhook_v1";
 
 let currentIdx = 0;
@@ -594,27 +590,26 @@ function getWebhookUrl() {
 
 function initFromQueryAndStorage() {
   const params = new URLSearchParams(location.search);
-  if (params.get("webhook")) {
-    localStorage.setItem(LS_HOOK, params.get("webhook").trim());
-  }
+  if (params.get("webhook")) localStorage.setItem(LS_HOOK, params.get("webhook").trim());
   if (params.get("card")) {
     const idx = TASKS.findIndex(t => t.card.toLowerCase() === params.get("card").toLowerCase());
     if (idx >= 0) currentIdx = idx;
   }
   const meta = JSON.parse(localStorage.getItem(LS_META) || "{}");
-  if (meta.pid) document.getElementById("pid").value = meta.pid;
+  if (meta.sname) document.getElementById("sname").value = meta.sname;
+  if (meta.sid) document.getElementById("sid").value = meta.sid;
   if (meta.gid) document.getElementById("gid").value = meta.gid;
   if (meta.role) document.getElementById("role").value = meta.role;
   if (meta.roundNo) document.getElementById("round-no").value = meta.roundNo;
 
-  const hook = getWebhookUrl();
-  document.getElementById("webhook-input").value = hook;
+  document.getElementById("webhook-input").value = getWebhookUrl();
   updateWebhookBadge();
 }
 
 function saveMeta() {
   localStorage.setItem(LS_META, JSON.stringify({
-    pid: document.getElementById("pid").value.trim(),
+    sname: document.getElementById("sname").value.trim(),
+    sid: document.getElementById("sid").value.trim(),
     gid: document.getElementById("gid").value.trim(),
     role: document.getElementById("role").value,
     roundNo: document.getElementById("round-no").value
@@ -624,24 +619,28 @@ function saveMeta() {
 function updateWebhookBadge() {
   const hook = getWebhookUrl();
   const el = document.getElementById("feishu-badge");
-  if (hook) {
-    el.textContent = "飞书同步已连接";
-    el.classList.remove("warn");
-  } else {
-    el.textContent = "本地记录（未配飞书）";
-    el.classList.add("warn");
-  }
+  if (hook) { el.textContent = "飞书同步已连接"; el.classList.remove("warn"); }
+  else { el.textContent = "本地记录模式"; el.classList.add("warn"); }
 }
 
-// ==================== 渲染 ====================
-const PAD_L = 46, PAD_R = 24, PAD_T = 22, PAD_B = 40;
-const SVG_W = 340, SVG_H = 310;
-const PLOT_W = SVG_W - PAD_L - PAD_R;
-const PLOT_H = SVG_H - PAD_T - PAD_B;
-const sx = x => PAD_L + x * PLOT_W;
-const sy = y => PAD_T + (1 - y) * PLOT_H;
-const ix = px => (px - PAD_L) / PLOT_W;
-const iy = py => 1 - (py - PAD_T) / PLOT_H;
+// ==================== 浮动非方格映射（无坐标轴、无虚线方格框） ====================
+const SVG_W = 340, SVG_H = 290;
+
+function getPlotTransform(task) {
+  const [ax, ay] = task.aspect || [1.25, 0.95];
+  // Polygon floats cleanly in upper-right region away from bottom-left detached compass
+  const maxW = 215, maxH = 185;
+  const sc = Math.min(maxW / ax, maxH / ay);
+  const W = ax * sc, H = ay * sc;
+  const ox = 86 + (maxW - W) / 2;
+  const oy = 32 + (maxH - H) / 2;
+  return {
+    sx: x => ox + x * W,
+    sy: y => oy + (1 - y) * H,
+    ix: px => (px - ox) / W,
+    iy: py => 1 - (py - oy) / H
+  };
+}
 
 function renderCardStrip() {
   const strip = document.getElementById("card-strip");
@@ -661,32 +660,33 @@ function renderCardStrip() {
 
 function resetTaskState() {
   const task = TASKS[currentIdx];
-  const hull = convexHull(task.pts);
-  const pf = paretoFrontier(hull);
-  // Start at midpoint of first Pareto edge
+  const pf = paretoFrontier(convexHull(task.pts));
   const A = pf[0], B = pf[pf.length - 1];
-  const midX = (A.x + B.x) / 2, midY = (A.y + B.y) / 2;
   const step = document.getElementById("step5").checked ? 5 : 1;
-  curState = decomposeClick(midX, midY, task, false, step);
+  curState = decomposeClick((A.x + B.x)/2, (A.y + B.y)/2, task, false, step);
 }
 
 function renderPlot() {
   const task = TASKS[currentIdx];
   const hull = convexHull(task.pts);
   const pf = paretoFrontier(hull);
+  const { sx, sy } = getPlotTransform(task);
   const svg = document.getElementById("plot");
 
   let s = `
     <defs>
-      <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+      <marker id="arr1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#1d4ed8"/>
+      </marker>
+      <marker id="arr2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309"/>
       </marker>
     </defs>
-    <rect x="${PAD_L}" y="${PAD_T}" width="${PLOT_W}" height="${PLOT_H}" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-    <line x1="${PAD_L}" y1="${PAD_T+PLOT_H}" x2="${PAD_L+PLOT_W+14}" y2="${PAD_T+PLOT_H}" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
-    <line x1="${PAD_L}" y1="${PAD_T+PLOT_H}" x2="${PAD_L}" y2="${PAD_T-12}" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
-    <text x="${PAD_L+PLOT_W/2}" y="${PAD_T+PLOT_H+26}" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">玩家 1 更好 →</text>
-    <text x="16" y="${PAD_T+PLOT_H/2}" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309" transform="rotate(-90 16 ${PAD_T+PLOT_H/2})">玩家 2 更好 →</text>
+    <!-- Detached compact direction compass (NOT attached to the polygon, NO coordinate frame) -->
+    <line x1="26" y1="262" x2="86" y2="262" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
+    <text x="26" y="278" font-size="11.5" font-weight="700" fill="#1d4ed8">玩家 1 更好 →</text>
+    <line x1="26" y1="262" x2="26" y2="204" stroke="#b45309" stroke-width="2" marker-end="url(#arr2)"/>
+    <text x="15" y="262" font-size="11.5" font-weight="700" fill="#b45309" transform="rotate(-90 15 262)">玩家 2 更好 →</text>
   `;
 
   if (hull.length >= 3) {
@@ -701,13 +701,6 @@ function renderPlot() {
     s += `<path d="${d}" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 
-  // Projection guide lines for selected point
-  if (agreed && curState && curState.sum === 100) {
-    const cx = sx(curState.x), cy = sy(curState.y);
-    s += `<line x1="${PAD_L}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.2" opacity="0.7"/>`;
-    s += `<line x1="${cx}" y1="${PAD_T+PLOT_H}" x2="${cx}" y2="${cy}" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.2" opacity="0.7"/>`;
-  }
-
   // Vertices
   for (const p of task.pts) {
     const cx = sx(p.x), cy = sy(p.y);
@@ -717,7 +710,7 @@ function renderPlot() {
     s += `<text x="${cx+dx}" y="${cy+dy}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${p.l}</text>`;
   }
 
-  // Selected dot
+  // Selected dot (clean floating marker, no axis projection lines)
   if (agreed && curState && curState.sum === 100) {
     const cx = sx(curState.x), cy = sy(curState.y);
     s += `<circle cx="${cx}" cy="${cy}" r="11" fill="#dc2626" fill-opacity="0.18"/>`;
@@ -726,19 +719,19 @@ function renderPlot() {
 
   svg.innerHTML = s;
   document.getElementById("pos-tag").textContent = !agreed
-    ? "本轮不投入"
-    : (curState.sum !== 100 ? "比例未满 100%" : (curState.onFrontier ? "位于右上方前沿" : "位于可行集内部"));
+    ? "未达成一致"
+    : (curState.sum !== 100 ? "比例未满 100%" : (curState.onFrontier ? "位于右上方前沿" : "位于图形内部"));
   document.getElementById("card-meta").textContent = `任务卡 ${task.card} · 共 ${task.pts.length} 个项目`;
 }
 
 function renderWeights() {
   const task = TASKS[currentIdx];
-  const grid = document.getElementById("weights-grid");
-  grid.innerHTML = task.pts.map(p => {
+  const list = document.getElementById("weights-list");
+  list.innerHTML = task.pts.map(p => {
     const w = curState.weights[p.l] ?? 0;
     return `
-      <div class="weight-box ${agreed && w > 0 ? "nonzero" : ""}" style="opacity:${agreed?1:0.45}">
-        <div class="weight-top"><span>项目 ${p.l}</span></div>
+      <div class="weight-row ${agreed && w > 0 ? "nonzero" : ""}" style="opacity:${agreed?1:0.45}">
+        <span class="weight-lbl">项目 ${p.l}</span>
         <div class="weight-input-row">
           <input type="number" min="0" max="100" step="1" data-lbl="${p.l}" value="${w}" ${agreed?"":"disabled"}>
           <span style="font-weight:700;">%</span>
@@ -746,7 +739,7 @@ function renderWeights() {
       </div>`;
   }).join("");
 
-  grid.querySelectorAll("input").forEach(inp => {
+  list.querySelectorAll("input").forEach(inp => {
     inp.addEventListener("input", () => {
       const lbl = inp.dataset.lbl;
       const v = Math.max(0, Math.min(100, parseInt(inp.value || "0", 10) || 0));
@@ -762,34 +755,25 @@ function renderWeights() {
 
 function updateSumDisplay() {
   const sumEl = document.getElementById("sum-val");
-  if (!agreed) {
-    sumEl.textContent = "不投入";
-    sumEl.className = "sum-ok";
-    return;
-  }
+  if (!agreed) { sumEl.textContent = "未达成一致"; sumEl.className = "sum-ok"; return; }
   sumEl.textContent = `${curState.sum}%`;
   sumEl.className = (curState.sum === 100) ? "sum-ok" : "sum-bad";
 }
 
 function renderAgreeButtons() {
-  const bOk = document.getElementById("btn-agree");
-  const bNo = document.getElementById("btn-noagree");
-  bOk.className = "mode-btn" + (agreed ? " active-ok" : "");
-  bNo.className = "mode-btn" + (!agreed ? " active-no" : "");
+  document.getElementById("btn-agree").className = "mode-btn" + (agreed ? " active-ok" : "");
+  document.getElementById("btn-noagree").className = "mode-btn" + (!agreed ? " active-no" : "");
 }
 
 function renderHistory() {
   const arr = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
   document.getElementById("hist-count").textContent = arr.length;
   const list = document.getElementById("history-list");
-  if (!arr.length) {
-    list.innerHTML = `<div class="hint">暂无记录</div>`;
-    return;
-  }
+  if (!arr.length) { list.innerHTML = `<div class="hint">暂无记录</div>`; return; }
   list.innerHTML = [...arr].reverse().map(r => `
     <div class="hist-item">
-      <b>${r.card_no}</b> | 编号:${r.participant_id} 组:${r.group_id} ${r.role} R${r.round_no}<br>
-      ${r.agreed === "是" ? r.decision_text : "未达成一致（不投入）"} · ${r.feishu_status || "本地"}
+      <b>${r.card_no}</b> | ${r.student_name}(${r.student_id}) 组:${r.group_id} ${r.role} R${r.round_no}<br>
+      ${r.agreed === "达成一致" ? r.decision_text : "未达成一致"} · ${r.feishu_status || "本地"}
     </div>`).join("");
 }
 
@@ -801,19 +785,19 @@ function renderAll() {
   renderHistory();
 }
 
-// ==================== 指针/触控交互 ====================
 const svgEl = document.getElementById("plot");
 let dragging = false;
 
 function handlePointer(e) {
   if (!agreed) return;
+  const task = TASKS[currentIdx];
+  const { ix, iy } = getPlotTransform(task);
   const rect = svgEl.getBoundingClientRect();
   const px = (e.clientX - rect.left) * (SVG_W / rect.width);
   const py = (e.clientY - rect.top) * (SVG_H / rect.height);
-  const x = ix(px), y = iy(py);
   const snap = document.getElementById("snap-frontier").checked;
   const step = document.getElementById("step5").checked ? 5 : 1;
-  curState = decomposeClick(x, y, TASKS[currentIdx], snap, step);
+  curState = decomposeClick(ix(px), iy(py), task, snap, step);
   renderPlot();
   renderWeights();
 }
@@ -823,39 +807,27 @@ svgEl.addEventListener("pointerdown", e => {
   svgEl.setPointerCapture(e.pointerId);
   handlePointer(e);
 });
-svgEl.addEventListener("pointermove", e => {
-  if (dragging) handlePointer(e);
-});
+svgEl.addEventListener("pointermove", e => { if (dragging) handlePointer(e); });
 svgEl.addEventListener("pointerup", () => { dragging = false; });
 svgEl.addEventListener("pointercancel", () => { dragging = false; });
 
-document.getElementById("snap-frontier").addEventListener("change", () => {
-  if (!agreed) return;
-  const step = document.getElementById("step5").checked ? 5 : 1;
-  curState = decomposeClick(curState.x, curState.y, TASKS[currentIdx], document.getElementById("snap-frontier").checked, step);
-  renderPlot();
-  renderWeights();
-});
-document.getElementById("step5").addEventListener("change", () => {
-  if (!agreed) return;
-  const step = document.getElementById("step5").checked ? 5 : 1;
-  curState = decomposeClick(curState.x, curState.y, TASKS[currentIdx], document.getElementById("snap-frontier").checked, step);
-  renderPlot();
-  renderWeights();
+["snap-frontier", "step5"].forEach(id => {
+  document.getElementById(id).addEventListener("change", () => {
+    if (!agreed) return;
+    const step = document.getElementById("step5").checked ? 5 : 1;
+    curState = decomposeClick(curState.x, curState.y, TASKS[currentIdx], document.getElementById("snap-frontier").checked, step);
+    renderPlot();
+    renderWeights();
+  });
 });
 
-document.getElementById("btn-agree").addEventListener("click", () => {
-  agreed = true; renderAgreeButtons(); renderPlot(); renderWeights();
-});
-document.getElementById("btn-noagree").addEventListener("click", () => {
-  agreed = false; renderAgreeButtons(); renderPlot(); renderWeights();
-});
+document.getElementById("btn-agree").addEventListener("click", () => { agreed = true; renderAgreeButtons(); renderPlot(); renderWeights(); });
+document.getElementById("btn-noagree").addEventListener("click", () => { agreed = false; renderAgreeButtons(); renderPlot(); renderWeights(); });
 
-["pid", "gid", "role", "round-no"].forEach(id => {
+["sname", "sid", "gid", "role", "round-no"].forEach(id => {
   document.getElementById(id).addEventListener("change", saveMeta);
 });
 
-// ==================== 提交（方案 A：飞书多维表格 Webhook + 本地备份） ====================
 function showToast(msg, isErr) {
   const el = document.getElementById("toast");
   el.textContent = msg;
@@ -863,7 +835,6 @@ function showToast(msg, isErr) {
 }
 
 async function sendToFeishu(url, payload) {
-  // Try standard CORS JSON first; if blocked by browser CORS preflight, fallback to no-cors text/plain JSON body
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -880,7 +851,7 @@ async function sendToFeishu(url, payload) {
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: JSON.stringify(payload)
       });
-      return "已发送至飞书(no-cors)";
+      return "已发送至飞书";
     } catch (e2) {
       return "飞书发送失败(已存本地)";
     }
@@ -888,12 +859,13 @@ async function sendToFeishu(url, payload) {
 }
 
 document.getElementById("submit-btn").addEventListener("click", async () => {
-  const pid = document.getElementById("pid").value.trim();
+  const sname = document.getElementById("sname").value.trim();
+  const sid = document.getElementById("sid").value.trim();
   const gid = document.getElementById("gid").value.trim();
   const role = document.getElementById("role").value;
   const roundNo = document.getElementById("round-no").value.trim() || "1";
-  if (!pid || !gid) {
-    showToast("请先填写「参与者编号」和「组别」。", true);
+  if (!sname || !sid || !gid) {
+    showToast("请先填写「姓名」「学号」和「组别」。", true);
     return;
   }
   if (agreed && curState.sum !== 100) {
@@ -903,19 +875,18 @@ document.getElementById("submit-btn").addEventListener("click", async () => {
 
   const task = TASKS[currentIdx];
   const wMap = agreed ? curState.weights : {};
-  const decText = agreed
-    ? task.pts.map(p => `${p.l}:${wMap[p.l] || 0}%`).join(", ")
-    : "未达成一致（不投入）";
+  const decText = agreed ? task.pts.map(p => `${p.l}:${wMap[p.l] || 0}%`).join(", ") : "未达成一致";
 
   const payload = {
     submitted_at: new Date().toISOString(),
-    participant_id: pid,
+    student_name: sname,
+    student_id: sid,
     group_id: gid,
     role: role,
     round_no: roundNo,
     card_no: task.card,
     task_code: task.code,
-    agreed: agreed ? "是" : "否",
+    agreed: agreed ? "达成一致" : "未达成一致",
     decision_text: decText,
     weight_A: agreed ? (wMap.A ?? "") : "",
     weight_B: agreed ? (wMap.B ?? "") : "",
@@ -933,16 +904,13 @@ document.getElementById("submit-btn").addEventListener("click", async () => {
 
   const hook = getWebhookUrl();
   let statusTxt = "仅存本机";
-  if (hook) {
-    statusTxt = await sendToFeishu(hook, payload);
-  }
+  if (hook) statusTxt = await sendToFeishu(hook, payload);
   payload.feishu_status = statusTxt;
 
   const hist = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
   hist.push(payload);
   localStorage.setItem(LS_HIST, JSON.stringify(hist));
 
-  // Auto increment round number & save meta
   document.getElementById("round-no").value = String((parseInt(roundNo, 10) || 1) + 1);
   saveMeta();
   renderHistory();
@@ -952,7 +920,6 @@ document.getElementById("submit-btn").addEventListener("click", async () => {
   showToast(`已提交 ${task.card}（${decText}）· 状态：${statusTxt}`, false);
 });
 
-// Admin controls
 document.getElementById("save-webhook").addEventListener("click", () => {
   localStorage.setItem(LS_HOOK, document.getElementById("webhook-input").value.trim());
   updateWebhookBadge();
@@ -962,7 +929,7 @@ document.getElementById("save-webhook").addEventListener("click", () => {
 document.getElementById("export-csv").addEventListener("click", () => {
   const arr = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
   if (!arr.length) { showToast("暂无可导出的本机记录。", true); return; }
-  const cols = ["submitted_at","participant_id","group_id","role","round_no","card_no","task_code","agreed","decision_text","weight_A","weight_B","weight_C","weight_D","weight_E","point_x","point_y","on_frontier","feishu_status"];
+  const cols = ["submitted_at","student_name","student_id","group_id","role","round_no","card_no","task_code","agreed","decision_text","weight_A","weight_B","weight_C","weight_D","weight_E","point_x","point_y","on_frontier","feishu_status"];
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const csv = "\uFEFF" + cols.join(",") + "\n" + arr.map(r => cols.map(c => esc(r[c])).join(",")).join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -975,9 +942,9 @@ document.getElementById("export-csv").addEventListener("click", () => {
 document.getElementById("copy-all").addEventListener("click", () => {
   const arr = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
   if (!arr.length) { showToast("暂无记录可复制。", true); return; }
-  const txt = arr.map(r => `${r.submitted_at}\t${r.participant_id}\t${r.group_id}\t${r.role}\tR${r.round_no}\t${r.card_no}\t${r.agreed}\t${r.decision_text}`).join("\n");
+  const txt = arr.map(r => `${r.submitted_at}\t${r.student_name}\t${r.student_id}\t${r.group_id}\t${r.role}\tR${r.round_no}\t${r.card_no}\t${r.agreed}\t${r.decision_text}`).join("\n");
   if (navigator.clipboard) navigator.clipboard.writeText(txt);
-  showToast("已复制全部 " + arr.length + " 条记录（制表符分隔，可直接粘贴进表格）。", false);
+  showToast("已复制全部 " + arr.length + " 条记录。", false);
 });
 
 document.getElementById("clear-hist").addEventListener("click", () => {
