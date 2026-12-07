@@ -21,7 +21,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    padding: 12px 12px 36px 12px;
+    padding: 12px 12px 28px 12px;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--ink);
@@ -36,29 +36,12 @@
     gap: 12px;
   }
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 2px 2px 4px 2px;
+    padding: 2px 2px 2px 2px;
   }
   header h1 {
     margin: 0;
     font-size: 17px;
     font-weight: 700;
-  }
-  .status-pill {
-    font-size: 11.5px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .status-pill.warn {
-    background: #fef3c7;
-    color: #92400e;
   }
   .card {
     background: var(--card);
@@ -152,14 +135,14 @@
     background: var(--accent-soft);
   }
   .weight-lbl {
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 700;
   }
   .weight-input-row {
     display: flex;
     align-items: center;
     gap: 5px;
-    width: 110px;
+    width: 112px;
   }
   .weight-input-row input {
     width: 100%;
@@ -182,136 +165,9 @@
   }
   .sum-ok { color: var(--accent); font-weight: 700; }
   .sum-bad { color: var(--danger); font-weight: 700; }
-
-  .agree-toggle {
-    margin-top: 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .mode-btn {
-    padding: 10px 8px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .mode-btn.active-ok {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .mode-btn.active-no {
-    background: #fef2f2;
-    border-color: var(--danger);
-    color: var(--danger);
-  }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .field label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .field input, .field select {
-    width: 100%;
-    padding: 10px 10px;
-    font-size: 15px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    background: #fff;
-    color: var(--ink);
-  }
-  .field input:focus, .field select:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .submit-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 13px;
-    border: none;
-    border-radius: 12px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .submit-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .toast {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    display: none;
-  }
-  .toast.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-  .toast.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-
-  details.admin-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 10px 14px;
-    font-size: 13px;
-  }
-  details.admin-box summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .history-list {
-    margin-top: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 220px;
-    overflow-y: auto;
-  }
-  .hist-item {
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    font-size: 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .sm-btn {
-    padding: 7px 11px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background: #fff;
-    color: var(--ink);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
   .hint {
     font-size: 12px;
     color: var(--muted);
-    margin: 4px 0 0 0;
   }
 </style>
 </head>
@@ -321,23 +177,21 @@
     <h1>共同项目配置实验</h1>
   </header>
 
-  <!-- 1. Card Selector -->
   <section class="card">
     <div class="section-label">
-      <span>1. 选择当前任务卡</span>
+      <span>选择任务卡</span>
       <span id="card-meta" style="font-weight:500;"></span>
     </div>
     <div class="card-strip" id="card-strip"></div>
   </section>
 
-  <!-- 2. Interactive Floating Geometry Plot (NO attached axes, NO square frame) -->
   <section class="card">
     <div class="section-label">
-      <span>2. 点击或拖动图形内任意位置查看比例</span>
-      <span id="pos-tag" style="color:var(--accent);font-weight:600;">边界 / 前沿</span>
+      <span>点击或拖动图形内任意位置查看项目比例</span>
+      <span id="pos-tag" style="color:var(--accent);font-weight:600;"></span>
     </div>
     <div class="stage-wrap">
-      <svg id="plot" viewBox="0 0 360 330" aria-label="可行集交互示意图"></svg>
+      <svg id="plot" viewBox="0 0 360 330" aria-label="项目可行集示意图"></svg>
     </div>
     <div class="plot-tools">
       <label><input type="checkbox" id="snap-frontier"> 仅吸附右上方前沿</label>
@@ -346,68 +200,13 @@
 
     <div class="weights-list" id="weights-list"></div>
     <div class="sum-line">
-      <span>当前比例合计：<span id="sum-val" class="sum-ok">100%</span></span>
-      <span class="hint" style="margin:0;">可点选图形或直接修改数字</span>
-    </div>
-
-    <div class="agree-toggle">
-      <button type="button" class="mode-btn active-ok" id="btn-agree">✓ 达成一致</button>
-      <button type="button" class="mode-btn" id="btn-noagree">✕ 未达成一致</button>
+      <span>比例合计：<span id="sum-val" class="sum-ok">100%</span></span>
+      <span class="hint">可点选图形，也可直接改数字</span>
     </div>
   </section>
-
-  <!-- 3. Student Info & Submit (Name + Student ID, NO Participant ID) -->
-  <section class="card">
-    <div class="section-label">
-      <span>3. 填写信息并提交本轮最终决定</span>
-      <span style="font-weight:400;">姓名与学号会自动记住</span>
-    </div>
-    <div class="form-grid">
-      <div class="field">
-        <label for="sname">姓名 *</label>
-        <input id="sname" type="text" placeholder="请填写姓名" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="sid">学号 *</label>
-        <input id="sid" type="text" placeholder="请填写学号" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="gid">组别 *</label>
-        <input id="gid" type="text" placeholder="如 第1组" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="role">我的角色 *</label>
-        <select id="role">
-          <option value="玩家1">玩家 1（向右更好）</option>
-          <option value="玩家2">玩家 2（向上更好）</option>
-        </select>
-      </div>
-      <div class="field" style="grid-column: span 2;">
-        <label for="round-no">当前轮次</label>
-        <input id="round-no" type="number" min="1" step="1" value="1">
-      </div>
-    </div>
-
-    <button type="button" class="submit-btn" id="submit-btn">提交本轮最终决定</button>
-    <div class="toast" id="toast"></div>
-  </section>
-
-  <!-- 4. Local History & Export -->
-  <details class="admin-box">
-    <summary>已提交记录（<span id="hist-count">0</span> 条｜导出 CSV / 复制）</summary>
-    <div class="btn-row">
-      <button type="button" class="sm-btn" id="export-csv">导出 CSV</button>
-      <button type="button" class="sm-btn" id="copy-all">复制全部记录</button>
-      <button type="button" class="sm-btn" id="clear-hist" style="color:var(--danger);">清空本机记录</button>
-    </div>
-    <div class="history-list" id="history-list"></div>
-  </details>
 </div>
 
 <script>
-const DEFAULT_FEISHU_WEBHOOK = "";
-
-// 定稿 9 张 2 人任务卡（与打印版 K01–K09 及各自自然非方格纵横比严格一致）
 const TASKS = [
   { card: "K01", code: "2P-SYM",         aspect: [1.35, 0.92], pts: [{l:"A",x:1.0,y:0.0},{l:"B",x:0.0,y:1.0}] },
   { card: "K02", code: "3P-SLANT-75",    aspect: [1.32, 0.96], pts: [{l:"A",x:0.0,y:0.75},{l:"B",x:0.0,y:1.0},{l:"C",x:1.0,y:0.0}] },
@@ -520,41 +319,6 @@ function isPointOnFrontier(px, py, pf) {
   return c && c.dist < 0.025;
 }
 
-function decomposeClick(px, py, task, snapFrontier, step) {
-  const hull = convexHull(task.pts);
-  const pf = paretoFrontier(hull);
-  const labels = task.pts.map(p => p.l);
-
-  if (hull.length === 2 || snapFrontier) {
-    const c = closestOnChain(px, py, pf, false);
-    const weights = roundWeightsTo100(c.raw, labels, step);
-    return weightsToState(weights, task, pf);
-  }
-
-  const pfNear = closestOnChain(px, py, pf, false);
-  if (pfNear && pfNear.dist < 0.032) {
-    const weights = roundWeightsTo100(pfNear.raw, labels, step);
-    return weightsToState(weights, task, pf);
-  }
-
-  if (pointInPoly(px, py, hull)) {
-    for (let i = 1; i < hull.length - 1; i++) {
-      const a = hull[0], b = hull[i], c = hull[i + 1];
-      const w = barycentric({x: px, y: py}, a, b, c);
-      if (w) {
-        const raw = {};
-        raw[a.l] = w[0]; raw[b.l] = w[1]; raw[c.l] = w[2];
-        const weights = roundWeightsTo100(raw, labels, step);
-        return weightsToState(weights, task, pf);
-      }
-    }
-  }
-
-  const edge = closestOnChain(px, py, hull, true);
-  const weights = roundWeightsTo100(edge.raw, labels, step);
-  return weightsToState(weights, task, pf);
-}
-
 function weightsToState(weights, task, pf) {
   let x = 0, y = 0, sum = 0;
   for (const p of task.pts) {
@@ -566,44 +330,43 @@ function weightsToState(weights, task, pf) {
   return { weights, x, y, sum, onFrontier: isPointOnFrontier(x, y, pf) };
 }
 
-// ==================== 状态管理 ====================
-const LS_HIST = "coop_exp_history_v2";
-const LS_META = "coop_exp_meta_v2";
+function decomposeClick(px, py, task, snapFrontier, step) {
+  const hull = convexHull(task.pts);
+  const pf = paretoFrontier(hull);
+  const labels = task.pts.map(p => p.l);
 
-let currentIdx = 0;
-let agreed = true;
-let curState = null;
-
-function initFromQueryAndStorage() {
-  const params = new URLSearchParams(location.search);
-  if (params.get("card")) {
-    const idx = TASKS.findIndex(t => t.card.toLowerCase() === params.get("card").toLowerCase());
-    if (idx >= 0) currentIdx = idx;
+  if (hull.length === 2 || snapFrontier) {
+    const c = closestOnChain(px, py, pf, false);
+    return weightsToState(roundWeightsTo100(c.raw, labels, step), task, pf);
   }
-  const meta = JSON.parse(localStorage.getItem(LS_META) || "{}");
-  if (meta.sname) document.getElementById("sname").value = meta.sname;
-  if (meta.sid) document.getElementById("sid").value = meta.sid;
-  if (meta.gid) document.getElementById("gid").value = meta.gid;
-  if (meta.role) document.getElementById("role").value = meta.role;
-  if (meta.roundNo) document.getElementById("round-no").value = meta.roundNo;
+
+  const pfNear = closestOnChain(px, py, pf, false);
+  if (pfNear && pfNear.dist < 0.032) {
+    return weightsToState(roundWeightsTo100(pfNear.raw, labels, step), task, pf);
+  }
+
+  if (pointInPoly(px, py, hull)) {
+    for (let i = 1; i < hull.length - 1; i++) {
+      const a = hull[0], b = hull[i], c = hull[i + 1];
+      const w = barycentric({x: px, y: py}, a, b, c);
+      if (w) {
+        const raw = {};
+        raw[a.l] = w[0]; raw[b.l] = w[1]; raw[c.l] = w[2];
+        return weightsToState(roundWeightsTo100(raw, labels, step), task, pf);
+      }
+    }
+  }
+
+  const edge = closestOnChain(px, py, hull, true);
+  return weightsToState(roundWeightsTo100(edge.raw, labels, step), task, pf);
 }
 
-function saveMeta() {
-  localStorage.setItem(LS_META, JSON.stringify({
-    sname: document.getElementById("sname").value.trim(),
-    sid: document.getElementById("sid").value.trim(),
-    gid: document.getElementById("gid").value.trim(),
-    role: document.getElementById("role").value,
-    roundNo: document.getElementById("round-no").value
-  }));
-}
-
-// ==================== 放大版浮动非方格映射（无坐标轴、无虚线方格框） ====================
 const SVG_W = 360, SVG_H = 330;
+let currentIdx = 0;
+let curState = null;
 
 function getPlotTransform(task) {
   const [ax, ay] = task.aspect || [1.25, 0.95];
-  // Maximized clickable polygon area (302 x 236) above the detached bottom-left compass
   const maxW = 302, maxH = 236;
   const sc = Math.min(maxW / ax, maxH / ay);
   const W = ax * sc, H = ay * sc;
@@ -617,6 +380,22 @@ function getPlotTransform(task) {
   };
 }
 
+function initFromQuery() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("card")) {
+    const idx = TASKS.findIndex(t => t.card.toLowerCase() === params.get("card").toLowerCase());
+    if (idx >= 0) currentIdx = idx;
+  }
+}
+
+function resetTaskState() {
+  const task = TASKS[currentIdx];
+  const pf = paretoFrontier(convexHull(task.pts));
+  const A = pf[0], B = pf[pf.length - 1];
+  const step = document.getElementById("step5").checked ? 5 : 1;
+  curState = decomposeClick((A.x + B.x)/2, (A.y + B.y)/2, task, false, step);
+}
+
 function renderCardStrip() {
   const strip = document.getElementById("card-strip");
   strip.innerHTML = TASKS.map((t, i) => `
@@ -626,19 +405,10 @@ function renderCardStrip() {
   strip.querySelectorAll(".card-btn").forEach(b => {
     b.addEventListener("click", () => {
       currentIdx = Number(b.dataset.i);
-      agreed = true;
       resetTaskState();
       renderAll();
     });
   });
-}
-
-function resetTaskState() {
-  const task = TASKS[currentIdx];
-  const pf = paretoFrontier(convexHull(task.pts));
-  const A = pf[0], B = pf[pf.length - 1];
-  const step = document.getElementById("step5").checked ? 5 : 1;
-  curState = decomposeClick((A.x + B.x)/2, (A.y + B.y)/2, task, false, step);
 }
 
 function renderPlot() {
@@ -657,7 +427,6 @@ function renderPlot() {
         <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309"/>
       </marker>
     </defs>
-    <!-- Detached compact direction compass tucked cleanly in bottom-left strip -->
     <line x1="22" y1="312" x2="78" y2="312" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
     <text x="86" y="316" font-size="11.5" font-weight="700" fill="#1d4ed8">玩家 1 更好</text>
     <line x1="22" y1="312" x2="22" y2="274" stroke="#b45309" stroke-width="2" marker-end="url(#arr2)"/>
@@ -666,7 +435,7 @@ function renderPlot() {
 
   if (hull.length >= 3) {
     const ptsStr = hull.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
-    s += `<polygon points="${ptsStr}" fill="#1d4ed8" fill-opacity="0.10" stroke="#3b82f6" stroke-width="1.8"/>`;
+    s += `<polygon points="${ptsStr}" fill="#1d4ed8" fill-opacity="0.11" stroke="#3b82f6" stroke-width="1.8"/>`;
   } else {
     s += `<line x1="${sx(hull[0].x)}" y1="${sy(hull[0].y)}" x2="${sx(hull[1].x)}" y2="${sy(hull[1].y)}" stroke="#3b82f6" stroke-width="3"/>`;
   }
@@ -676,7 +445,6 @@ function renderPlot() {
     s += `<path d="${d}" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 
-  // Vertices
   for (const p of task.pts) {
     const cx = sx(p.x), cy = sy(p.y);
     const dx = p.x >= 0.85 ? 12 : (p.x <= 0.15 ? -13 : 0);
@@ -685,17 +453,16 @@ function renderPlot() {
     s += `<text x="${cx+dx}" y="${cy+dy}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${p.l}</text>`;
   }
 
-  // Selected dot (clean floating marker, no axis projection lines)
-  if (agreed && curState && curState.sum === 100) {
+  if (curState && curState.sum === 100) {
     const cx = sx(curState.x), cy = sy(curState.y);
     s += `<circle cx="${cx}" cy="${cy}" r="11" fill="#dc2626" fill-opacity="0.18"/>`;
     s += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="2.2"/>`;
   }
 
   svg.innerHTML = s;
-  document.getElementById("pos-tag").textContent = !agreed
-    ? "未达成一致"
-    : (curState.sum !== 100 ? "比例未满 100%" : (curState.onFrontier ? "位于右上方前沿" : "位于图形内部"));
+  document.getElementById("pos-tag").textContent = curState.sum !== 100
+    ? "比例未满 100%"
+    : (curState.onFrontier ? "位于右上方前沿" : "位于图形内部");
   document.getElementById("card-meta").textContent = `任务卡 ${task.card} · 共 ${task.pts.length} 个项目`;
 }
 
@@ -705,10 +472,10 @@ function renderWeights() {
   list.innerHTML = task.pts.map(p => {
     const w = curState.weights[p.l] ?? 0;
     return `
-      <div class="weight-row ${agreed && w > 0 ? "nonzero" : ""}" style="opacity:${agreed?1:0.45}">
+      <div class="weight-row ${w > 0 ? "nonzero" : ""}">
         <span class="weight-lbl">项目 ${p.l}</span>
         <div class="weight-input-row">
-          <input type="number" min="0" max="100" step="1" data-lbl="${p.l}" value="${w}" ${agreed?"":"disabled"}>
+          <input type="number" min="0" max="100" step="1" data-lbl="${p.l}" value="${w}">
           <span style="font-weight:700;">%</span>
         </div>
       </div>`;
@@ -730,41 +497,20 @@ function renderWeights() {
 
 function updateSumDisplay() {
   const sumEl = document.getElementById("sum-val");
-  if (!agreed) { sumEl.textContent = "未达成一致"; sumEl.className = "sum-ok"; return; }
   sumEl.textContent = `${curState.sum}%`;
   sumEl.className = (curState.sum === 100) ? "sum-ok" : "sum-bad";
-}
-
-function renderAgreeButtons() {
-  document.getElementById("btn-agree").className = "mode-btn" + (agreed ? " active-ok" : "");
-  document.getElementById("btn-noagree").className = "mode-btn" + (!agreed ? " active-no" : "");
-}
-
-function renderHistory() {
-  const arr = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
-  document.getElementById("hist-count").textContent = arr.length;
-  const list = document.getElementById("history-list");
-  if (!arr.length) { list.innerHTML = `<div class="hint">暂无记录</div>`; return; }
-  list.innerHTML = [...arr].reverse().map(r => `
-    <div class="hist-item">
-      <b>${r.card_no}</b> | ${r.student_name}(${r.student_id}) 组:${r.group_id} ${r.role} R${r.round_no}<br>
-      ${r.agreed === "达成一致" ? r.decision_text : "未达成一致"} · ${r.feishu_status || "本地"}
-    </div>`).join("");
 }
 
 function renderAll() {
   renderCardStrip();
   renderPlot();
   renderWeights();
-  renderAgreeButtons();
-  renderHistory();
 }
 
 const svgEl = document.getElementById("plot");
 let dragging = false;
 
 function handlePointer(e) {
-  if (!agreed) return;
   const task = TASKS[currentIdx];
   const { ix, iy } = getPlotTransform(task);
   const rect = svgEl.getBoundingClientRect();
@@ -788,7 +534,6 @@ svgEl.addEventListener("pointercancel", () => { dragging = false; });
 
 ["snap-frontier", "step5"].forEach(id => {
   document.getElementById(id).addEventListener("change", () => {
-    if (!agreed) return;
     const step = document.getElementById("step5").checked ? 5 : 1;
     curState = decomposeClick(curState.x, curState.y, TASKS[currentIdx], document.getElementById("snap-frontier").checked, step);
     renderPlot();
@@ -796,133 +541,7 @@ svgEl.addEventListener("pointercancel", () => { dragging = false; });
   });
 });
 
-document.getElementById("btn-agree").addEventListener("click", () => { agreed = true; renderAgreeButtons(); renderPlot(); renderWeights(); });
-document.getElementById("btn-noagree").addEventListener("click", () => { agreed = false; renderAgreeButtons(); renderPlot(); renderWeights(); });
-
-["sname", "sid", "gid", "role", "round-no"].forEach(id => {
-  document.getElementById(id).addEventListener("change", saveMeta);
-});
-
-function showToast(msg, isErr) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.className = "toast " + (isErr ? "err" : "ok");
-}
-
-async function sendToFeishu(url, payload) {
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) return "飞书已接收";
-    return "飞书响应异常(" + res.status + ")";
-  } catch (_) {
-    try {
-      await fetch(url, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: JSON.stringify(payload)
-      });
-      return "已发送至飞书";
-    } catch (e2) {
-      return "飞书发送失败(已存本地)";
-    }
-  }
-}
-
-document.getElementById("submit-btn").addEventListener("click", async () => {
-  const sname = document.getElementById("sname").value.trim();
-  const sid = document.getElementById("sid").value.trim();
-  const gid = document.getElementById("gid").value.trim();
-  const role = document.getElementById("role").value;
-  const roundNo = document.getElementById("round-no").value.trim() || "1";
-  if (!sname || !sid || !gid) {
-    showToast("请先填写「姓名」「学号」和「组别」。", true);
-    return;
-  }
-  if (agreed && curState.sum !== 100) {
-    showToast("当前各项比例合计为 " + curState.sum + "%，请调整至正好 100% 再提交。", true);
-    return;
-  }
-
-  const task = TASKS[currentIdx];
-  const wMap = agreed ? curState.weights : {};
-  const decText = agreed ? task.pts.map(p => `${p.l}:${wMap[p.l] || 0}%`).join(", ") : "未达成一致";
-
-  const payload = {
-    submitted_at: new Date().toISOString(),
-    student_name: sname,
-    student_id: sid,
-    group_id: gid,
-    role: role,
-    round_no: roundNo,
-    card_no: task.card,
-    task_code: task.code,
-    agreed: agreed ? "达成一致" : "未达成一致",
-    decision_text: decText,
-    weight_A: agreed ? (wMap.A ?? "") : "",
-    weight_B: agreed ? (wMap.B ?? "") : "",
-    weight_C: agreed ? (wMap.C ?? "") : "",
-    weight_D: agreed ? (wMap.D ?? "") : "",
-    weight_E: agreed ? (wMap.E ?? "") : "",
-    point_x: agreed ? Number(curState.x.toFixed(4)) : "",
-    point_y: agreed ? Number(curState.y.toFixed(4)) : "",
-    on_frontier: agreed ? (curState.onFrontier ? "是" : "否") : ""
-  };
-
-  const btn = document.getElementById("submit-btn");
-  btn.disabled = true;
-  btn.textContent = "正在提交…";
-
-  let statusTxt = "已保存";
-  if (DEFAULT_FEISHU_WEBHOOK) statusTxt = await sendToFeishu(DEFAULT_FEISHU_WEBHOOK, payload);
-  payload.feishu_status = statusTxt;
-
-  const hist = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
-  hist.push(payload);
-  localStorage.setItem(LS_HIST, JSON.stringify(hist));
-
-  document.getElementById("round-no").value = String((parseInt(roundNo, 10) || 1) + 1);
-  saveMeta();
-  renderHistory();
-
-  btn.disabled = false;
-  btn.textContent = "提交本轮最终决定";
-  showToast(`已提交 ${task.card}（${decText}）`, false);
-});
-
-document.getElementById("export-csv").addEventListener("click", () => {
-  const arr = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
-  if (!arr.length) { showToast("暂无可导出的本机记录。", true); return; }
-  const cols = ["submitted_at","student_name","student_id","group_id","role","round_no","card_no","task_code","agreed","decision_text","weight_A","weight_B","weight_C","weight_D","weight_E","point_x","point_y","on_frontier","feishu_status"];
-  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const csv = "\uFEFF" + cols.join(",") + "\n" + arr.map(r => cols.map(c => esc(r[c])).join(",")).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `coop-exp-${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-});
-
-document.getElementById("copy-all").addEventListener("click", () => {
-  const arr = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
-  if (!arr.length) { showToast("暂无记录可复制。", true); return; }
-  const txt = arr.map(r => `${r.submitted_at}\t${r.student_name}\t${r.student_id}\t${r.group_id}\t${r.role}\tR${r.round_no}\t${r.card_no}\t${r.agreed}\t${r.decision_text}`).join("\n");
-  if (navigator.clipboard) navigator.clipboard.writeText(txt);
-  showToast("已复制全部 " + arr.length + " 条记录。", false);
-});
-
-document.getElementById("clear-hist").addEventListener("click", () => {
-  if (confirm("确认清空本机缓存的提交记录？（不影响已发到飞书的数据）")) {
-    localStorage.removeItem(LS_HIST);
-    renderHistory();
-  }
-});
-
-initFromQueryAndStorage();
+initFromQuery();
 resetTaskState();
 renderAll();
 </script>
