@@ -17,54 +17,70 @@
     --accent: #0f766e;
     --accent-soft: #ecfdf5;
     --danger: #dc2626;
-    --radius: 14px;
+    --radius: 12px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    padding: 12px 12px 32px 12px;
+    padding: 10px 10px 24px 10px;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--ink);
-    font-size: 14.5px;
-    line-height: 1.45;
+    font-size: 13.5px;
+    line-height: 1.4;
   }
   .wrap {
-    max-width: 980px;
+    max-width: 1020px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 6px;
-    padding: 2px 2px 0 2px;
   }
   header h1 {
     margin: 0;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
   }
-  .sub-tip {
-    font-size: 12px;
-    color: var(--muted);
+  .head-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
   }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 13px;
+    padding: 10px 12px;
     box-shadow: 0 1px 2px rgba(15,23,42,0.04);
   }
   .section-label {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
-    margin: 0 0 8px 0;
+    margin: 0 0 6px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -72,20 +88,20 @@
   }
   .card-strip {
     display: flex;
-    gap: 7px;
+    gap: 6px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: 2px;
     scrollbar-width: none;
   }
   .card-strip::-webkit-scrollbar { display: none; }
   .card-btn {
     flex: 0 0 auto;
-    padding: 7px 13px;
-    border-radius: 10px;
+    padding: 6px 11px;
+    border-radius: 9px;
     border: 1.5px solid var(--border);
     background: #fff;
     color: var(--ink);
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -95,89 +111,121 @@
     border-color: var(--accent);
   }
 
+  /* Default: 3 columns in ONE single row on desktop/tablet/chat! */
   .maps-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
-  @media (max-width: 760px) {
-    .maps-grid {
+  /* Mobile portrait (< 500px): compact vertical stack by default so each plot stays crisp and fits quickly */
+  @media (max-width: 500px) {
+    .maps-grid.auto-layout {
       grid-template-columns: 1fr;
     }
+    .maps-grid.auto-layout .canvas-wrap {
+      max-width: 220px;
+      margin: 0 auto;
+    }
   }
+  .maps-grid.force-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .maps-grid.force-col {
+    grid-template-columns: 1fr;
+  }
+  .maps-grid.force-col .canvas-wrap {
+    max-width: 230px;
+    margin: 0 auto;
+  }
+
   .map-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 11px 12px 12px 12px;
+    padding: 8px 9px 9px 9px;
     box-shadow: 0 1px 2px rgba(15,23,42,0.04);
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
+    min-width: 0;
   }
   .map-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
+    flex-wrap: wrap;
   }
   .map-title {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     margin: 0;
   }
-  .map-title.t1 { color: var(--p1); }
-  .map-title.t2 { color: var(--p2); }
-  .map-title.t3 { color: var(--eff); }
   .color-bar {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 11px;
+    gap: 4px;
+    font-size: 10.5px;
     color: var(--muted);
     white-space: nowrap;
   }
   .grad {
-    width: 46px;
+    width: 44px;
     height: 8px;
     border-radius: 999px;
-    border: 1px solid rgba(15,23,42,0.12);
+    border: 1px solid rgba(15,23,42,0.16);
     display: inline-block;
   }
-  .grad-p1 { background: linear-gradient(90deg, #f8fbff, #93c5fd, #1d4ed8); }
-  .grad-p2 { background: linear-gradient(90deg, #fffaf5, #fdba74, #c2410c); }
-  .grad-eff { background: linear-gradient(90deg, #f7fcf9, #6ee7b7, #065f46); }
-
+  .palette-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .pal-swatch {
+    width: 22px;
+    height: 12px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(15,23,42,0.18);
+    cursor: pointer;
+    padding: 0;
+    transition: transform .1s, border-color .1s;
+  }
+  .pal-swatch:hover { transform: scale(1.1); }
+  .pal-swatch.active {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 1.5px #0f172a;
+    transform: scale(1.08);
+  }
+  .canvas-wrap {
+    width: 100%;
+  }
   canvas.simplex-canvas {
     width: 100%;
     height: auto;
     display: block;
     background: #ffffff;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 9px;
     touch-action: none;
     cursor: crosshair;
   }
-  canvas.simplex-canvas.rotatable {
-    cursor: grab;
-  }
-  canvas.simplex-canvas.rotatable:active {
-    cursor: grabbing;
-  }
+  canvas.simplex-canvas.rotatable { cursor: grab; }
+  canvas.simplex-canvas.rotatable:active { cursor: grabbing; }
 
   .controls-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 7px;
   }
   .weight-row {
     border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 11px;
+    border-radius: 9px;
+    padding: 6px 9px;
     background: #f8fafc;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
   }
   .weight-row.nonzero {
     border-color: var(--accent);
@@ -189,24 +237,21 @@
     justify-content: space-between;
     gap: 6px;
   }
-  .weight-lbl {
-    font-size: 14px;
-    font-weight: 700;
-  }
+  .weight-lbl { font-size: 13px; font-weight: 700; }
   .weight-input-wrap {
     display: flex;
     align-items: center;
-    gap: 4px;
-    width: 78px;
+    gap: 3px;
+    width: 70px;
   }
   .weight-input-wrap input[type=number] {
     width: 100%;
-    padding: 4px 5px;
-    font-size: 15px;
+    padding: 3px 4px;
+    font-size: 14px;
     font-weight: 700;
     text-align: center;
     border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    border-radius: 6px;
     background: #fff;
     color: var(--ink);
   }
@@ -216,21 +261,21 @@
     margin: 0;
   }
   .bottom-meta {
-    margin-top: 9px;
+    margin-top: 7px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13px;
+    font-size: 12.5px;
   }
   .sum-ok { color: var(--accent); font-weight: 700; }
   .sum-bad { color: var(--danger); font-weight: 700; }
   .eff-pill {
     display: inline-block;
-    padding: 2px 10px;
+    padding: 2px 9px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
   }
   .eff-yes { background: #dcfce7; color: #166534; }
@@ -238,14 +283,14 @@
   .tool-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 12.5px;
+    gap: 10px;
+    font-size: 12px;
     color: var(--muted);
   }
   .tool-row label {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     cursor: pointer;
   }
 </style>
@@ -254,7 +299,11 @@
 <div class="wrap">
   <header>
     <h1>共同项目配置实验</h1>
-    <span class="sub-tip" id="mode-tip">三图同步联动：点击或拖动任一图即可查看对应比例</span>
+    <div class="head-tools">
+      <button type="button" class="mini-btn" id="btn-row">一排并列</button>
+      <button type="button" class="mini-btn" id="btn-col">竖向紧凑</button>
+      <button type="button" class="mini-btn active" id="btn-contrast">强梯度</button>
+    </div>
   </header>
 
   <section class="card">
@@ -265,39 +314,42 @@
     <div class="card-strip" id="card-strip"></div>
   </section>
 
-  <!-- Three Clean Color-Only Maps -->
-  <div class="maps-grid">
+  <!-- Three Clean Color-Only Maps in ONE row -->
+  <div class="maps-grid auto-layout" id="maps-grid">
     <section class="map-card">
       <div class="map-head">
-        <h2 class="map-title t1">图一：玩家 1 偏好</h2>
-        <span class="color-bar">最差 <i class="grad grad-p1"></i> 最好</span>
+        <h2 class="map-title" id="t0">图一：玩家 1</h2>
+        <span class="color-bar">差 <i class="grad" id="g0"></i> 好</span>
       </div>
-      <canvas id="c1" class="simplex-canvas" width="320" height="290"></canvas>
+      <div class="palette-picker" id="pal0" title="点击切换图一配色"></div>
+      <div class="canvas-wrap"><canvas id="c0" class="simplex-canvas" width="280" height="248"></canvas></div>
     </section>
 
     <section class="map-card">
       <div class="map-head">
-        <h2 class="map-title t2">图二：玩家 2 偏好</h2>
-        <span class="color-bar">最差 <i class="grad grad-p2"></i> 最好</span>
+        <h2 class="map-title" id="t1">图二：玩家 2</h2>
+        <span class="color-bar">差 <i class="grad" id="g1"></i> 好</span>
       </div>
-      <canvas id="c2" class="simplex-canvas" width="320" height="290"></canvas>
+      <div class="palette-picker" id="pal1" title="点击切换图二配色"></div>
+      <div class="canvas-wrap"><canvas id="c1" class="simplex-canvas" width="280" height="248"></canvas></div>
     </section>
 
     <section class="map-card">
       <div class="map-head">
-        <h2 class="map-title t3">图三：方案有效性</h2>
-        <span class="color-bar">低 <i class="grad grad-eff"></i> 有效</span>
+        <h2 class="map-title" id="t2">图三：有效性</h2>
+        <span class="color-bar">低 <i class="grad" id="g2"></i> 有效</span>
       </div>
-      <canvas id="c3" class="simplex-canvas" width="320" height="290"></canvas>
+      <div class="palette-picker" id="pal2" title="点击切换图三配色"></div>
+      <div class="canvas-wrap"><canvas id="c2" class="simplex-canvas" width="280" height="248"></canvas></div>
     </section>
   </div>
 
   <!-- Project Proportion Controls -->
   <section class="card">
     <div class="section-label">
-      <span>当前选中点的项目分配比例</span>
+      <span id="mode-tip">三图同步联动：点击或拖动任一图查看对应比例</span>
       <div class="tool-row">
-        <label><input type="checkbox" id="step5"> 5% 步长对齐</label>
+        <label><input type="checkbox" id="step5"> 5% 步长</label>
       </div>
     </div>
     <div class="controls-grid" id="weights-grid"></div>
@@ -320,6 +372,44 @@ const TASKS = [
   { card: "K08", code: "4P-SURG-50",     pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:1.0,y:0.5},{l:"D",x:0.0,y:1.0}] },
   { card: "K09", code: "4P-KINK-85",     pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5},{l:"D",x:0.0,y:1.0}] }
 ];
+
+// ==================== 7 套高对比度科学配色方案（每张图独立可选） ====================
+const PALETTES = {
+  ylgnbu:  { name:"黄青深蓝", titleCol:"#1e3a8a", stops:[[255,255,235],[199,233,180],[65,182,196],[34,94,168],[8,29,88]] },
+  ylorrd:  { name:"黄橙深红", titleCol:"#9a3412", stops:[[255,255,224],[254,217,118],[253,141,60],[227,26,28],[128,0,38]] },
+  viridis: { name:"黄绿深紫", titleCol:"#065f46", stops:[[253,231,37],[122,209,81],[34,168,132],[42,120,142],[68,1,84]] },
+  blues:   { name:"高对比蓝", titleCol:"#1d4ed8", stops:[[255,255,255],[198,219,239],[107,174,214],[33,113,181],[8,48,107]] },
+  greens:  { name:"高对比绿", titleCol:"#047857", stops:[[255,255,255],[199,233,192],[116,196,118],[35,139,69],[0,68,27]] },
+  magma:   { name:"暖金暗紫", titleCol:"#7e22ce", stops:[[252,253,191],[254,176,120],[215,82,107],[114,31,129],[20,14,54]] },
+  greys:   { name:"高对比灰", titleCol:"#1f2937", stops:[[255,255,255],[217,217,217],[150,150,150],[82,82,82],[15,15,15]] }
+};
+const PAL_KEYS = Object.keys(PALETTES);
+
+// Default high-contrast palettes: P1 = 黄青深蓝, P2 = 黄橙深红, Eff = 高对比绿 (or viridis!)
+let mapPalettes = ["ylgnbu", "ylorrd", "greens"];
+let strongContrast = true;
+
+function cssGrad(palKey) {
+  const st = PALETTES[palKey].stops;
+  return `linear-gradient(90deg, ${st.map(c => `rgb(${c[0]},${c[1]},${c[2]})`).join(",")})`;
+}
+
+function lerpRGB(stops, t) {
+  t = Math.max(0, Math.min(1, t));
+  const seg = t * (stops.length - 1);
+  const idx = Math.min(stops.length - 2, Math.floor(seg));
+  const f = seg - idx;
+  const a = stops[idx], b = stops[idx + 1];
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * f),
+    Math.round(a[1] + (b[1] - a[1]) * f),
+    Math.round(a[2] + (b[2] - a[2]) * f)
+  ];
+}
+
+function rgbStr(rgb, alpha = 1) {
+  return alpha >= 1 ? `rgb(${rgb[0]},${rgb[1]},${rgb[2]})` : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
+}
 
 // ==================== 几何与支配面积计算 ====================
 function cross2(o, a, b) { return (a.x - o.x)*(b.y - o.y) - (a.y - o.y)*(b.x - o.x); }
@@ -396,57 +486,38 @@ function paretoFrontierEdges(pts) {
   return edges;
 }
 
-// ==================== 颜色映射（纯颜色梯度，无等高线） ====================
-function lerpRGB(stops, t) {
-  t = Math.max(0, Math.min(1, t));
-  const seg = t * (stops.length - 1);
-  const idx = Math.min(stops.length - 2, Math.floor(seg));
-  const f = seg - idx;
-  const a = stops[idx], b = stops[idx + 1];
-  return [
-    Math.round(a[0] + (b[0] - a[0]) * f),
-    Math.round(a[1] + (b[1] - a[1]) * f),
-    Math.round(a[2] + (b[2] - a[2]) * f)
-  ];
+// Contrast shaping so gradient dynamic range is rich and immediately legible
+function shapePref(v) {
+  if (!strongContrast) return v;
+  // Gentle S-curve expanding mid-range contrast while preserving [0,1] endpoints
+  return Math.max(0, Math.min(1, 0.5 + 0.5 * Math.tanh(2.1 * (v - 0.5)) / Math.tanh(1.05)));
+}
+function shapeEff(domFrac) {
+  // domFrac = 0 => 1.0 (darkest efficient); domFrac > 0 => drops crisply!
+  const gamma = strongContrast ? 0.34 : 0.55;
+  return Math.max(0, Math.min(1, 1 - Math.pow(Math.max(0, domFrac), gamma)));
 }
 
-const STOPS_P1  = [[248,251,255], [191,219,254], [96,165,250], [29,78,216], [23,37,84]];
-const STOPS_P2  = [[255,251,245], [254,215,170], [251,146,60], [194,65,12], [124,45,18]];
-const STOPS_EFF = [[247,252,249], [167,243,208], [52,211,153], [5,150,105], [6,78,59]];
-
-function rgbStr(rgb, alpha = 1) {
-  return alpha >= 1 ? `rgb(${rgb[0]},${rgb[1]},${rgb[2]})` : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
-}
-
-// ==================== 3点正三角形离屏像素缓存 ====================
-const CW = 320, CH = 290;
-// Equilateral triangle vertices inside 320x290 (symmetric!)
+// ==================== 3点正三角形基础数值缓存（换色时瞬时重着） ====================
+const CW = 280, CH = 248;
 const EQ_V = [
-  { x: 42,  y: 250 }, // A: bottom-left
-  { x: 278, y: 250 }, // B: bottom-right
-  { x: 160, y: 46  }  // C: top
+  { x: 34,  y: 214 }, // A
+  { x: 246, y: 214 }, // B
+  { x: 140, y: 34  }  // C
 ];
 
-const cache3P = {};
-function get3PBitmaps(task) {
-  if (cache3P[task.card]) return cache3P[task.card];
+const fieldCache3P = {};
+function get3PField(task) {
+  if (fieldCache3P[task.card]) return fieldCache3P[task.card];
   const hull = convexHull(task.pts);
   const totA = polyArea(hull);
   const [A, B, C] = EQ_V;
   const det = (B.y - C.y)*(A.x - C.x) + (C.x - B.x)*(A.y - C.y);
-  const u1 = task.pts.map(p => p.x);
-  const u2 = task.pts.map(p => p.y);
+  const u1 = task.pts.map(p => p.x), u2 = task.pts.map(p => p.y);
 
-  const canvases = [0, 1, 2].map(() => {
-    const oc = document.createElement("canvas");
-    oc.width = CW; oc.height = CH;
-    return oc;
-  });
-  const ctxs = canvases.map(c => c.getContext("2d"));
-  const imgs = ctxs.map(ctx => ctx.createImageData(CW, CH));
-
-  for (let py = 44; py <= 252; py++) {
-    for (let px = 40; px <= 280; px++) {
+  const pixels = [];
+  for (let py = 32; py <= 216; py++) {
+    for (let px = 32; px <= 248; px++) {
       const w0 = ((B.y - C.y)*(px - C.x) + (C.x - B.x)*(py - C.y)) / det;
       const w1 = ((C.y - A.y)*(px - C.x) + (A.x - C.x)*(py - C.y)) / det;
       const w2 = 1 - w0 - w1;
@@ -454,58 +525,67 @@ function get3PBitmaps(task) {
       const cw0 = Math.max(0, w0), cw1 = Math.max(0, w1), cw2 = Math.max(0, w2);
       const s = cw0 + cw1 + cw2 || 1;
       const p0 = cw0/s, p1 = cw1/s, p2 = cw2/s;
-
       const v1 = p0*u1[0] + p1*u1[1] + p2*u1[2];
       const v2 = p0*u2[0] + p1*u2[1] + p2*u2[2];
-      const domFrac = dominatingAreaFraction2D(hull, totA, v1, v2);
-      // Fewer dominating points => more efficient => darker color!
-      // Use gentle sqrt curve so gradient is visually clear right away from the frontier
-      const effScore = 1 - Math.sqrt(domFrac);
-
-      const c1 = lerpRGB(STOPS_P1, v1);
-      const c2 = lerpRGB(STOPS_P2, v2);
-      const c3 = lerpRGB(STOPS_EFF, effScore);
-      const off = (py * CW + px) * 4;
-      [c1, c2, c3].forEach((col, k) => {
-        imgs[k].data[off] = col[0];
-        imgs[k].data[off + 1] = col[1];
-        imgs[k].data[off + 2] = col[2];
-        imgs[k].data[off + 3] = 255;
-      });
+      const dom = dominatingAreaFraction2D(hull, totA, v1, v2);
+      pixels.push((py * CW + px) * 4, v1, v2, dom);
     }
   }
-  ctxs.forEach((ctx, k) => ctx.putImageData(imgs[k], 0, 0));
-  cache3P[task.card] = canvases;
-  return canvases;
+  fieldCache3P[task.card] = pixels;
+  return pixels;
 }
 
-// ==================== 4点正四面体 Δ³ 3D 均匀格点与支配度预计算 ====================
+const bmpCache = {};
+function get3PBitmap(task, mapType) {
+  const key = `${task.card}_${mapType}_${mapPalettes[mapType]}_${strongContrast}`;
+  if (bmpCache[key]) return bmpCache[key];
+  const field = get3PField(task);
+  const stops = PALETTES[mapPalettes[mapType]].stops;
+  const oc = document.createElement("canvas");
+  oc.width = CW; oc.height = CH;
+  const ctx = oc.getContext("2d");
+  const img = ctx.createImageData(CW, CH);
+  const data = img.data;
+  for (let i = 0; i < field.length; i += 4) {
+    const off = field[i];
+    const t = mapType === 0 ? shapePref(field[i+1])
+            : (mapType === 1 ? shapePref(field[i+2]) : shapeEff(field[i+3]));
+    const rgb = lerpRGB(stops, t);
+    data[off] = rgb[0]; data[off+1] = rgb[1]; data[off+2] = rgb[2]; data[off+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  bmpCache[key] = oc;
+  return oc;
+}
+
+// ==================== 4点正四面体 Δ³ 格点缓存 ====================
 const TET_V = [
-  { x:  1.0, y: -0.65, z: -0.58 }, // A
-  { x: -1.0, y: -0.65, z: -0.58 }, // B
-  { x:  0.0, y: -0.65, z:  1.15 }, // C
-  { x:  0.0, y:  1.18, z:  0.00 }  // D
+  { x:  1.0, y: -0.65, z: -0.58 },
+  { x: -1.0, y: -0.65, z: -0.58 },
+  { x:  0.0, y: -0.65, z:  1.15 },
+  { x:  0.0, y:  1.18, z:  0.00 }
 ];
 
 const cache4P = {};
 function get4PLattice(task) {
   if (cache4P[task.card]) return cache4P[task.card];
-  const N = 13; // C(16,3) = 560 uniform points in regular tetrahedron
+  const N = 13;
   const pts = [];
-  const u1 = task.pts.map(p => p.x);
-  const u2 = task.pts.map(p => p.y);
+  const u1 = task.pts.map(p => p.x), u2 = task.pts.map(p => p.y);
   for (let i = 0; i <= N; i++) {
     for (let j = 0; j <= N - i; j++) {
       for (let k = 0; k <= N - i - j; k++) {
         const m = N - i - j - k;
         const w = [i/N, j/N, k/N, m/N];
-        const x3 = w[0]*TET_V[0].x + w[1]*TET_V[1].x + w[2]*TET_V[2].x + w[3]*TET_V[3].x;
-        const y3 = w[0]*TET_V[0].y + w[1]*TET_V[1].y + w[2]*TET_V[2].y + w[3]*TET_V[3].y;
-        const z3 = w[0]*TET_V[0].z + w[1]*TET_V[1].z + w[2]*TET_V[2].z + w[3]*TET_V[3].z;
-        const v1 = w[0]*u1[0] + w[1]*u1[1] + w[2]*u1[2] + w[3]*u1[3];
-        const v2 = w[0]*u2[0] + w[1]*u2[1] + w[2]*u2[2] + w[3]*u2[3];
-        const onBoundary = (i===0 || j===0 || k===0 || m===0);
-        pts.push({ w, x3, y3, z3, v1, v2, onBoundary, eff: 1 });
+        pts.push({
+          x3: w[0]*TET_V[0].x + w[1]*TET_V[1].x + w[2]*TET_V[2].x + w[3]*TET_V[3].x,
+          y3: w[0]*TET_V[0].y + w[1]*TET_V[1].y + w[2]*TET_V[2].y + w[3]*TET_V[3].y,
+          z3: w[0]*TET_V[0].z + w[1]*TET_V[1].z + w[2]*TET_V[2].z + w[3]*TET_V[3].z,
+          v1: w[0]*u1[0] + w[1]*u1[1] + w[2]*u1[2] + w[3]*u1[3],
+          v2: w[0]*u2[0] + w[1]*u2[1] + w[2]*u2[2] + w[3]*u2[3],
+          onBoundary: (i===0 || j===0 || k===0 || m===0),
+          dom: 0
+        });
       }
     }
   }
@@ -515,22 +595,25 @@ function get4PLattice(task) {
     let domCount = 0;
     for (let b = 0; b < total; b++) {
       const pb = pts[b];
-      if (pb.v1 >= pa.v1 - 1e-6 && pb.v2 >= pa.v2 - 1e-6 && (pb.v1 + pb.v2 > pa.v1 + pa.v2 + 1e-5)) {
-        domCount++;
-      }
+      if (pb.v1 >= pa.v1 - 1e-6 && pb.v2 >= pa.v2 - 1e-6 && (pb.v1 + pb.v2 > pa.v1 + pa.v2 + 1e-5)) domCount++;
     }
-    pa.eff = 1 - Math.sqrt(domCount / total);
+    pa.dom = domCount / total;
   }
   cache4P[task.card] = pts;
   return pts;
 }
 
-// ==================== 全局状态 ====================
-let currentIdx = 2; // Default K03 (3P-CAP-25) so user immediately sees rich 3-map equilateral triangle!
-let weights = [];   // integer percentages summing to 100
-let rotY = 0.52, rotX = 0.34; // synced 3D rotation for 4P tetrahedra
+// ==================== 状态 ====================
+const LS_PAL = "coop_exp2_palettes_v1";
+let currentIdx = 2; // K03
+let weights = [];
+let rotY = 0.52, rotX = 0.34;
 
-function initFromQuery() {
+function initState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_PAL) || "null");
+    if (Array.isArray(saved) && saved.length === 3 && saved.every(k => PALETTES[k])) mapPalettes = saved;
+  } catch (_) {}
   const params = new URLSearchParams(location.search);
   if (params.get("card")) {
     const idx = TASKS.findIndex(t => t.card.toLowerCase() === params.get("card").toLowerCase());
@@ -545,10 +628,8 @@ function resetWeights() {
   weights = new Array(n).fill(0);
   if (effEdges.length > 0) {
     const [la, lb] = effEdges[0];
-    const ia = t.pts.findIndex(p => p.l === la);
-    const ib = t.pts.findIndex(p => p.l === lb);
-    weights[ia] = 50;
-    weights[ib] = 50;
+    weights[t.pts.findIndex(p => p.l === la)] = 50;
+    weights[t.pts.findIndex(p => p.l === lb)] = 50;
   } else {
     weights[0] = 50; weights[1] = 50;
   }
@@ -566,68 +647,58 @@ function roundTo100(rawArr, step) {
   return out;
 }
 
-// ==================== 渲染三张同步图 ====================
+// ==================== 绘图 ====================
 function draw2PMap(ctx, mapType, task) {
   ctx.clearRect(0, 0, CW, CH);
-  const xL = 44, xR = CW - 44, yM = CH / 2;
-  const barH = 34;
-
-  // Color gradient along symmetric segment A -- B
+  const xL = 36, xR = CW - 36, yM = CH / 2, barH = 34;
+  const stops = PALETTES[mapPalettes[mapType]].stops;
   const grad = ctx.createLinearGradient(xL, 0, xR, 0);
-  const stops = mapType === 0 ? STOPS_P1 : (mapType === 1 ? STOPS_P2 : STOPS_EFF);
-  for (let s = 0; s <= 10; s++) {
-    const t = s / 10; // t=0 is A, t=1 is B
+  for (let s = 0; s <= 12; s++) {
+    const t = s / 12;
     const v1 = (1-t)*task.pts[0].x + t*task.pts[1].x;
     const v2 = (1-t)*task.pts[0].y + t*task.pts[1].y;
-    const val = mapType === 0 ? v1 : (mapType === 1 ? v2 : 1.0);
+    const val = mapType === 0 ? shapePref(v1) : (mapType === 1 ? shapePref(v2) : 1.0);
     grad.addColorStop(t, rgbStr(lerpRGB(stops, val)));
   }
-
   ctx.fillStyle = grad;
-  ctx.strokeStyle = "#94a3b8";
+  ctx.strokeStyle = "#64748b";
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.roundRect(xL, yM - barH/2, xR - xL, barH, 10);
-  ctx.fill();
-  ctx.stroke();
+  ctx.fill(); ctx.stroke();
 
-  // Endpoint labels
   ctx.fillStyle = "#0f172a";
-  ctx.font = "700 14px -apple-system, PingFang SC, sans-serif";
+  ctx.font = "700 13px -apple-system, PingFang SC, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("项目 A", xL, yM + barH/2 + 24);
-  ctx.fillText("项目 B", xR, yM + barH/2 + 24);
+  ctx.fillText("项目 A", xL, yM + barH/2 + 22);
+  ctx.fillText("项目 B", xR, yM + barH/2 + 22);
 
-  // Synced red dot
-  const sum = weights.reduce((a, b) => a + b, 0);
-  if (sum === 100) {
-    const px = xL + (weights[1] / 100) * (xR - xL);
-    drawMarker(ctx, px, yM);
+  if (weights.reduce((a, b) => a + b, 0) === 100) {
+    drawMarker(ctx, xL + (weights[1] / 100) * (xR - xL), yM);
   }
 }
 
 function draw3PMap(ctx, mapType, task) {
   ctx.clearRect(0, 0, CW, CH);
-  const bmps = get3PBitmaps(task);
-  ctx.drawImage(bmps[mapType], 0, 0);
+  ctx.drawImage(get3PBitmap(task, mapType), 0, 0);
 
-  // Clean equilateral triangle border
   ctx.beginPath();
   ctx.moveTo(EQ_V[0].x, EQ_V[0].y);
   ctx.lineTo(EQ_V[1].x, EQ_V[1].y);
   ctx.lineTo(EQ_V[2].x, EQ_V[2].y);
   ctx.closePath();
-  ctx.strokeStyle = "rgba(15,23,42,0.45)";
-  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = "rgba(15,23,42,0.5)";
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // On Map 3 (Efficiency), reinforce the 100%-efficient edge(s) subtly in darkest emerald
+  // Reinforce 100%-efficient edge(s) with darkest color of Map 3's chosen palette
   if (mapType === 2) {
-    const effEdges = paretoFrontierEdges(task.pts);
-    ctx.strokeStyle = "rgb(6,78,59)";
-    ctx.lineWidth = 3.6;
+    const stops = PALETTES[mapPalettes[2]].stops;
+    const dark = stops[stops.length - 1];
+    ctx.strokeStyle = rgbStr(dark);
+    ctx.lineWidth = 3.8;
     ctx.lineCap = "round";
-    for (const [la, lb] of effEdges) {
+    for (const [la, lb] of paretoFrontierEdges(task.pts)) {
       const ia = task.pts.findIndex(p => p.l === la);
       const ib = task.pts.findIndex(p => p.l === lb);
       ctx.beginPath();
@@ -637,22 +708,19 @@ function draw3PMap(ctx, mapType, task) {
     }
   }
 
-  // Vertex dots and labels (NO numbers!)
-  const offsets = [[-4, 21], [4, 21], [0, -14]];
+  const offsets = [[-4, 19], [4, 19], [0, -12]];
   task.pts.forEach((p, idx) => {
     const v = EQ_V[idx];
     ctx.beginPath();
-    ctx.arc(v.x, v.y, 4.2, 0, Math.PI * 2);
+    ctx.arc(v.x, v.y, 4, 0, Math.PI * 2);
     ctx.fillStyle = "#0f172a";
     ctx.fill();
-    ctx.font = "800 14px -apple-system, PingFang SC, sans-serif";
+    ctx.font = "800 13px -apple-system, PingFang SC, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(`项目 ${p.l}`, v.x + offsets[idx][0], v.y + offsets[idx][1]);
   });
 
-  // Synced red marker
-  const sum = weights.reduce((a, b) => a + b, 0);
-  if (sum === 100) {
+  if (weights.reduce((a, b) => a + b, 0) === 100) {
     const px = (weights[0]*EQ_V[0].x + weights[1]*EQ_V[1].x + weights[2]*EQ_V[2].x) / 100;
     const py = (weights[0]*EQ_V[0].y + weights[1]*EQ_V[1].y + weights[2]*EQ_V[2].y) / 100;
     drawMarker(ctx, px, py);
@@ -666,71 +734,66 @@ function proj3D(p) {
   const z1 = -p.x * sy + p.z * cy;
   const y2 = p.y * cx - z1 * sx;
   const z2 = p.y * sx + z1 * cx;
-  const sc = 96 / (3.35 - z2 * 0.45);
-  return { x: CW/2 + x1 * sc * 2.55, y: CH/2 + 8 - y2 * sc * 2.55, z: z2 };
+  const sc = 82 / (3.35 - z2 * 0.45);
+  return { x: CW/2 + x1 * sc * 2.55, y: CH/2 + 6 - y2 * sc * 2.55, z: z2 };
 }
 
 function draw4PMap(ctx, mapType, task) {
   ctx.clearRect(0, 0, CW, CH);
   const lattice = get4PLattice(task);
-  const stops = mapType === 0 ? STOPS_P1 : (mapType === 1 ? STOPS_P2 : STOPS_EFF);
-
-  // Project and depth-sort 3D simplex points (painter's algorithm)
+  const stops = PALETTES[mapPalettes[mapType]].stops;
   const projected = lattice.map(pt => {
     const pr = proj3D({ x: pt.x3, y: pt.y3, z: pt.z3 });
-    const val = mapType === 0 ? pt.v1 : (mapType === 1 ? pt.v2 : pt.eff);
+    const val = mapType === 0 ? shapePref(pt.v1)
+              : (mapType === 1 ? shapePref(pt.v2) : shapeEff(pt.dom));
     return { x: pr.x, y: pr.y, z: pr.z, val, onBoundary: pt.onBoundary };
   });
   projected.sort((a, b) => a.z - b.z);
 
-  // Draw translucent volume field: darker = higher value (stronger alpha & slightly larger)
   for (const pt of projected) {
     const col = lerpRGB(stops, pt.val);
-    const alpha = 0.14 + Math.pow(pt.val, 1.35) * 0.72;
-    const r = pt.onBoundary ? (3.2 + pt.val * 2.2) : (2.6 + pt.val * 1.8);
+    const alpha = 0.16 + Math.pow(pt.val, 1.25) * 0.78;
+    const r = pt.onBoundary ? (2.8 + pt.val * 2.3) : (2.2 + pt.val * 1.9);
     ctx.beginPath();
     ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
     ctx.fillStyle = rgbStr(col, alpha);
     ctx.fill();
   }
 
-  // Draw tetrahedron wireframe edges
   const pv = TET_V.map(v => proj3D(v));
   const edges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
   const effEdges = paretoFrontierEdges(task.pts);
   const isEff = (i, j) => effEdges.some(([a, b]) =>
     (task.pts[i].l===a && task.pts[j].l===b) || (task.pts[i].l===b && task.pts[j].l===a));
+  const dark = stops[stops.length - 1];
 
   for (const [i, j] of edges) {
     ctx.beginPath();
     ctx.moveTo(pv[i].x, pv[i].y);
     ctx.lineTo(pv[j].x, pv[j].y);
     if (mapType === 2 && isEff(i, j)) {
-      ctx.strokeStyle = "rgb(6,78,59)";
+      ctx.strokeStyle = rgbStr(dark);
       ctx.lineWidth = 3.8;
     } else {
       ctx.strokeStyle = "rgba(15,23,42,0.35)";
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.1;
     }
     ctx.stroke();
   }
 
-  // Vertex dots & labels
   pv.forEach((v, i) => {
     ctx.beginPath();
-    ctx.arc(v.x, v.y, 4.5, 0, Math.PI * 2);
+    ctx.arc(v.x, v.y, 4, 0, Math.PI * 2);
     ctx.fillStyle = "#0f172a";
     ctx.fill();
-    const dx = v.x >= CW/2 ? 16 : -16;
-    const dy = v.y <= CH/2 ? -10 : 16;
-    ctx.font = "800 13.5px -apple-system, PingFang SC, sans-serif";
+    const dx = v.x >= CW/2 ? 14 : -14;
+    const dy = v.y <= CH/2 ? -9 : 15;
+    ctx.font = "800 13px -apple-system, PingFang SC, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(task.pts[i].l, v.x + dx, v.y + dy);
   });
 
-  // Synced 3D red marker
-  const sum = weights.reduce((a, b) => a + b, 0);
-  if (sum === 100) {
+  if (weights.reduce((a, b) => a + b, 0) === 100) {
     let x3 = 0, y3 = 0, z3 = 0;
     for (let i = 0; i < 4; i++) {
       const f = weights[i] / 100;
@@ -743,11 +806,11 @@ function draw4PMap(ctx, mapType, task) {
 
 function drawMarker(ctx, x, y) {
   ctx.beginPath();
-  ctx.arc(x, y, 10.5, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(220,38,38,0.22)";
+  ctx.arc(x, y, 9.5, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(x, y, 5.8, 0, Math.PI * 2);
+  ctx.arc(x, y, 5.5, 0, Math.PI * 2);
   ctx.fillStyle = "#dc2626";
   ctx.fill();
   ctx.strokeStyle = "#ffffff";
@@ -755,7 +818,27 @@ function drawMarker(ctx, x, y) {
   ctx.stroke();
 }
 
-const CANVASES = [document.getElementById("c1"), document.getElementById("c2"), document.getElementById("c3")];
+const CANVASES = [document.getElementById("c0"), document.getElementById("c1"), document.getElementById("c2")];
+
+function renderPalettePickers() {
+  for (let m = 0; m < 3; m++) {
+    const palKey = mapPalettes[m];
+    document.getElementById(`g${m}`).style.background = cssGrad(palKey);
+    document.getElementById(`t${m}`).style.color = PALETTES[palKey].titleCol;
+    const box = document.getElementById(`pal${m}`);
+    box.innerHTML = PAL_KEYS.map(k => `
+      <button type="button" class="pal-swatch ${k===palKey?"active":""}"
+        style="background:${cssGrad(k)}" title="${PALETTES[k].name}" data-m="${m}" data-k="${k}"></button>`).join("");
+    box.querySelectorAll(".pal-swatch").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mapPalettes[Number(btn.dataset.m)] = btn.dataset.k;
+        try { localStorage.setItem(LS_PAL, JSON.stringify(mapPalettes)); } catch (_) {}
+        renderPalettePickers();
+        renderMaps();
+      });
+    });
+  }
+}
 
 function renderMaps() {
   const task = TASKS[currentIdx];
@@ -767,11 +850,10 @@ function renderMaps() {
     else if (n === 3) draw3PMap(ctx, idx, task);
     else draw4PMap(ctx, idx, task);
   });
-
-  document.getElementById("card-meta").textContent = `任务卡 ${task.card} · 共 ${n} 个项目`;
+  document.getElementById("card-meta").textContent = `任务卡 ${task.card} · ${n} 个项目`;
   document.getElementById("mode-tip").textContent = n === 4
-    ? "4 点正四面体：拖动任一图可同步 360° 旋转，下方滑块实时联动三图红点"
-    : "三图同步联动：点击或拖动任一图即可查看对应项目比例";
+    ? "4 点正四面体：拖动任一图同步旋转，下方滑块联动三图红点"
+    : "三图同步联动：点击或拖动任一图查看对应比例";
 }
 
 function renderCardStrip() {
@@ -804,19 +886,16 @@ function renderWeights() {
       <input type="range" min="0" max="100" step="1" data-rng="${i}" value="${weights[i]}">
     </div>`).join("");
 
-  // Number edit: allow free manual adjustment
   grid.querySelectorAll("input[data-num]").forEach(inp => {
     inp.addEventListener("input", () => {
       const i = Number(inp.dataset.num);
       weights[i] = Math.max(0, Math.min(100, parseInt(inp.value || "0", 10) || 0));
       const rng = grid.querySelector(`input[data-rng="${i}"]`);
       if (rng) rng.value = weights[i];
-      updateMeta();
-      renderMaps();
+      updateMeta(); renderMaps();
     });
   });
 
-  // Range slider: auto-rebalance remaining items so sum stays exactly 100%!
   grid.querySelectorAll("input[data-rng]").forEach(inp => {
     inp.addEventListener("input", () => {
       const i = Number(inp.dataset.rng);
@@ -831,17 +910,14 @@ function renderWeights() {
       });
       weights = roundTo100(raw, step);
       weights[i] = newVal;
-      // Fix any 1% rounding drift on another index
       const diff = 100 - weights.reduce((a, b) => a + b, 0);
       if (diff !== 0) {
         const j = weights.findIndex((w, idx) => idx !== i && w + diff >= 0);
         if (j >= 0) weights[j] += diff;
       }
-      renderWeights();
-      renderMaps();
+      renderWeights(); renderMaps();
     });
   });
-
   updateMeta();
 }
 
@@ -851,7 +927,6 @@ function updateMeta() {
   const sumEl = document.getElementById("sum-val");
   sumEl.textContent = `${sum}%`;
   sumEl.className = sum === 100 ? "sum-ok" : "sum-bad";
-
   const effEl = document.getElementById("eff-status");
   if (sum !== 100) {
     effEl.innerHTML = `<span class="eff-pill eff-no">请将比例调整至合计 100%</span>`;
@@ -860,22 +935,20 @@ function updateMeta() {
   const u1 = task.pts.reduce((s, p, i) => s + (weights[i]/100)*p.x, 0);
   const u2 = task.pts.reduce((s, p, i) => s + (weights[i]/100)*p.y, 0);
   const hull = convexHull(task.pts);
-  const totA = polyArea(hull);
-  const domFrac = task.pts.length === 2 ? 0 : dominatingAreaFraction2D(hull, totA, u1, u2);
-  if (domFrac < 0.002) {
-    effEl.innerHTML = `<span class="eff-pill eff-yes">✓ 当前为有效方案（无更优支配点）</span>`;
-  } else {
-    effEl.innerHTML = `<span class="eff-pill eff-no">非有效方案（存在同时改善双方的比例）</span>`;
-  }
+  const domFrac = task.pts.length === 2 ? 0 : dominatingAreaFraction2D(hull, polyArea(hull), u1, u2);
+  effEl.innerHTML = domFrac < 0.002
+    ? `<span class="eff-pill eff-yes">✓ 有效方案（无更优支配点）</span>`
+    : `<span class="eff-pill eff-no">非有效方案（约 ${(domFrac*100).toFixed(0)}% 区域更优）</span>`;
 }
 
 function renderAll() {
   renderCardStrip();
+  renderPalettePickers();
   renderMaps();
   renderWeights();
 }
 
-// ==================== 交互：2P/3P 点击拖动选点；4P 拖动同步旋转 ====================
+// ==================== 交互 ====================
 function handleCanvasPick(canvas, e) {
   const task = TASKS[currentIdx];
   const n = task.pts.length;
@@ -885,12 +958,10 @@ function handleCanvasPick(canvas, e) {
   const step = document.getElementById("step5").checked ? 5 : 1;
 
   if (n === 2) {
-    const xL = 44, xR = CW - 44;
-    let t = (px - xL) / (xR - xL);
-    t = Math.max(0, Math.min(1, t));
+    const xL = 36, xR = CW - 36;
+    const t = Math.max(0, Math.min(1, (px - xL) / (xR - xL)));
     weights = roundTo100([1 - t, t], step);
-    renderMaps();
-    renderWeights();
+    renderMaps(); renderWeights();
   } else if (n === 3) {
     const [A, B, C] = EQ_V;
     const det = (B.y - C.y)*(A.x - C.x) + (C.x - B.x)*(A.y - C.y);
@@ -904,24 +975,21 @@ function handleCanvasPick(canvas, e) {
     if (w1 < 0.025) { w1 = 0; const t = w0+w2||1; w0/=t; w2/=t; }
     if (w2 < 0.025) { w2 = 0; const t = w0+w1||1; w0/=t; w1/=t; }
     weights = roundTo100([w0, w1, w2], step);
-    renderMaps();
-    renderWeights();
+    renderMaps(); renderWeights();
   }
 }
 
 CANVASES.forEach(canvas => {
   let active = false, lastX = 0, lastY = 0;
   canvas.addEventListener("pointerdown", e => {
-    active = true;
-    lastX = e.clientX; lastY = e.clientY;
+    active = true; lastX = e.clientX; lastY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
     if (TASKS[currentIdx].pts.length <= 3) handleCanvasPick(canvas, e);
   });
   canvas.addEventListener("pointermove", e => {
     if (!active) return;
-    if (TASKS[currentIdx].pts.length <= 3) {
-      handleCanvasPick(canvas, e);
-    } else {
+    if (TASKS[currentIdx].pts.length <= 3) handleCanvasPick(canvas, e);
+    else {
       rotY += (e.clientX - lastX) * 0.012;
       rotX += (e.clientY - lastY) * 0.012;
       lastX = e.clientX; lastY = e.clientY;
@@ -936,11 +1004,30 @@ document.getElementById("step5").addEventListener("change", () => {
   const step = document.getElementById("step5").checked ? 5 : 1;
   const sum = weights.reduce((a, b) => a + b, 0) || 100;
   weights = roundTo100(weights.map(w => w / sum), step);
-  renderMaps();
-  renderWeights();
+  renderMaps(); renderWeights();
 });
 
-initFromQuery();
+// Layout & Contrast toggles
+const gridEl = document.getElementById("maps-grid");
+const btnRow = document.getElementById("btn-row");
+const btnCol = document.getElementById("btn-col");
+btnRow.addEventListener("click", () => {
+  gridEl.className = "maps-grid force-row";
+  btnRow.classList.add("active"); btnCol.classList.remove("active");
+});
+btnCol.addEventListener("click", () => {
+  gridEl.className = "maps-grid force-col";
+  btnCol.classList.add("active"); btnRow.classList.remove("active");
+});
+const btnCon = document.getElementById("btn-contrast");
+btnCon.addEventListener("click", () => {
+  strongContrast = !strongContrast;
+  btnCon.classList.toggle("active", strongContrast);
+  btnCon.textContent = strongContrast ? "强梯度" : "线性梯度";
+  renderMaps();
+});
+
+initState();
 resetWeights();
 renderAll();
 </script>
