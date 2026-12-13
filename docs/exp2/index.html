@@ -11,9 +11,6 @@
     --ink: #0f172a;
     --muted: #64748b;
     --border: #e2e8f0;
-    --p1: #1d4ed8;
-    --p2: #c2410c;
-    --eff: #047857;
     --accent: #0f766e;
     --accent-soft: #ecfdf5;
     --danger: #dc2626;
@@ -30,11 +27,11 @@
     line-height: 1.4;
   }
   .wrap {
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
   header {
     display: flex;
@@ -43,17 +40,8 @@
     flex-wrap: wrap;
     gap: 6px;
   }
-  header h1 {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-  }
-  .head-tools {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
+  header h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  .head-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .mini-btn {
     padding: 4px 9px;
     border-radius: 7px;
@@ -73,7 +61,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 10px 12px;
+    padding: 9px 12px;
     box-shadow: 0 1px 2px rgba(15,23,42,0.04);
   }
   .section-label {
@@ -96,7 +84,7 @@
   .card-strip::-webkit-scrollbar { display: none; }
   .card-btn {
     flex: 0 0 auto;
-    padding: 6px 11px;
+    padding: 5px 11px;
     border-radius: 9px;
     border: 1.5px solid var(--border);
     background: #fff;
@@ -111,32 +99,86 @@
     border-color: var(--accent);
   }
 
-  /* Default: 3 columns in ONE single row on desktop/tablet/chat! */
+  /* Compact Color-Wheel Control Bar */
+  .color-studio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+  .wheel-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wheel-canvas {
+    width: 44px;
+    height: 44px;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+    flex-shrink: 0;
+  }
+  .wheel-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .wheel-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .wheel-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .grey-btn {
+    padding: 1px 6px;
+    font-size: 10.5px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .grey-btn.active {
+    background: #1f2937;
+    color: #fff;
+    border-color: #1f2937;
+  }
+  .link-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: var(--ink);
+  }
+
+  /* Three Maps Grid: strictly 1 row on wide/chat, compact vertical on portrait phone */
   .maps-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
-  /* Mobile portrait (< 500px): compact vertical stack by default so each plot stays crisp and fits quickly */
   @media (max-width: 500px) {
-    .maps-grid.auto-layout {
-      grid-template-columns: 1fr;
-    }
-    .maps-grid.auto-layout .canvas-wrap {
-      max-width: 220px;
-      margin: 0 auto;
-    }
+    .maps-grid.auto-layout { grid-template-columns: 1fr; }
+    .maps-grid.auto-layout .canvas-wrap { max-width: 235px; margin: 0 auto; }
   }
-  .maps-grid.force-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .maps-grid.force-col {
-    grid-template-columns: 1fr;
-  }
-  .maps-grid.force-col .canvas-wrap {
-    max-width: 230px;
-    margin: 0 auto;
-  }
+  .maps-grid.force-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .maps-grid.force-col { grid-template-columns: 1fr; }
+  .maps-grid.force-col .canvas-wrap { max-width: 245px; margin: 0 auto; }
 
   .map-card {
     background: var(--card);
@@ -156,11 +198,7 @@
     gap: 4px;
     flex-wrap: wrap;
   }
-  .map-title {
-    font-size: 13px;
-    font-weight: 700;
-    margin: 0;
-  }
+  .map-title { font-size: 13px; font-weight: 700; margin: 0; }
   .color-bar {
     display: flex;
     align-items: center;
@@ -170,36 +208,13 @@
     white-space: nowrap;
   }
   .grad {
-    width: 44px;
-    height: 8px;
+    width: 54px;
+    height: 9px;
     border-radius: 999px;
-    border: 1px solid rgba(15,23,42,0.16);
+    border: 1px solid rgba(15,23,42,0.18);
     display: inline-block;
   }
-  .palette-picker {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-  .pal-swatch {
-    width: 22px;
-    height: 12px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(15,23,42,0.18);
-    cursor: pointer;
-    padding: 0;
-    transition: transform .1s, border-color .1s;
-  }
-  .pal-swatch:hover { transform: scale(1.1); }
-  .pal-swatch.active {
-    border-color: #0f172a;
-    box-shadow: 0 0 0 1.5px #0f172a;
-    transform: scale(1.08);
-  }
-  .canvas-wrap {
-    width: 100%;
-  }
+  .canvas-wrap { width: 100%; }
   canvas.simplex-canvas {
     width: 100%;
     height: auto;
@@ -267,32 +282,29 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .sum-ok { color: var(--accent); font-weight: 700; }
   .sum-bad { color: var(--danger); font-weight: 700; }
-  .eff-pill {
+  .stat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
     display: inline-block;
-    padding: 2px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: var(--ink);
   }
-  .eff-yes { background: #dcfce7; color: #166534; }
-  .eff-no { background: #fef3c7; color: #92400e; }
-  .tool-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .tool-row label {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-  }
+  .chip.eff-yes { background: #dcfce7; color: #166534; }
+  .chip.eff-no { background: #fef3c7; color: #92400e; }
+  .tool-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+  .tool-row label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -302,7 +314,6 @@
     <div class="head-tools">
       <button type="button" class="mini-btn" id="btn-row">一排并列</button>
       <button type="button" class="mini-btn" id="btn-col">竖向紧凑</button>
-      <button type="button" class="mini-btn active" id="btn-contrast">强梯度</button>
     </div>
   </header>
 
@@ -314,40 +325,79 @@
     <div class="card-strip" id="card-strip"></div>
   </section>
 
-  <!-- Three Clean Color-Only Maps in ONE row -->
+  <!-- Unified Color Wheel & Standardized Lightness Bar -->
+  <section class="card">
+    <div class="color-studio">
+      <div class="wheel-group">
+        <canvas id="w0" class="wheel-canvas"></canvas>
+        <div class="wheel-info">
+          <div class="wheel-lbl"><span id="w0-lbl">玩家 1 & 2 联动色相</span></div>
+          <div class="wheel-actions">
+            <span>点击色环自由选色</span>
+            <button type="button" class="grey-btn" id="grey0">黑白灰</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="link-toggle">
+        <input type="checkbox" id="link-p12" checked> 玩家 1 与 2 颜色联动
+      </label>
+
+      <div class="wheel-group" id="wg1" style="display:none;">
+        <canvas id="w1" class="wheel-canvas"></canvas>
+        <div class="wheel-info">
+          <div class="wheel-lbl"><span>玩家 2 独立色相</span></div>
+          <div class="wheel-actions">
+            <span>点击色环选色</span>
+            <button type="button" class="grey-btn" id="grey1">黑白灰</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wheel-group">
+        <canvas id="w2" class="wheel-canvas"></canvas>
+        <div class="wheel-info">
+          <div class="wheel-lbl"><span>图三（有效性）色相</span></div>
+          <div class="wheel-actions">
+            <span>点击色环自由选色</span>
+            <button type="button" class="grey-btn" id="grey2">黑白灰</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Ultra-HD Color-Only Maps -->
   <div class="maps-grid auto-layout" id="maps-grid">
     <section class="map-card">
       <div class="map-head">
         <h2 class="map-title" id="t0">图一：玩家 1</h2>
-        <span class="color-bar">差 <i class="grad" id="g0"></i> 好</span>
+        <span class="color-bar">最差 <i class="grad" id="g0"></i> 最好</span>
       </div>
-      <div class="palette-picker" id="pal0" title="点击切换图一配色"></div>
-      <div class="canvas-wrap"><canvas id="c0" class="simplex-canvas" width="280" height="248"></canvas></div>
+      <div class="canvas-wrap"><canvas id="c0" class="simplex-canvas"></canvas></div>
     </section>
 
     <section class="map-card">
       <div class="map-head">
         <h2 class="map-title" id="t1">图二：玩家 2</h2>
-        <span class="color-bar">差 <i class="grad" id="g1"></i> 好</span>
+        <span class="color-bar">最差 <i class="grad" id="g1"></i> 最好</span>
       </div>
-      <div class="palette-picker" id="pal1" title="点击切换图二配色"></div>
-      <div class="canvas-wrap"><canvas id="c1" class="simplex-canvas" width="280" height="248"></canvas></div>
+      <div class="canvas-wrap"><canvas id="c1" class="simplex-canvas"></canvas></div>
     </section>
 
     <section class="map-card">
       <div class="map-head">
         <h2 class="map-title" id="t2">图三：有效性</h2>
-        <span class="color-bar">低 <i class="grad" id="g2"></i> 有效</span>
+        <span class="color-bar">最低 <i class="grad" id="g2"></i> 有效</span>
       </div>
-      <div class="palette-picker" id="pal2" title="点击切换图三配色"></div>
-      <div class="canvas-wrap"><canvas id="c2" class="simplex-canvas" width="280" height="248"></canvas></div>
+      <div class="canvas-wrap"><canvas id="c2" class="simplex-canvas"></canvas></div>
     </section>
   </div>
 
   <!-- Project Proportion Controls -->
   <section class="card">
     <div class="section-label">
-      <span id="mode-tip">三图同步联动：点击或拖动任一图查看对应比例</span>
+      <span id="mode-tip">颜色深浅严格按“比该点更好的元素占比”线性变化 · 点击或拖动任一图查看比例</span>
       <div class="tool-row">
         <label><input type="checkbox" id="step5"> 5% 步长</label>
       </div>
@@ -355,7 +405,7 @@
     <div class="controls-grid" id="weights-grid"></div>
     <div class="bottom-meta">
       <div>比例合计：<span id="sum-val" class="sum-ok">100%</span></div>
-      <div id="eff-status"></div>
+      <div class="stat-chips" id="stat-chips"></div>
     </div>
   </section>
 </div>
@@ -373,45 +423,83 @@ const TASKS = [
   { card: "K09", code: "4P-KINK-85",     pts: [{l:"A",x:0.0,y:0.0},{l:"B",x:1.0,y:0.0},{l:"C",x:0.8,y:0.5},{l:"D",x:0.0,y:1.0}] }
 ];
 
-// ==================== 7 套高对比度科学配色方案（每张图独立可选） ====================
-const PALETTES = {
-  ylgnbu:  { name:"黄青深蓝", titleCol:"#1e3a8a", stops:[[255,255,235],[199,233,180],[65,182,196],[34,94,168],[8,29,88]] },
-  ylorrd:  { name:"黄橙深红", titleCol:"#9a3412", stops:[[255,255,224],[254,217,118],[253,141,60],[227,26,28],[128,0,38]] },
-  viridis: { name:"黄绿深紫", titleCol:"#065f46", stops:[[253,231,37],[122,209,81],[34,168,132],[42,120,142],[68,1,84]] },
-  blues:   { name:"高对比蓝", titleCol:"#1d4ed8", stops:[[255,255,255],[198,219,239],[107,174,214],[33,113,181],[8,48,107]] },
-  greens:  { name:"高对比绿", titleCol:"#047857", stops:[[255,255,255],[199,233,192],[116,196,118],[35,139,69],[0,68,27]] },
-  magma:   { name:"暖金暗紫", titleCol:"#7e22ce", stops:[[252,253,191],[254,176,120],[215,82,107],[114,31,129],[20,14,54]] },
-  greys:   { name:"高对比灰", titleCol:"#1f2937", stops:[[255,255,255],[217,217,217],[150,150,150],[82,82,82],[15,15,15]] }
-};
-const PAL_KEYS = Object.keys(PALETTES);
+// ==================== 统一感知明度标准（OKLCH -> sRGB） ====================
+// 无论选择色环上哪个色相：
+//   t = 0 (最差/最低) => 固定标准最浅明度 L = 0.98 (近纯白)
+//   t = 1 (最好/有效) => 固定标准最深明度 L = 0.24 (深浓同色相)
+//   中间 L(t) = 0.98 - 0.74 * t 严格线性，色度按最大可用 sRGB 色域自适应包络！
+const L_LIGHT = 0.98;
+const L_DARK  = 0.24;
 
-// Default high-contrast palettes: P1 = 黄青深蓝, P2 = 黄橙深红, Eff = 高对比绿 (or viridis!)
-let mapPalettes = ["ylgnbu", "ylorrd", "greens"];
-let strongContrast = true;
-
-function cssGrad(palKey) {
-  const st = PALETTES[palKey].stops;
-  return `linear-gradient(90deg, ${st.map(c => `rgb(${c[0]},${c[1]},${c[2]})`).join(",")})`;
+function linearToSrgb(c) {
+  c = Math.max(0, Math.min(1, c));
+  return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
 }
 
-function lerpRGB(stops, t) {
-  t = Math.max(0, Math.min(1, t));
-  const seg = t * (stops.length - 1);
-  const idx = Math.min(stops.length - 2, Math.floor(seg));
-  const f = seg - idx;
-  const a = stops[idx], b = stops[idx + 1];
+function oklchToLinearRgb(L, C, hRad) {
+  const a = C * Math.cos(hRad);
+  const b = C * Math.sin(hRad);
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+  const l = l_*l_*l_, m = m_*m_*m_, s = s_*s_*s_;
   return [
-    Math.round(a[0] + (b[0] - a[0]) * f),
-    Math.round(a[1] + (b[1] - a[1]) * f),
-    Math.round(a[2] + (b[2] - a[2]) * f)
+    +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
   ];
 }
 
-function rgbStr(rgb, alpha = 1) {
-  return alpha >= 1 ? `rgb(${rgb[0]},${rgb[1]},${rgb[2]})` : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
+function maxInGamutChroma(L, hRad) {
+  let lo = 0, hi = 0.36;
+  for (let iter = 0; iter < 11; iter++) {
+    const mid = (lo + hi) * 0.5;
+    const [r, g, b] = oklchToLinearRgb(L, mid, hRad);
+    if (r >= 0 && r <= 1 && g >= 0 && g <= 1 && b >= 0 && b <= 1) lo = mid;
+    else hi = mid;
+  }
+  return lo;
 }
 
-// ==================== 几何与支配面积计算 ====================
+const lutCache = {};
+function getColorLUT(hueDeg, isGrey) {
+  const key = isGrey ? "grey" : `h${Math.round(hueDeg) % 360}`;
+  if (lutCache[key]) return lutCache[key];
+  const lut = new Uint8Array(256 * 3);
+  const hRad = ((hueDeg % 360) * Math.PI) / 180;
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255;
+    const L = L_LIGHT - (L_LIGHT - L_DARK) * t;
+    let C = 0;
+    if (!isGrey) {
+      const cMax = maxInGamutChroma(L, hRad);
+      // Smooth envelope: gentle chroma near white/black, rich vibrant chroma across mid-deep range
+      const env = Math.sin(Math.PI * Math.pow(t, 0.78));
+      C = Math.min(cMax * 0.92, 0.20 * (0.35 + 0.65 * env));
+    }
+    const [lr, lg, lb] = oklchToLinearRgb(L, C, hRad);
+    lut[i * 3]     = Math.round(linearToSrgb(lr) * 255);
+    lut[i * 3 + 1] = Math.round(linearToSrgb(lg) * 255);
+    lut[i * 3 + 2] = Math.round(linearToSrgb(lb) * 255);
+  }
+  lutCache[key] = lut;
+  return lut;
+}
+
+function sampleLUT(lut, t) {
+  const idx = Math.max(0, Math.min(255, Math.round(t * 255))) * 3;
+  return [lut[idx], lut[idx + 1], lut[idx + 2]];
+}
+
+function lutCssGradient(lut) {
+  const stops = [0, 0.25, 0.5, 0.75, 1].map(t => {
+    const [r, g, b] = sampleLUT(lut, t);
+    return `rgb(${r},${g},${b})`;
+  });
+  return `linear-gradient(90deg, ${stops.join(",")})`;
+}
+
+// ==================== 精确几何测度（严格按“比它更好的元素占比”） ====================
 function cross2(o, a, b) { return (a.x - o.x)*(b.y - o.y) - (a.y - o.y)*(b.x - o.x); }
 
 function convexHull(pts) {
@@ -453,14 +541,29 @@ function clipHalf(poly, insideFn, interFn) {
   return out;
 }
 
-function dominatingAreaFraction2D(hull, totalArea, u1, u2) {
-  if (totalArea < 1e-9) return 0;
-  let poly = clipHalf(hull, p => p.x >= u1 - 1e-10,
-    (A, B) => ({ x: u1, y: A.y + (B.y - A.y)*(u1 - A.x)/((B.x - A.x) || 1e-12) }));
-  if (!poly.length) return 0;
-  poly = clipHalf(poly, p => p.y >= u2 - 1e-10,
-    (A, B) => ({ x: A.x + (B.x - A.x)*(u2 - A.y)/((B.y - A.y) || 1e-12), y: u2 }));
-  return Math.max(0, Math.min(1, polyArea(poly) / totalArea));
+function clipXge(poly, x0) {
+  return clipHalf(poly, p => p.x >= x0 - 1e-10,
+    (A, B) => ({ x: x0, y: A.y + (B.y - A.y)*(x0 - A.x)/((B.x - A.x) || 1e-12) }));
+}
+function clipYge(poly, y0) {
+  return clipHalf(poly, p => p.y >= y0 - 1e-10,
+    (A, B) => ({ x: A.x + (B.x - A.x)*(y0 - A.y)/((B.y - A.y) || 1e-12), y: y0 }));
+}
+
+// Exact measure fractions on a 2D non-degenerate triangle (affine bijection Δ² <-> W):
+// b1 = μ({q : u1(q) > u1(p)}) / μ(Δ²)
+// b2 = μ({q : u2(q) > u2(p)}) / μ(Δ²)
+// dom = μ({q : u1(q) >= u1(p) and u2(q) >= u2(p)}) / μ(Δ²)
+function exactMeasures2D(hull, totA, u1, u2) {
+  if (totA < 1e-10) return { b1: 1 - u1, b2: 1 - u2, dom: 0 };
+  const px = clipXge(hull, u1);
+  const py = clipYge(hull, u2);
+  const pxy = px.length ? clipYge(px, u2) : [];
+  return {
+    b1: Math.max(0, Math.min(1, polyArea(px) / totA)),
+    b2: Math.max(0, Math.min(1, polyArea(py) / totA)),
+    dom: Math.max(0, Math.min(1, polyArea(pxy) / totA))
+  };
 }
 
 function paretoFrontierEdges(pts) {
@@ -486,90 +589,111 @@ function paretoFrontierEdges(pts) {
   return edges;
 }
 
-// Contrast shaping so gradient dynamic range is rich and immediately legible
-function shapePref(v) {
-  if (!strongContrast) return v;
-  // Gentle S-curve expanding mid-range contrast while preserving [0,1] endpoints
-  return Math.max(0, Math.min(1, 0.5 + 0.5 * Math.tanh(2.1 * (v - 0.5)) / Math.tanh(1.05)));
-}
-function shapeEff(domFrac) {
-  // domFrac = 0 => 1.0 (darkest efficient); domFrac > 0 => drops crisply!
-  const gamma = strongContrast ? 0.34 : 0.55;
-  return Math.max(0, Math.min(1, 1 - Math.pow(Math.max(0, domFrac), gamma)));
-}
-
-// ==================== 3点正三角形基础数值缓存（换色时瞬时重着） ====================
-const CW = 280, CH = 248;
+// ==================== 超高清 HiDPI 画布与精确比例场缓存 ====================
+const LOG_W = 300, LOG_H = 266;
+const DPR = Math.min(Math.max(window.devicePixelRatio || 2, 2), 3); // At least 2x Ultra-HD!
 const EQ_V = [
-  { x: 34,  y: 214 }, // A
-  { x: 246, y: 214 }, // B
-  { x: 140, y: 34  }  // C
+  { x: 34,  y: 228 }, // A
+  { x: 266, y: 228 }, // B
+  { x: 150, y: 27  }  // C
 ];
 
-const fieldCache3P = {};
+// High-res offscreen field (2x supersampled inside equilateral triangle, clipped with anti-aliased vector path!)
+const FW = LOG_W * 2, FH = LOG_H * 2;
+const EQ_F = EQ_V.map(v => ({ x: v.x * 2, y: v.y * 2 }));
+const field3PCache = {};
+
 function get3PField(task) {
-  if (fieldCache3P[task.card]) return fieldCache3P[task.card];
+  if (field3PCache[task.card]) return field3PCache[task.card];
   const hull = convexHull(task.pts);
   const totA = polyArea(hull);
-  const [A, B, C] = EQ_V;
+  const [A, B, C] = EQ_F;
   const det = (B.y - C.y)*(A.x - C.x) + (C.x - B.x)*(A.y - C.y);
   const u1 = task.pts.map(p => p.x), u2 = task.pts.map(p => p.y);
 
-  const pixels = [];
-  for (let py = 32; py <= 216; py++) {
-    for (let px = 32; px <= 248; px++) {
+  // Compute bounding box with 3px overscan so vector clip edge has zero fringe/aliasing
+  const minY = Math.max(0, Math.floor(C.y) - 3);
+  const maxY = Math.min(FH - 1, Math.ceil(A.y) + 3);
+  const minX = Math.max(0, Math.floor(A.x) - 3);
+  const maxX = Math.min(FW - 1, Math.ceil(B.x) + 3);
+
+  const offsets = [];
+  const t1Arr = [];
+  const t2Arr = [];
+  const domArr = [];
+  let maxDom = 0;
+
+  for (let py = minY; py <= maxY; py++) {
+    for (let px = minX; px <= maxX; px++) {
       const w0 = ((B.y - C.y)*(px - C.x) + (C.x - B.x)*(py - C.y)) / det;
       const w1 = ((C.y - A.y)*(px - C.x) + (A.x - C.x)*(py - C.y)) / det;
       const w2 = 1 - w0 - w1;
-      if (w0 < -0.002 || w1 < -0.002 || w2 < -0.002) continue;
+      if (w0 < -0.025 || w1 < -0.025 || w2 < -0.025) continue;
       const cw0 = Math.max(0, w0), cw1 = Math.max(0, w1), cw2 = Math.max(0, w2);
       const s = cw0 + cw1 + cw2 || 1;
       const p0 = cw0/s, p1 = cw1/s, p2 = cw2/s;
       const v1 = p0*u1[0] + p1*u1[1] + p2*u1[2];
       const v2 = p0*u2[0] + p1*u2[1] + p2*u2[2];
-      const dom = dominatingAreaFraction2D(hull, totA, v1, v2);
-      pixels.push((py * CW + px) * 4, v1, v2, dom);
+      const m = exactMeasures2D(hull, totA, v1, v2);
+      offsets.push((py * FW + px) * 4);
+      t1Arr.push(1 - m.b1);
+      t2Arr.push(1 - m.b2);
+      domArr.push(m.dom);
+      if (w0 >= 0 && w1 >= 0 && w2 >= 0 && m.dom > maxDom) maxDom = m.dom;
     }
   }
-  fieldCache3P[task.card] = pixels;
-  return pixels;
+  const n = offsets.length;
+  const t3Arr = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    t3Arr[i] = maxDom > 1e-6 ? Math.max(0, Math.min(1, 1 - domArr[i] / maxDom)) : 1.0;
+  }
+  const res = {
+    offsets: new Int32Array(offsets),
+    t1: new Float32Array(t1Arr),
+    t2: new Float32Array(t2Arr),
+    t3: t3Arr,
+    maxDom
+  };
+  field3PCache[task.card] = res;
+  return res;
 }
 
-const bmpCache = {};
-function get3PBitmap(task, mapType) {
-  const key = `${task.card}_${mapType}_${mapPalettes[mapType]}_${strongContrast}`;
-  if (bmpCache[key]) return bmpCache[key];
-  const field = get3PField(task);
-  const stops = PALETTES[mapPalettes[mapType]].stops;
+const bmp3PCache = {};
+function get3PBitmap(task, mapType, lutKey, lut) {
+  const key = `${task.card}_${mapType}_${lutKey}`;
+  if (bmp3PCache[key]) return bmp3PCache[key];
+  const f = get3PField(task);
+  const tArr = mapType === 0 ? f.t1 : (mapType === 1 ? f.t2 : f.t3);
   const oc = document.createElement("canvas");
-  oc.width = CW; oc.height = CH;
+  oc.width = FW; oc.height = FH;
   const ctx = oc.getContext("2d");
-  const img = ctx.createImageData(CW, CH);
+  const img = ctx.createImageData(FW, FH);
   const data = img.data;
-  for (let i = 0; i < field.length; i += 4) {
-    const off = field[i];
-    const t = mapType === 0 ? shapePref(field[i+1])
-            : (mapType === 1 ? shapePref(field[i+2]) : shapeEff(field[i+3]));
-    const rgb = lerpRGB(stops, t);
-    data[off] = rgb[0]; data[off+1] = rgb[1]; data[off+2] = rgb[2]; data[off+3] = 255;
+  const offs = f.offsets;
+  for (let i = 0; i < offs.length; i++) {
+    const off = offs[i];
+    const ci = Math.max(0, Math.min(255, Math.round(tArr[i] * 255))) * 3;
+    data[off]     = lut[ci];
+    data[off + 1] = lut[ci + 1];
+    data[off + 2] = lut[ci + 2];
+    data[off + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
-  bmpCache[key] = oc;
+  bmp3PCache[key] = oc;
   return oc;
 }
 
-// ==================== 4点正四面体 Δ³ 格点缓存 ====================
+// ==================== 4点正四面体 Δ³ 精确比例测度（按更好元素数量严格线性） ====================
 const TET_V = [
   { x:  1.0, y: -0.65, z: -0.58 },
   { x: -1.0, y: -0.65, z: -0.58 },
   { x:  0.0, y: -0.65, z:  1.15 },
   { x:  0.0, y:  1.18, z:  0.00 }
 ];
-
 const cache4P = {};
 function get4PLattice(task) {
   if (cache4P[task.card]) return cache4P[task.card];
-  const N = 13;
+  const N = 15; // C(18,3) = 816 crisp uniformly distributed points inside Δ³
   const pts = [];
   const u1 = task.pts.map(p => p.x), u2 = task.pts.map(p => p.y);
   for (let i = 0; i <= N; i++) {
@@ -584,41 +708,377 @@ function get4PLattice(task) {
           v1: w[0]*u1[0] + w[1]*u1[1] + w[2]*u1[2] + w[3]*u1[3],
           v2: w[0]*u2[0] + w[1]*u2[1] + w[2]*u2[2] + w[3]*u2[3],
           onBoundary: (i===0 || j===0 || k===0 || m===0),
-          dom: 0
+          t1: 0, t2: 0, t3: 1
         });
       }
     }
   }
   const total = pts.length;
+  let maxDom = 0;
+  const domRaw = new Float32Array(total);
   for (let a = 0; a < total; a++) {
     const pa = pts[a];
-    let domCount = 0;
+    let better1 = 0, better2 = 0, dom = 0;
     for (let b = 0; b < total; b++) {
       const pb = pts[b];
-      if (pb.v1 >= pa.v1 - 1e-6 && pb.v2 >= pa.v2 - 1e-6 && (pb.v1 + pb.v2 > pa.v1 + pa.v2 + 1e-5)) domCount++;
+      if (pb.v1 > pa.v1 + 1e-6) better1++;
+      if (pb.v2 > pa.v2 + 1e-6) better2++;
+      if (pb.v1 >= pa.v1 - 1e-6 && pb.v2 >= pa.v2 - 1e-6 && (pb.v1 + pb.v2 > pa.v1 + pa.v2 + 1e-5)) dom++;
     }
-    pa.dom = domCount / total;
+    pa.t1 = 1 - better1 / total;
+    pa.t2 = 1 - better2 / total;
+    domRaw[a] = dom / total;
+    if (domRaw[a] > maxDom) maxDom = domRaw[a];
   }
-  cache4P[task.card] = pts;
-  return pts;
+  for (let a = 0; a < total; a++) {
+    pts[a].t3 = maxDom > 1e-6 ? Math.max(0, Math.min(1, 1 - domRaw[a] / maxDom)) : 1.0;
+  }
+  cache4P[task.card] = { pts, maxDom };
+  return cache4P[task.card];
 }
 
-// ==================== 状态 ====================
-const LS_PAL = "coop_exp2_palettes_v1";
-let currentIdx = 2; // K03
+// ==================== 全局状态与色环控制 ====================
+const LS_COL = "coop_exp2_oklch_v3";
+let colorState = {
+  linked: true,
+  hues: [255, 38, 152], // OKLCH hue degrees: Blue, Orange, Emerald Green
+  grey: [false, false, false]
+};
+let currentIdx = 2; // Default K03
 let weights = [];
 let rotY = 0.52, rotX = 0.34;
 
-function initState() {
+function loadColorState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(LS_PAL) || "null");
-    if (Array.isArray(saved) && saved.length === 3 && saved.every(k => PALETTES[k])) mapPalettes = saved;
+    const s = JSON.parse(localStorage.getItem(LS_COL) || "null");
+    if (s && Array.isArray(s.hues) && s.hues.length === 3) colorState = s;
   } catch (_) {}
-  const params = new URLSearchParams(location.search);
-  if (params.get("card")) {
-    const idx = TASKS.findIndex(t => t.card.toLowerCase() === params.get("card").toLowerCase());
-    if (idx >= 0) currentIdx = idx;
+  document.getElementById("link-p12").checked = !!colorState.linked;
+}
+function saveColorState() {
+  try { localStorage.setItem(LS_COL, JSON.stringify(colorState)); } catch (_) {}
+}
+function effectiveColor(mapIdx) {
+  const src = (mapIdx === 1 && colorState.linked) ? 0 : mapIdx;
+  const hue = colorState.hues[src];
+  const isGrey = colorState.grey[src];
+  const lut = getColorLUT(hue, isGrey);
+  const key = isGrey ? "grey" : `h${Math.round(hue) % 360}`;
+  return { hue, isGrey, lut, key };
+}
+
+// Draw interactive 360-degree OKLCH hue ring (Retina crisp!)
+function drawHueWheel(canvas, idx) {
+  const size = 44;
+  canvas.width = size * DPR;
+  canvas.height = size * DPR;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+
+  const cx = size / 2, cy = size / 2;
+  const rOut = 20, rIn = 11.5;
+
+  // Draw 180 smooth hue wedges around the circle
+  for (let deg = 0; deg < 360; deg += 2) {
+    const lut = getColorLUT(deg, false);
+    const [r, g, b] = sampleLUT(lut, 0.55);
+    const a0 = ((deg - 1.2) * Math.PI) / 180;
+    const a1 = ((deg + 1.2) * Math.PI) / 180;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rOut, a0, a1);
+    ctx.arc(cx, cy, rIn, a1, a0, true);
+    ctx.closePath();
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.fill();
   }
+
+  // Center preview dot (current darkest color)
+  const isGrey = colorState.grey[idx];
+  const lutCur = getColorLUT(colorState.hues[idx], isGrey);
+  const [cr, cg, cb] = sampleLUT(lutCur, 0.72);
+  ctx.beginPath();
+  ctx.arc(cx, cy, rIn - 2.5, 0, Math.PI * 2);
+  ctx.fillStyle = `rgb(${cr},${cg},${cb})`;
+  ctx.fill();
+
+  // Indicator dot on ring if not grey
+  if (!isGrey) {
+    const rad = (colorState.hues[idx] * Math.PI) / 180;
+    const rMid = (rOut + rIn) * 0.5;
+    const ix = cx + Math.cos(rad) * rMid;
+    const iy = cy + Math.sin(rad) * rMid;
+    ctx.beginPath();
+    ctx.arc(ix, iy, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+}
+
+function bindHueWheel(canvas, idx) {
+  function pick(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    let deg = (Math.atan2(y, x) * 180) / Math.PI;
+    if (deg < 0) deg += 360;
+    colorState.hues[idx] = Math.round(deg);
+    colorState.grey[idx] = false;
+    saveColorState();
+    renderColorControls();
+    renderMaps();
+  }
+  let down = false;
+  canvas.addEventListener("pointerdown", e => { down = true; canvas.setPointerCapture(e.pointerId); pick(e); });
+  canvas.addEventListener("pointermove", e => { if (down) pick(e); });
+  canvas.addEventListener("pointerup", () => { down = false; });
+  canvas.addEventListener("pointercancel", () => { down = false; });
+}
+
+function renderColorControls() {
+  document.getElementById("wg1").style.display = colorState.linked ? "none" : "flex";
+  document.getElementById("w0-lbl").textContent = colorState.linked ? "玩家 1 & 2 联动色相" : "玩家 1 独立色相";
+  [0, 1, 2].forEach(i => {
+    drawHueWheel(document.getElementById(`w${i}`), i);
+    document.getElementById(`grey${i}`).classList.toggle("active", !!colorState.grey[i]);
+    const eff = effectiveColor(i);
+    document.getElementById(`g${i}`).style.background = lutCssGradient(eff.lut);
+    const [tr, tg, tb] = sampleLUT(eff.lut, 0.92);
+    document.getElementById(`t${i}`).style.color = `rgb(${tr},${tg},${tb})`;
+  });
+}
+
+// ==================== 超高清矢量+位图混合渲染 ====================
+const CANVASES = [document.getElementById("c0"), document.getElementById("c1"), document.getElementById("c2")];
+CANVASES.forEach(c => {
+  c.width = LOG_W * DPR;
+  c.height = LOG_H * DPR;
+});
+
+function drawMarker(ctx, x, y) {
+  ctx.beginPath();
+  ctx.arc(x, y, 9.5, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255,255,255,0.75)";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#dc2626";
+  ctx.fill();
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function draw2PMap(ctx, mapType, task) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, LOG_W, LOG_H);
+  const xL = 38, xR = LOG_W - 38, yM = LOG_H / 2, barH = 38;
+  const { lut } = effectiveColor(mapType);
+
+  const grad = ctx.createLinearGradient(xL, 0, xR, 0);
+  for (let s = 0; s <= 16; s++) {
+    const t = s / 16;
+    const v1 = (1-t)*task.pts[0].x + t*task.pts[1].x;
+    const v2 = (1-t)*task.pts[0].y + t*task.pts[1].y;
+    const score = mapType === 0 ? v1 : (mapType === 1 ? v2 : 1.0);
+    const [r, g, b] = sampleLUT(lut, score);
+    grad.addColorStop(t, `rgb(${r},${g},${b})`);
+  }
+  ctx.fillStyle = grad;
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.roundRect(xL, yM - barH/2, xR - xL, barH, 10);
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "700 13.5px -apple-system, PingFang SC, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("项目 A", xL, yM + barH/2 + 24);
+  ctx.fillText("项目 B", xR, yM + barH/2 + 24);
+
+  if (weights.reduce((a, b) => a + b, 0) === 100) {
+    drawMarker(ctx, xL + (weights[1] / 100) * (xR - xL), yM);
+  }
+}
+
+function draw3PMap(ctx, mapType, task) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, LOG_W, LOG_H);
+  const { lut, key } = effectiveColor(mapType);
+  const bmp = get3PBitmap(task, mapType, key, lut);
+
+  // Anti-aliased vector clip path -> silky smooth edges with ZERO jagged aliasing!
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(EQ_V[0].x, EQ_V[0].y);
+  ctx.lineTo(EQ_V[1].x, EQ_V[1].y);
+  ctx.lineTo(EQ_V[2].x, EQ_V[2].y);
+  ctx.closePath();
+  ctx.clip();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bmp, 0, 0, LOG_W, LOG_H);
+  ctx.restore();
+
+  // Crisp vector outline
+  ctx.beginPath();
+  ctx.moveTo(EQ_V[0].x, EQ_V[0].y);
+  ctx.lineTo(EQ_V[1].x, EQ_V[1].y);
+  ctx.lineTo(EQ_V[2].x, EQ_V[2].y);
+  ctx.closePath();
+  ctx.strokeStyle = "rgba(15,23,42,0.55)";
+  ctx.lineWidth = 1.5;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  // On Map 3 (Efficiency), reinforce strictly Pareto-efficient edge(s) in exact darkest standard color
+  if (mapType === 2) {
+    const [dr, dg, db] = sampleLUT(lut, 1.0);
+    ctx.strokeStyle = `rgb(${dr},${dg},${db})`;
+    ctx.lineWidth = 4.0;
+    ctx.lineCap = "round";
+    for (const [la, lb] of paretoFrontierEdges(task.pts)) {
+      const ia = task.pts.findIndex(p => p.l === la);
+      const ib = task.pts.findIndex(p => p.l === lb);
+      ctx.beginPath();
+      ctx.moveTo(EQ_V[ia].x, EQ_V[ia].y);
+      ctx.lineTo(EQ_V[ib].x, EQ_V[ib].y);
+      ctx.stroke();
+    }
+  }
+
+  // Crisp Retina vertices & labels
+  const offsets = [[-4, 20], [4, 20], [0, -11]];
+  task.pts.forEach((p, idx) => {
+    const v = EQ_V[idx];
+    ctx.beginPath();
+    ctx.arc(v.x, v.y, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#0f172a";
+    ctx.fill();
+    ctx.font = "800 13.5px -apple-system, PingFang SC, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`项目 ${p.l}`, v.x + offsets[idx][0], v.y + offsets[idx][1]);
+  });
+
+  if (weights.reduce((a, b) => a + b, 0) === 100) {
+    const px = (weights[0]*EQ_V[0].x + weights[1]*EQ_V[1].x + weights[2]*EQ_V[2].x) / 100;
+    const py = (weights[0]*EQ_V[0].y + weights[1]*EQ_V[1].y + weights[2]*EQ_V[2].y) / 100;
+    drawMarker(ctx, px, py);
+  }
+}
+
+function proj3D(p) {
+  const cy = Math.cos(rotY), sy = Math.sin(rotY);
+  const cx = Math.cos(rotX), sx = Math.sin(rotX);
+  const x1 = p.x * cy + p.z * sy;
+  const z1 = -p.x * sy + p.z * cy;
+  const y2 = p.y * cx - z1 * sx;
+  const z2 = p.y * sx + z1 * cx;
+  const sc = 88 / (3.35 - z2 * 0.45);
+  return { x: LOG_W/2 + x1 * sc * 2.55, y: LOG_H/2 + 8 - y2 * sc * 2.55, z: z2 };
+}
+
+function draw4PMap(ctx, mapType, task) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, LOG_W, LOG_H);
+  const { pts } = get4PLattice(task);
+  const { lut } = effectiveColor(mapType);
+
+  const projected = pts.map(pt => {
+    const pr = proj3D({ x: pt.x3, y: pt.y3, z: pt.z3 });
+    const t = mapType === 0 ? pt.t1 : (mapType === 1 ? pt.t2 : pt.t3);
+    return { x: pr.x, y: pr.y, z: pr.z, t, onBoundary: pt.onBoundary };
+  });
+  projected.sort((a, b) => a.z - b.z);
+
+  for (const pt of projected) {
+    const [r, g, b] = sampleLUT(lut, pt.t);
+    const alpha = 0.14 + pt.t * 0.78;
+    const rad = pt.onBoundary ? (2.6 + pt.t * 2.1) : (2.1 + pt.t * 1.7);
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+    ctx.fill();
+  }
+
+  const pv = TET_V.map(v => proj3D(v));
+  const edges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  const effEdges = paretoFrontierEdges(task.pts);
+  const isEff = (i, j) => effEdges.some(([a, b]) =>
+    (task.pts[i].l===a && task.pts[j].l===b) || (task.pts[i].l===b && task.pts[j].l===a));
+  const [dr, dg, db] = sampleLUT(lut, 1.0);
+
+  for (const [i, j] of edges) {
+    ctx.beginPath();
+    ctx.moveTo(pv[i].x, pv[i].y);
+    ctx.lineTo(pv[j].x, pv[j].y);
+    if (mapType === 2 && isEff(i, j)) {
+      ctx.strokeStyle = `rgb(${dr},${dg},${db})`;
+      ctx.lineWidth = 4.0;
+      ctx.lineCap = "round";
+    } else {
+      ctx.strokeStyle = "rgba(15,23,42,0.38)";
+      ctx.lineWidth = 1.2;
+    }
+    ctx.stroke();
+  }
+
+  pv.forEach((v, i) => {
+    ctx.beginPath();
+    ctx.arc(v.x, v.y, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#0f172a";
+    ctx.fill();
+    const dx = v.x >= LOG_W/2 ? 15 : -15;
+    const dy = v.y <= LOG_H/2 ? -9 : 16;
+    ctx.font = "800 13.5px -apple-system, PingFang SC, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(task.pts[i].l, v.x + dx, v.y + dy);
+  });
+
+  if (weights.reduce((a, b) => a + b, 0) === 100) {
+    let x3 = 0, y3 = 0, z3 = 0;
+    for (let i = 0; i < 4; i++) {
+      const f = weights[i] / 100;
+      x3 += f * TET_V[i].x; y3 += f * TET_V[i].y; z3 += f * TET_V[i].z;
+    }
+    const pm = proj3D({ x: x3, y: y3, z: z3 });
+    drawMarker(ctx, pm.x, pm.y);
+  }
+}
+
+function renderMaps() {
+  const task = TASKS[currentIdx];
+  const n = task.pts.length;
+  CANVASES.forEach((canvas, idx) => {
+    canvas.classList.toggle("rotatable", n === 4);
+    const ctx = canvas.getContext("2d");
+    if (n === 2) draw2PMap(ctx, idx, task);
+    else if (n === 3) draw3PMap(ctx, idx, task);
+    else draw4PMap(ctx, idx, task);
+  });
+  document.getElementById("card-meta").textContent = `任务卡 ${task.card} · ${n} 个项目`;
+  document.getElementById("mode-tip").textContent = n === 4
+    ? "4 点正四面体：拖动任一图同步旋转 · 颜色深浅严格按“更优元素占比”线性变化"
+    : "三图同步联动 · 颜色深浅严格按“更优元素占比”线性变化";
+}
+
+function renderCardStrip() {
+  const strip = document.getElementById("card-strip");
+  strip.innerHTML = TASKS.map((t, i) => `
+    <button type="button" class="card-btn ${i===currentIdx?"active":""}" data-i="${i}">
+      ${t.card}（${t.pts.length}项）
+    </button>`).join("");
+  strip.querySelectorAll(".card-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      currentIdx = Number(b.dataset.i);
+      resetWeights();
+      renderAll();
+    });
+  });
 }
 
 function resetWeights() {
@@ -645,230 +1105,6 @@ function roundTo100(rawArr, step) {
   const out = new Array(rawArr.length).fill(0);
   for (const e of floors) out[e.i] = e.f * step;
   return out;
-}
-
-// ==================== 绘图 ====================
-function draw2PMap(ctx, mapType, task) {
-  ctx.clearRect(0, 0, CW, CH);
-  const xL = 36, xR = CW - 36, yM = CH / 2, barH = 34;
-  const stops = PALETTES[mapPalettes[mapType]].stops;
-  const grad = ctx.createLinearGradient(xL, 0, xR, 0);
-  for (let s = 0; s <= 12; s++) {
-    const t = s / 12;
-    const v1 = (1-t)*task.pts[0].x + t*task.pts[1].x;
-    const v2 = (1-t)*task.pts[0].y + t*task.pts[1].y;
-    const val = mapType === 0 ? shapePref(v1) : (mapType === 1 ? shapePref(v2) : 1.0);
-    grad.addColorStop(t, rgbStr(lerpRGB(stops, val)));
-  }
-  ctx.fillStyle = grad;
-  ctx.strokeStyle = "#64748b";
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.roundRect(xL, yM - barH/2, xR - xL, barH, 10);
-  ctx.fill(); ctx.stroke();
-
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "700 13px -apple-system, PingFang SC, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("项目 A", xL, yM + barH/2 + 22);
-  ctx.fillText("项目 B", xR, yM + barH/2 + 22);
-
-  if (weights.reduce((a, b) => a + b, 0) === 100) {
-    drawMarker(ctx, xL + (weights[1] / 100) * (xR - xL), yM);
-  }
-}
-
-function draw3PMap(ctx, mapType, task) {
-  ctx.clearRect(0, 0, CW, CH);
-  ctx.drawImage(get3PBitmap(task, mapType), 0, 0);
-
-  ctx.beginPath();
-  ctx.moveTo(EQ_V[0].x, EQ_V[0].y);
-  ctx.lineTo(EQ_V[1].x, EQ_V[1].y);
-  ctx.lineTo(EQ_V[2].x, EQ_V[2].y);
-  ctx.closePath();
-  ctx.strokeStyle = "rgba(15,23,42,0.5)";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Reinforce 100%-efficient edge(s) with darkest color of Map 3's chosen palette
-  if (mapType === 2) {
-    const stops = PALETTES[mapPalettes[2]].stops;
-    const dark = stops[stops.length - 1];
-    ctx.strokeStyle = rgbStr(dark);
-    ctx.lineWidth = 3.8;
-    ctx.lineCap = "round";
-    for (const [la, lb] of paretoFrontierEdges(task.pts)) {
-      const ia = task.pts.findIndex(p => p.l === la);
-      const ib = task.pts.findIndex(p => p.l === lb);
-      ctx.beginPath();
-      ctx.moveTo(EQ_V[ia].x, EQ_V[ia].y);
-      ctx.lineTo(EQ_V[ib].x, EQ_V[ib].y);
-      ctx.stroke();
-    }
-  }
-
-  const offsets = [[-4, 19], [4, 19], [0, -12]];
-  task.pts.forEach((p, idx) => {
-    const v = EQ_V[idx];
-    ctx.beginPath();
-    ctx.arc(v.x, v.y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#0f172a";
-    ctx.fill();
-    ctx.font = "800 13px -apple-system, PingFang SC, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(`项目 ${p.l}`, v.x + offsets[idx][0], v.y + offsets[idx][1]);
-  });
-
-  if (weights.reduce((a, b) => a + b, 0) === 100) {
-    const px = (weights[0]*EQ_V[0].x + weights[1]*EQ_V[1].x + weights[2]*EQ_V[2].x) / 100;
-    const py = (weights[0]*EQ_V[0].y + weights[1]*EQ_V[1].y + weights[2]*EQ_V[2].y) / 100;
-    drawMarker(ctx, px, py);
-  }
-}
-
-function proj3D(p) {
-  const cy = Math.cos(rotY), sy = Math.sin(rotY);
-  const cx = Math.cos(rotX), sx = Math.sin(rotX);
-  const x1 = p.x * cy + p.z * sy;
-  const z1 = -p.x * sy + p.z * cy;
-  const y2 = p.y * cx - z1 * sx;
-  const z2 = p.y * sx + z1 * cx;
-  const sc = 82 / (3.35 - z2 * 0.45);
-  return { x: CW/2 + x1 * sc * 2.55, y: CH/2 + 6 - y2 * sc * 2.55, z: z2 };
-}
-
-function draw4PMap(ctx, mapType, task) {
-  ctx.clearRect(0, 0, CW, CH);
-  const lattice = get4PLattice(task);
-  const stops = PALETTES[mapPalettes[mapType]].stops;
-  const projected = lattice.map(pt => {
-    const pr = proj3D({ x: pt.x3, y: pt.y3, z: pt.z3 });
-    const val = mapType === 0 ? shapePref(pt.v1)
-              : (mapType === 1 ? shapePref(pt.v2) : shapeEff(pt.dom));
-    return { x: pr.x, y: pr.y, z: pr.z, val, onBoundary: pt.onBoundary };
-  });
-  projected.sort((a, b) => a.z - b.z);
-
-  for (const pt of projected) {
-    const col = lerpRGB(stops, pt.val);
-    const alpha = 0.16 + Math.pow(pt.val, 1.25) * 0.78;
-    const r = pt.onBoundary ? (2.8 + pt.val * 2.3) : (2.2 + pt.val * 1.9);
-    ctx.beginPath();
-    ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
-    ctx.fillStyle = rgbStr(col, alpha);
-    ctx.fill();
-  }
-
-  const pv = TET_V.map(v => proj3D(v));
-  const edges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
-  const effEdges = paretoFrontierEdges(task.pts);
-  const isEff = (i, j) => effEdges.some(([a, b]) =>
-    (task.pts[i].l===a && task.pts[j].l===b) || (task.pts[i].l===b && task.pts[j].l===a));
-  const dark = stops[stops.length - 1];
-
-  for (const [i, j] of edges) {
-    ctx.beginPath();
-    ctx.moveTo(pv[i].x, pv[i].y);
-    ctx.lineTo(pv[j].x, pv[j].y);
-    if (mapType === 2 && isEff(i, j)) {
-      ctx.strokeStyle = rgbStr(dark);
-      ctx.lineWidth = 3.8;
-    } else {
-      ctx.strokeStyle = "rgba(15,23,42,0.35)";
-      ctx.lineWidth = 1.1;
-    }
-    ctx.stroke();
-  }
-
-  pv.forEach((v, i) => {
-    ctx.beginPath();
-    ctx.arc(v.x, v.y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#0f172a";
-    ctx.fill();
-    const dx = v.x >= CW/2 ? 14 : -14;
-    const dy = v.y <= CH/2 ? -9 : 15;
-    ctx.font = "800 13px -apple-system, PingFang SC, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(task.pts[i].l, v.x + dx, v.y + dy);
-  });
-
-  if (weights.reduce((a, b) => a + b, 0) === 100) {
-    let x3 = 0, y3 = 0, z3 = 0;
-    for (let i = 0; i < 4; i++) {
-      const f = weights[i] / 100;
-      x3 += f * TET_V[i].x; y3 += f * TET_V[i].y; z3 += f * TET_V[i].z;
-    }
-    const pm = proj3D({ x: x3, y: y3, z: z3 });
-    drawMarker(ctx, pm.x, pm.y);
-  }
-}
-
-function drawMarker(ctx, x, y) {
-  ctx.beginPath();
-  ctx.arc(x, y, 9.5, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(255,255,255,0.65)";
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(x, y, 5.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#dc2626";
-  ctx.fill();
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-}
-
-const CANVASES = [document.getElementById("c0"), document.getElementById("c1"), document.getElementById("c2")];
-
-function renderPalettePickers() {
-  for (let m = 0; m < 3; m++) {
-    const palKey = mapPalettes[m];
-    document.getElementById(`g${m}`).style.background = cssGrad(palKey);
-    document.getElementById(`t${m}`).style.color = PALETTES[palKey].titleCol;
-    const box = document.getElementById(`pal${m}`);
-    box.innerHTML = PAL_KEYS.map(k => `
-      <button type="button" class="pal-swatch ${k===palKey?"active":""}"
-        style="background:${cssGrad(k)}" title="${PALETTES[k].name}" data-m="${m}" data-k="${k}"></button>`).join("");
-    box.querySelectorAll(".pal-swatch").forEach(btn => {
-      btn.addEventListener("click", () => {
-        mapPalettes[Number(btn.dataset.m)] = btn.dataset.k;
-        try { localStorage.setItem(LS_PAL, JSON.stringify(mapPalettes)); } catch (_) {}
-        renderPalettePickers();
-        renderMaps();
-      });
-    });
-  }
-}
-
-function renderMaps() {
-  const task = TASKS[currentIdx];
-  const n = task.pts.length;
-  CANVASES.forEach((canvas, idx) => {
-    canvas.classList.toggle("rotatable", n === 4);
-    const ctx = canvas.getContext("2d");
-    if (n === 2) draw2PMap(ctx, idx, task);
-    else if (n === 3) draw3PMap(ctx, idx, task);
-    else draw4PMap(ctx, idx, task);
-  });
-  document.getElementById("card-meta").textContent = `任务卡 ${task.card} · ${n} 个项目`;
-  document.getElementById("mode-tip").textContent = n === 4
-    ? "4 点正四面体：拖动任一图同步旋转，下方滑块联动三图红点"
-    : "三图同步联动：点击或拖动任一图查看对应比例";
-}
-
-function renderCardStrip() {
-  const strip = document.getElementById("card-strip");
-  strip.innerHTML = TASKS.map((t, i) => `
-    <button type="button" class="card-btn ${i===currentIdx?"active":""}" data-i="${i}">
-      ${t.card}（${t.pts.length}项）
-    </button>`).join("");
-  strip.querySelectorAll(".card-btn").forEach(b => {
-    b.addEventListener("click", () => {
-      currentIdx = Number(b.dataset.i);
-      resetWeights();
-      renderAll();
-    });
-  });
 }
 
 function renderWeights() {
@@ -927,23 +1163,39 @@ function updateMeta() {
   const sumEl = document.getElementById("sum-val");
   sumEl.textContent = `${sum}%`;
   sumEl.className = sum === 100 ? "sum-ok" : "sum-bad";
-  const effEl = document.getElementById("eff-status");
+  const box = document.getElementById("stat-chips");
   if (sum !== 100) {
-    effEl.innerHTML = `<span class="eff-pill eff-no">请将比例调整至合计 100%</span>`;
+    box.innerHTML = `<span class="chip eff-no">请将比例调整至合计 100%</span>`;
     return;
   }
   const u1 = task.pts.reduce((s, p, i) => s + (weights[i]/100)*p.x, 0);
   const u2 = task.pts.reduce((s, p, i) => s + (weights[i]/100)*p.y, 0);
-  const hull = convexHull(task.pts);
-  const domFrac = task.pts.length === 2 ? 0 : dominatingAreaFraction2D(hull, polyArea(hull), u1, u2);
-  effEl.innerHTML = domFrac < 0.002
-    ? `<span class="eff-pill eff-yes">✓ 有效方案（无更优支配点）</span>`
-    : `<span class="eff-pill eff-no">非有效方案（约 ${(domFrac*100).toFixed(0)}% 区域更优）</span>`;
+  let b1 = 0, b2 = 0, dom = 0;
+  if (task.pts.length === 2) {
+    b1 = 1 - u1; b2 = 1 - u2; dom = 0;
+  } else if (task.pts.length === 3) {
+    const hull = convexHull(task.pts);
+    const m = exactMeasures2D(hull, polyArea(hull), u1, u2);
+    b1 = m.b1; b2 = m.b2; dom = m.dom;
+  } else {
+    const { pts } = get4PLattice(task);
+    let c1 = 0, c2 = 0, cd = 0;
+    for (const q of pts) {
+      if (q.v1 > u1 + 1e-6) c1++;
+      if (q.v2 > u2 + 1e-6) c2++;
+      if (q.v1 >= u1 - 1e-6 && q.v2 >= u2 - 1e-6 && (q.v1 + q.v2 > u1 + u2 + 1e-5)) cd++;
+    }
+    b1 = c1 / pts.length; b2 = c2 / pts.length; dom = cd / pts.length;
+  }
+  const effTag = dom < 0.002
+    ? `<span class="chip eff-yes">✓ 当前为有效方案</span>`
+    : `<span class="chip eff-no">存在对双方都更好的方案</span>`;
+  box.innerHTML = effTag;
 }
 
 function renderAll() {
   renderCardStrip();
-  renderPalettePickers();
+  renderColorControls();
   renderMaps();
   renderWeights();
 }
@@ -953,12 +1205,12 @@ function handleCanvasPick(canvas, e) {
   const task = TASKS[currentIdx];
   const n = task.pts.length;
   const rect = canvas.getBoundingClientRect();
-  const px = (e.clientX - rect.left) * (CW / rect.width);
-  const py = (e.clientY - rect.top) * (CH / rect.height);
+  const px = (e.clientX - rect.left) * (LOG_W / rect.width);
+  const py = (e.clientY - rect.top) * (LOG_H / rect.height);
   const step = document.getElementById("step5").checked ? 5 : 1;
 
   if (n === 2) {
-    const xL = 36, xR = CW - 36;
+    const xL = 38, xR = LOG_W - 38;
     const t = Math.max(0, Math.min(1, (px - xL) / (xR - xL)));
     weights = roundTo100([1 - t, t], step);
     renderMaps(); renderWeights();
@@ -971,9 +1223,9 @@ function handleCanvasPick(canvas, e) {
     w0 = Math.max(0, w0); w1 = Math.max(0, w1); w2 = Math.max(0, w2);
     const s = w0 + w1 + w2 || 1;
     w0 /= s; w1 /= s; w2 /= s;
-    if (w0 < 0.025) { w0 = 0; const t = w1+w2||1; w1/=t; w2/=t; }
-    if (w1 < 0.025) { w1 = 0; const t = w0+w2||1; w0/=t; w2/=t; }
-    if (w2 < 0.025) { w2 = 0; const t = w0+w1||1; w0/=t; w1/=t; }
+    if (w0 < 0.022) { w0 = 0; const t = w1+w2||1; w1/=t; w2/=t; }
+    if (w1 < 0.022) { w1 = 0; const t = w0+w2||1; w0/=t; w2/=t; }
+    if (w2 < 0.022) { w2 = 0; const t = w0+w1||1; w0/=t; w1/=t; }
     weights = roundTo100([w0, w1, w2], step);
     renderMaps(); renderWeights();
   }
@@ -1000,6 +1252,23 @@ CANVASES.forEach(canvas => {
   canvas.addEventListener("pointercancel", () => { active = false; });
 });
 
+[0, 1, 2].forEach(i => {
+  bindHueWheel(document.getElementById(`w${i}`), i);
+  document.getElementById(`grey${i}`).addEventListener("click", () => {
+    colorState.grey[i] = !colorState.grey[i];
+    saveColorState();
+    renderColorControls();
+    renderMaps();
+  });
+});
+
+document.getElementById("link-p12").addEventListener("change", e => {
+  colorState.linked = e.target.checked;
+  saveColorState();
+  renderColorControls();
+  renderMaps();
+});
+
 document.getElementById("step5").addEventListener("change", () => {
   const step = document.getElementById("step5").checked ? 5 : 1;
   const sum = weights.reduce((a, b) => a + b, 0) || 100;
@@ -1007,7 +1276,6 @@ document.getElementById("step5").addEventListener("change", () => {
   renderMaps(); renderWeights();
 });
 
-// Layout & Contrast toggles
 const gridEl = document.getElementById("maps-grid");
 const btnRow = document.getElementById("btn-row");
 const btnCol = document.getElementById("btn-col");
@@ -1019,15 +1287,13 @@ btnCol.addEventListener("click", () => {
   gridEl.className = "maps-grid force-col";
   btnCol.classList.add("active"); btnRow.classList.remove("active");
 });
-const btnCon = document.getElementById("btn-contrast");
-btnCon.addEventListener("click", () => {
-  strongContrast = !strongContrast;
-  btnCon.classList.toggle("active", strongContrast);
-  btnCon.textContent = strongContrast ? "强梯度" : "线性梯度";
-  renderMaps();
-});
 
-initState();
+const params = new URLSearchParams(location.search);
+if (params.get("card")) {
+  const idx = TASKS.findIndex(t => t.card.toLowerCase() === params.get("card").toLowerCase());
+  if (idx >= 0) currentIdx = idx;
+}
+loadColorState();
 resetWeights();
 renderAll();
 </script>
