@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>共同资产配置 · 三大系列离散版（竖排 / 二维矩阵）</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --border:#e2e8f0; --accent:#0f766e;
+  }
+  body {
+    margin:0; padding:12px 12px 32px 12px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:13.5px; line-height:1.45;
+  }
+  .wrap { max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .row-between { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+  .muted { color:var(--muted); font-size:12px; }
+
+  .series-row { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:6px; }
+  .slabel { font-size:11.5px; font-weight:800; padding:3px 7px; border-radius:6px; min-width:74px; text-align:center; }
+  .slabel.s1 { background:#eff6ff; color:#1d4ed8; }
+  .slabel.s2 { background:#fff7ed; color:#c2410c; }
+  .slabel.s3 { background:#f0fdfa; color:#0f766e; }
+  .tbtn {
+    padding:5px 10px; border-radius:8px; border:1.5px solid var(--border);
+    background:#fff; color:var(--ink); font-size:12px; font-weight:700; cursor:pointer;
+  }
+  .tbtn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  .seg-group { display:inline-flex; border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; }
+  .seg-btn { padding:5px 10px; font-size:12px; font-weight:700; border:none; border-right:1px solid #cbd5e1; background:#fff; color:var(--ink); cursor:pointer; }
+  .seg-btn:last-child { border-right:none; }
+  .seg-btn.active { background:var(--accent); color:#fff; }
+  .sbtn { padding:3px 8px; font-size:11.5px; font-weight:700; border-radius:6px; border:1px solid #cbd5e1; background:#fff; color:#334155; cursor:pointer; }
+  .chk { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; cursor:pointer; }
+
+  .disc-body { display:grid; grid-template-columns:minmax(0,1fr) 236px; gap:12px; align-items:stretch; }
+  @media (max-width:680px) { .disc-body { grid-template-columns:1fr; } }
+
+  /* Vertical Dual Ranking */
+  .m4-hdrs { display:grid; grid-template-columns:42% 16% 42%; margin-bottom:4px; align-items:center; }
+  .rank-hdr { font-size:12px; font-weight:800; text-align:center; padding:5px 4px; border-radius:7px; }
+  .rank-hdr.p1 { background:#eff6ff; color:#1d4ed8; }
+  .rank-hdr.p2 { background:#fff7ed; color:#c2410c; }
+  .rank-hdr.mid { font-size:11px; color:var(--muted); }
+  .rank-stage {
+    position:relative; height:384px; border:1px solid var(--border);
+    border-radius:10px; background:#fcfdff; overflow:hidden; user-select:none;
+  }
+  .rank-pane { position:absolute; top:0; bottom:0; width:42%; }
+  .rank-pane.p1 { left:0; border-right:1px dashed rgba(148,163,184,0.35); }
+  .rank-pane.p2 { right:0; border-left:1px dashed rgba(148,163,184,0.35); }
+  .rank-band, .rank-float-row {
+    position:absolute; left:0; right:0;
+    display:flex; flex-wrap:wrap; align-items:center; align-content:center; gap:2px 3px; padding:0 7px;
+  }
+  .rank-band { border-bottom:1px solid rgba(226,232,240,0.65); }
+  .rank-band.alt { background:rgba(241,245,249,0.58); }
+  .rank-float-row { transform:translateY(-50%); }
+  .rank-pane.p1 .rank-band, .rank-pane.p1 .rank-float-row { justify-content:flex-end; padding-left:20px; }
+  .rank-pane.p2 .rank-band, .rank-pane.p2 .rank-float-row { justify-content:flex-start; padding-right:20px; }
+  .band-tag { position:absolute; font-size:9.5px; font-family:monospace; color:#94a3b8; pointer-events:none; }
+  .rank-pane.p1 .band-tag { left:4px; }
+  .rank-pane.p2 .band-tag { right:4px; }
+  .row-guide { position:absolute; left:0; right:0; height:1px; background:rgba(226,232,240,0.5); pointer-events:none; }
+  #v-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4; }
+
+  /* 2D Discrete Ordinal Matrix (NO TRIANGLE!) */
+  .grid2d-wrap {
+    border:1px solid var(--border); border-radius:10px; padding:10px;
+    background:#fcfdff; display:flex; flex-direction:column; gap:6px;
+  }
+  .grid2d-main { display:grid; grid-template-columns:26px 1fr; gap:5px; align-items:stretch; }
+  .y-axis-lbl {
+    writing-mode:vertical-rl; transform:rotate(180deg);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:800; color:#c2410c; letter-spacing:1px;
+  }
+  .x-axis-lbl { text-align:center; font-size:12px; font-weight:800; color:#1d4ed8; padding-left:26px; }
+  .matrix-box {
+    position:relative; width:100%; height:366px;
+    border:1.5px solid #cbd5e1; border-radius:8px; background:#fff; overflow:hidden; display:grid;
+  }
+  .mcell {
+    border-right:1px solid rgba(226,232,240,0.75); border-bottom:1px solid rgba(226,232,240,0.75);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; align-content:center;
+    gap:2px; padding:1px; position:relative; transition:background .08s;
+  }
+  .mcell.hl-col { background:rgba(29,78,216,0.07); }
+  .mcell.hl-row { background:rgba(194,65,12,0.07); }
+  .mcell.hl-col.hl-row { background:rgba(15,118,110,0.12); }
+
+  .opt-tile {
+    position:relative; z-index:2; width:21px; height:21px; border-radius:5px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family:monospace; font-size:9.5px; font-weight:700; cursor:pointer; flex-shrink:0;
+    border:1.5px solid #cbd5e1; background:#eef2f6; color:#475569;
+  }
+  .opt-tile.compact { width:15px; height:15px; border-radius:4px; font-size:8.5px; }
+  .opt-tile.dotonly { width:12px; height:12px; border-radius:50%; font-size:0; }
+  .opt-tile.eff { background:#0f766e; border-color:#0d5f59; color:#fff; }
+  .opt-tile.hovered { transform:scale(1.22); z-index:6; border-color:#2563eb; box-shadow:0 0 0 2.5px rgba(37,99,235,0.3); }
+  .opt-tile.selected {
+    transform:scale(1.22); z-index:7; background:#dc2626 !important;
+    border-color:#991b1b !important; color:#fff !important; box-shadow:0 0 0 2.5px rgba(220,38,38,0.28);
+  }
+
+  /* Side Detail Panel */
+  .side-col { display:flex; flex-direction:column; gap:8px; height:412px; }
+  .side-detail {
+    border:1px solid var(--border); border-radius:10px; padding:10px 11px; background:#f8fafc; flex-shrink:0;
+  }
+  .side-badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:700; }
+  .side-badge.eff { background:#ccfbf1; color:#0f766e; }
+  .side-badge.dom { background:#e2e8f0; color:#475569; }
+  .bar-row { display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12px; }
+  .bar-lbl { width:24px; font-weight:800; }
+  .bar-track { flex:1; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+  .bar-fill { height:100%; background:#0f766e; border-radius:999px; }
+  .bar-val { width:36px; text-align:right; font-family:monospace; font-weight:700; }
+  .side-list-card {
+    border:1px solid var(--border); border-radius:10px; padding:7px 8px; background:#fff;
+    flex:1; min-height:0; display:flex; flex-direction:column; gap:5px;
+  }
+  .side-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:2px; }
+  .side-item {
+    display:flex; align-items:center; justify-content:space-between; gap:4px;
+    padding:4px 6px; border-radius:6px; font-size:11.5px; cursor:pointer;
+    border:1px solid transparent; font-family:monospace;
+  }
+  .side-item:hover, .side-item.hovered { background:#eff6ff; border-color:#93c5fd; }
+  .side-item.selected { background:#fef2f2; border-color:#dc2626; color:#991b1b; font-weight:700; }
+  .eff-dot { width:7px; height:7px; border-radius:50%; background:#0f766e; flex-shrink:0; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card row-between">
+    <div>
+      <b style="font-size:16px;">共同资产配置 · 离散版（三大系列）</b>
+      <span class="muted" style="margin-left:8px;">绿块 = 有效方案 · 红块 = 当前选中 · 点击任意方案查看比例</span>
+    </div>
+    <div class="row">
+      <a href="/exp3/" class="sbtn" style="text-decoration:none;color:#0f766e;border-color:#0f766e;">← 切换到连续版</a>
+    </div>
+  </div>
+
+  <!-- Series Task Selector -->
+  <div class="card">
+    <div class="series-row" id="row-s1"><span class="slabel s1">系列一</span></div>
+    <div class="series-row" id="row-s2"><span class="slabel s2">系列二</span></div>
+    <div class="series-row" id="row-s3"><span class="slabel s3">系列三</span></div>
+  </div>
+
+  <!-- View & Discretization Controls -->
+  <div class="card row-between">
+    <div class="row">
+      <div class="seg-group" id="orient-seg">
+        <button type="button" class="seg-btn active" data-o="2d">二维序数矩阵（横×纵）</button>
+        <button type="button" class="seg-btn" data-o="v">竖向双列排序</button>
+      </div>
+      <div class="seg-group" id="lay-seg">
+        <button type="button" class="seg-btn active" data-l="area">按面积分档</button>
+        <button type="button" class="seg-btn" data-l="notie">避开同序列</button>
+        <button type="button" class="seg-btn" data-l="tie">精确同组</button>
+      </div>
+    </div>
+    <div class="row">
+      <select id="dens-sel" style="font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid #cbd5e1;">
+        <option value="med" selected>适中 (21–24项)</option>
+        <option value="fine">较细 (36–45项)</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="chk-num" checked> 标号</label>
+      <label class="chk"><input type="checkbox" id="chk-eff"> 仅看有效</label>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="card">
+    <div class="disc-body">
+      <div>
+        <!-- 2D Discrete Ordinal Matrix -->
+        <div id="view-2d" class="grid2d-wrap">
+          <div class="grid2d-main">
+            <div class="y-axis-lbl">玩家 2 偏好（下差 → 上好）</div>
+            <div class="matrix-box" id="matrix-box"></div>
+          </div>
+          <div class="x-axis-lbl">玩家 1 偏好（左差 → 右好） ➔</div>
+        </div>
+
+        <!-- Vertical Dual Ranking -->
+        <div id="view-v" class="hidden">
+          <div class="m4-hdrs">
+            <div class="rank-hdr p1">玩家 1 偏好（上好 → 下差）</div>
+            <div class="rank-hdr mid">绿=有效 · 红=选中</div>
+            <div class="rank-hdr p2">玩家 2 偏好（上好 → 下差）</div>
+          </div>
+          <div class="rank-stage" id="v-stage">
+            <div class="rank-pane p1" id="v-p1"></div>
+            <div class="rank-pane p2" id="v-p2"></div>
+            <svg id="v-svg"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side Proportion & Sequence List -->
+      <aside class="side-col">
+        <div class="side-detail" id="side-det"></div>
+        <div class="side-list-card">
+          <div class="row-between"><b style="font-size:12px;">全部备选方案</b><span class="muted" id="list-cnt"></span></div>
+          <div class="side-list" id="side-list"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+const TASKS = [
+  { card:"S1-75",  series:"s1", label:"S1-75",  pts:[{l:"A",x:0,y:0.75},{l:"B",x:0,y:1.0},{l:"C",x:1.0,y:0}] },
+  { card:"S1-50",  series:"s1", label:"S1-50",  pts:[{l:"A",x:0,y:0.50},{l:"B",x:0,y:1.0},{l:"C",x:1.0,y:0}] },
+  { card:"S1-25",  series:"s1", label:"S1-25",  pts:[{l:"A",x:0,y:0.25},{l:"B",x:0,y:1.0},{l:"C",x:1.0,y:0}] },
+  { card:"S2-25",  series:"s2", label:"S2-25",  pts:[{l:"A",x:0,y:1.0},{l:"B",x:1.0,y:0},{l:"C",x:1.0,y:0.25}] },
+  { card:"S2-50",  series:"s2", label:"S2-50",  pts:[{l:"A",x:0,y:1.0},{l:"B",x:1.0,y:0},{l:"C",x:1.0,y:0.50}] },
+  { card:"S2-75",  series:"s2", label:"S2-75",  pts:[{l:"A",x:0,y:1.0},{l:"B",x:1.0,y:0},{l:"C",x:1.0,y:0.75}] },
+  { card:"S3-100", series:"s3", label:"S3-100", pts:[{l:"B",x:0,y:0},{l:"A",x:1.0,y:0},{l:"C",x:0,y:1.0}] },
+  { card:"S3-75",  series:"s3", label:"S3-75",  pts:[{l:"B",x:0,y:0},{l:"A",x:0.75,y:0},{l:"D",x:0.5,y:0.5},{l:"C",x:0,y:1.0}] },
+  { card:"S3-625", series:"s3", label:"S3-625", pts:[{l:"B",x:0,y:0},{l:"A",x:0.625,y:0},{l:"D",x:0.5,y:0.5},{l:"C",x:0,y:1.0}] },
+  { card:"S3-50",  series:"s3", label:"S3-50",  pts:[{l:"B",x:0,y:0},{l:"A",x:0.50,y:0},{l:"D",x:0.5,y:0.5},{l:"C",x:0,y:1.0}] },
+];
+
+function round100(raw){
+  const ex=raw.map((v,i)=>({i,val:v*100})), fl=ex.map(e=>({i:e.i,f:Math.floor(e.val),r:e.val-Math.floor(e.val)}));
+  let rem=100-fl.reduce((s,e)=>s+e.f,0); fl.sort((a,b)=>b.r-a.r);
+  for(let k=0;k<rem;k++) fl[k%fl.length].f++;
+  const out=new Array(raw.length).fill(0); fl.forEach(e=>out[e.i]=e.f); return out;
+}
+function hull(pts){
+  const s=[...pts].sort((a,b)=>a.x-b.x||a.y-b.y); if(s.length<=2) return s;
+  const x=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x), lo=[], hi=[];
+  for(const p of s){ while(lo.length>=2&&x(lo[lo.length-2],lo[lo.length-1],p)<=1e-10)lo.pop(); lo.push(p); }
+  for(let i=s.length-1;i>=0;i--){ const p=s[i]; while(hi.length>=2&&x(hi[hi.length-2],hi[hi.length-1],p)<=1e-10)hi.pop(); hi.push(p); }
+  lo.pop(); hi.pop(); return lo.concat(hi);
+}
+function pArea(p){ if(p.length<3) return 0; let a=0; for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length]; a+=p[i].x*q.y-q.x*p[i].y;} return Math.abs(a)*0.5; }
+function clipH(p,fn,inter){ if(!p.length) return []; const out=[]; for(let i=0;i<p.length;i++){ const A=p[i],B=p[(i+1)%p.length],iA=fn(A),iB=fn(B); if(iA&&iB)out.push(B); else if(iA&&!iB)out.push(inter(A,B)); else if(!iA&&iB){out.push(inter(A,B));out.push(B);} } return out; }
+const cXge=(p,x)=>clipH(p,q=>q.x>=x-1e-10,(A,B)=>({x,y:A.y+(B.y-A.y)*(x-A.x)/((B.x-A.x)||1e-12)}));
+const cYge=(p,y)=>clipH(p,q=>q.y>=y-1e-10,(A,B)=>({x:A.x+(B.x-A.x)*(y-A.y)/((B.y-A.y)||1e-12),y}));
+function meas2D(h,tot,u1,u2){
+  const px=cXge(h,u1), py=cYge(h,u2);
+  return { b1:Math.max(0,Math.min(1,pArea(px)/tot)), b2:Math.max(0,Math.min(1,pArea(py)/tot)) };
+}
+const l4Cache={};
+function get4PLattice(task){
+  if(l4Cache[task.card]) return l4Cache[task.card];
+  const N=14, pts=[], u1=task.pts.map(p=>p.x), u2=task.pts.map(p=>p.y);
+  for(let i=0;i<=N;i++) for(let j=0;j<=N-i;j++) for(let k=0;k<=N-i-j;k++){
+    const m=N-i-j-k, w=[i/N,j/N,k/N,m/N];
+    pts.push({ v1:w[0]*u1[0]+w[1]*u1[1]+w[2]*u1[2]+w[3]*u1[3], v2:w[0]*u2[0]+w[1]*u2[1]+w[2]*u2[2]+w[3]*u2[3] });
+  }
+  return (l4Cache[task.card]=pts);
+}
+function halton(i,b){ let f=1,r=0; while(i>0){ f/=b; r+=f*(i%b); i=Math.floor(i/b); } return r; }
+
+function generateItems(task, layout, density){
+  const n=task.pts.length, rawW=[];
+  if(layout==="notie"){
+    const cnt=density==="fine"?36:24;
+    if(n===3){
+      const g=1.324717957244746, a1=1/g, a2=1/(g*g);
+      for(let k=1;k<=cnt;k++){ let u=(0.5+k*a1)%1, v=(0.5+k*a2)%1; if(u+v>1){u=1-u;v=1-v;} rawW.push([u,v,1-u-v]); }
+    } else {
+      for(let k=1;k<=cnt;k++){ const c=[halton(k,2),halton(k,3),halton(k,5)].sort((a,b)=>a-b); rawW.push([c[0],c[1]-c[0],c[2]-c[1],1-c[2]]); }
+    }
+  } else {
+    const K=n===3?(density==="fine"?8:5):(density==="fine"?5:4);
+    function rec(idx,rem,cur){
+      if(idx===n-1){ cur.push(rem/K); rawW.push([...cur]); cur.pop(); return; }
+      for(let c=0;c<=rem;c++){ cur.push(c/K); rec(idx+1,rem-c,cur); cur.pop(); }
+    }
+    rec(0,K,[]);
+  }
+  const h3=n===3?hull(task.pts):null, tot3=n===3?pArea(h3):1, l4=n===4?get4PLattice(task):null;
+  const items=rawW.map((wf,id)=>{
+    const wPct=round100(wf);
+    const u1=task.pts.reduce((s,p,i)=>s+wf[i]*p.x,0), u2=task.pts.reduce((s,p,i)=>s+wf[i]*p.y,0);
+    let b1=1-u1, b2=1-u2;
+    if(n===3){ const m=meas2D(h3,tot3,u1,u2); b1=m.b1; b2=m.b2; }
+    else { let c1=0,c2=0; for(const q of l4){ if(q.v1>u1+1e-6)c1++; if(q.v2>u2+1e-6)c2++; } b1=c1/l4.length; b2=c2/l4.length; }
+    return { id, num:id+1, code:task.pts.map((p,i)=>`${p.l}${wPct[i]}`).join("·"), wPct, u1, u2, b1, b2, domDisc:0, eff:true };
+  });
+  for(let a=0;a<items.length;a++){
+    let dc=0; for(let b=0;b<items.length;b++){ if(items[b].u1>=items[a].u1-1e-7&&items[b].u2>=items[a].u2-1e-7&&items[b].u1+items[b].u2>items[a].u1+items[a].u2+1e-6) dc++; }
+    items[a].domDisc=dc; items[a].eff=(dc===0);
+  }
+  return items;
+}
+function sortGroup(arr,side){
+  return [...arr].sort((a,b)=>{
+    let cmp=side===0?(a.u2-b.u2):(b.u1-a.u1);
+    if(Math.abs(cmp)<1e-7) cmp=side===0?(b.domDisc-a.domDisc):(a.domDisc-b.domDisc);
+    return Math.abs(cmp)>1e-7?cmp:(a.id-b.id);
+  });
+}
+function relaxY(targets,minGap,lo,hi){
+  const n=targets.length; if(!n) return []; if(n===1) return [Math.max(lo,Math.min(hi,targets[0]))];
+  const gap=Math.min(minGap,(hi-lo)/(n-1)), y=targets.map(v=>Math.max(lo,Math.min(hi,v)));
+  for(let it=0;it<18;it++){
+    for(let i=1;i<n;i++) if(y[i]-y[i-1]<gap){ const m=(y[i]+y[i-1])/2; y[i-1]=m-gap/2; y[i]=m+gap/2; }
+    if(y[0]<lo){ const s=lo-y[0]; for(let i=0;i<n;i++) y[i]+=s; }
+    if(y[n-1]>hi){ const s=y[n-1]-hi; for(let i=0;i<n;i++) y[i]-=s; }
+    for(let i=0;i<n;i++) y[i]=Math.max(lo,Math.min(hi,y[i]));
+  }
+  return y;
+}
+function groupExact(items,side){
+  const sorted=[...items].sort((a,b)=>side===0?(b.u1-a.u1):(b.u2-a.u2)), gs=[];
+  for(const it of sorted){ const v=side===0?it.u1:it.u2, last=gs[gs.length-1]; if(last&&Math.abs(last.val-v)<1e-5) last.items.push(it); else gs.push({val:v,items:[it]}); }
+  let acc=0; for(const g of gs){ g.rank=acc+1; g.midArea=g.items.reduce((s,it)=>s+(side===0?it.b1:it.b2),0)/g.items.length; acc+=g.items.length; }
+  return gs;
+}
+
+let curIdx=0, orient="2d", layout="area", density="med", items=[], selId=0, hovId=null;
+
+function renderTasks(){
+  ["s1","s2","s3"].forEach(sr=>{
+    const row=document.getElementById("row-"+sr);
+    const lbl=row.querySelector(".slabel").outerHTML;
+    row.innerHTML = lbl + TASKS.map((t,i)=>t.series===sr?`<button type="button" class="tbtn ${i===curIdx?"active":""}" data-i="${i}">${t.label}</button>`:"").join("");
+  });
+  document.querySelectorAll(".tbtn").forEach(b=>b.onclick=()=>{ curIdx=Number(b.dataset.i); selId=0; hovId=null; build(); });
+}
+
+function bindTile(el){
+  const id=Number(el.dataset.id);
+  el.onmouseenter=()=>{ hovId=id; updateHighlight(); };
+  el.onmouseleave=()=>{ if(hovId===id){ hovId=null; updateHighlight(); } };
+  el.onclick=()=>{ selId=id; updateHighlight(); };
+}
+
+function build(){
+  renderTasks();
+  const task=TASKS[curIdx], showNum=document.getElementById("chk-num").checked, effOnly=document.getElementById("chk-eff").checked;
+  let all=generateItems(task, layout, density);
+  if(effOnly) all=all.filter(x=>x.eff);
+  items=all;
+  if(!items.some(x=>x.id===selId)) selId=(items.find(x=>x.eff)||items[0]).id;
+
+  document.getElementById("view-2d").classList.toggle("hidden", orient!=="2d");
+  document.getElementById("view-v").classList.toggle("hidden", orient!=="v");
+  document.getElementById("list-cnt").textContent=`共 ${items.length} 项`;
+
+  if(orient==="2d"){
+    const box=document.getElementById("matrix-box"), cellMap=new Map();
+    const put=(c,r,it)=>{ const k=`${c},${r}`; if(!cellMap.has(k)) cellMap.set(k,[]); cellMap.get(k).push(it); it._c=c; it._r=r; };
+    let C, R;
+    if(layout==="area"){
+      C=10; R=10;
+      items.forEach(it=>put(Math.min(9,Math.max(0,Math.floor((1-it.b1)*10-1e-9))), Math.min(9,Math.max(0,Math.floor(it.b2*10+1e-9))), it));
+    } else if(layout==="notie"){
+      const l1=[...items].sort((a,b)=>a.u1-b.u1), l2=[...items].sort((a,b)=>b.u2-a.u2), ci={}, ri={};
+      C=items.length; R=items.length; l1.forEach((it,i)=>ci[it.id]=i); l2.forEach((it,i)=>ri[it.id]=i);
+      items.forEach(it=>put(ci[it.id], ri[it.id], it));
+    } else {
+      const g1=groupExact(items,0).reverse(), g2=groupExact(items,1), ci={}, ri={};
+      C=g1.length; R=g2.length;
+      g1.forEach((g,c)=>g.items.forEach(it=>ci[it.id]=c)); g2.forEach((g,r)=>g.items.forEach(it=>ri[it.id]=r));
+      items.forEach(it=>put(ci[it.id], ri[it.id], it));
+    }
+    box.style.gridTemplateColumns=`repeat(${C},minmax(0,1fr))`;
+    box.style.gridTemplateRows=`repeat(${R},minmax(0,1fr))`;
+    const tiny=(C>14||R>14||items.length>30);
+    const tHTML=it=>`<div class="opt-tile ${it.eff?"eff":""} ${tiny?"compact":""} ${(!showNum||C>22)?"dotonly":""}" data-id="${it.id}">${(showNum&&C<=22)?it.num:""}</div>`;
+    let html="";
+    for(let r=0;r<R;r++) for(let c=0;c<C;c++) html+=`<div class="mcell" data-c="${c}" data-r="${r}">${(cellMap.get(`${c},${r}`)||[]).map(tHTML).join("")}</div>`;
+    box.innerHTML=html;
+    box.querySelectorAll(".opt-tile").forEach(bindTile);
+  } else {
+    const stageH=384, isC=items.length>26||layout==="notie";
+    const tHTML=it=>`<div class="opt-tile ${it.eff?"eff":""} ${isC?"compact":""} ${!showNum?"dotonly":""}" data-id="${it.id}">${showNum?it.num:""}</div>`;
+    const p1=document.getElementById("v-p1"), p2=document.getElementById("v-p2");
+    if(layout==="area"){
+      const M=10, bh=stageH/M, b1=Array.from({length:M},()=>[]), b2=Array.from({length:M},()=>[]);
+      items.forEach(it=>{ b1[Math.min(M-1,Math.floor(it.b1*M+1e-9))].push(it); b2[Math.min(M-1,Math.floor(it.b2*M+1e-9))].push(it); });
+      p1.innerHTML=b1.map((a,k)=>`<div class="rank-band ${k%2?"alt":""}" style="top:${k*bh}px;height:${bh}px;"><span class="band-tag">${k+1}</span>${sortGroup(a,0).map(tHTML).join("")}</div>`).join("");
+      p2.innerHTML=b2.map((a,k)=>`<div class="rank-band ${k%2?"alt":""}" style="top:${k*bh}px;height:${bh}px;">${sortGroup(a,1).map(tHTML).join("")}<span class="band-tag">${k+1}</span></div>`).join("");
+    } else if(layout==="notie"){
+      const l1=[...items].sort((a,b)=>b.u1-a.u1), l2=[...items].sort((a,b)=>b.u2-a.u2), pad=14, st=l1.length>1?(stageH-28)/(l1.length-1):0;
+      p1.innerHTML=l1.map((it,i)=>`<div class="row-guide" style="top:${pad+i*st}px;"></div><div class="rank-float-row" style="top:${pad+i*st}px;">${(i===0||i===l1.length-1||(i+1)%5===0)?`<span class="band-tag">${i+1}</span>`:""}${tHTML(it)}</div>`).join("");
+      p2.innerHTML=l2.map((it,i)=>`<div class="row-guide" style="top:${pad+i*st}px;"></div><div class="rank-float-row" style="top:${pad+i*st}px;">${tHTML(it)}${(i===0||i===l2.length-1||(i+1)%5===0)?`<span class="band-tag">${i+1}</span>`:""}</div>`).join("");
+    } else {
+      const g1=groupExact(items,0), g2=groupExact(items,1), pad=16, us=stageH-32;
+      const y1=relaxY(g1.map(g=>pad+g.midArea*us),isC?15:20,pad,stageH-pad), y2=relaxY(g2.map(g=>pad+g.midArea*us),isC?15:20,pad,stageH-pad);
+      p1.innerHTML=g1.map((g,i)=>`<div class="row-guide" style="top:${y1[i]}px;"></div><div class="rank-float-row" style="top:${y1[i]}px;"><span class="band-tag">#${g.rank}</span>${sortGroup(g.items,0).map(tHTML).join("")}</div>`).join("");
+      p2.innerHTML=g2.map((g,i)=>`<div class="row-guide" style="top:${y2[i]}px;"></div><div class="rank-float-row" style="top:${y2[i]}px;">${sortGroup(g.items,1).map(tHTML).join("")}<span class="band-tag">#${g.rank}</span></div>`).join("");
+    }
+    document.querySelectorAll("#v-stage .opt-tile").forEach(bindTile);
+  }
+
+  document.getElementById("side-list").innerHTML = items.map(it=>`
+    <div class="side-item" data-id="${it.id}">
+      <span><b>#${it.num}</b> ${it.code}</span>
+      ${it.eff?'<span class="eff-dot"></span>':''}
+    </div>`).join("");
+  document.querySelectorAll("#side-list .side-item").forEach(bindTile);
+  updateHighlight();
+  if(orient==="v") requestAnimationFrame(drawVSVG);
+}
+
+function drawVSVG(){
+  const stage=document.getElementById("v-stage"), svg=document.getElementById("v-svg"), sr=stage.getBoundingClientRect();
+  if(sr.width<10) return;
+  svg.setAttribute("viewBox",`0 0 ${sr.width} ${sr.height}`);
+  const p1={}, p2={};
+  document.querySelectorAll("#v-p1 .opt-tile").forEach(el=>{ const r=el.getBoundingClientRect(); p1[Number(el.dataset.id)]={x:r.right-sr.left,y:(r.top+r.bottom)/2-sr.top}; });
+  document.querySelectorAll("#v-p2 .opt-tile").forEach(el=>{ const r=el.getBoundingClientRect(); p2[Number(el.dataset.id)]={x:r.left-sr.left,y:(r.top+r.bottom)/2-sr.top}; });
+  const cv=(a,b)=>{ const dx=Math.max(22,(b.x-a.x)*0.44); return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${(a.x+dx).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x-dx).toFixed(1)} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`; };
+  let out="";
+  for(const it of items){ if(!it.eff||it.id===selId||it.id===hovId) continue; if(p1[it.id]&&p2[it.id]) out+=`<path d="${cv(p1[it.id],p2[it.id])}" fill="none" stroke="#0f766e" stroke-opacity="0.22" stroke-width="1.3"/>`; }
+  if(p1[selId]&&p2[selId]){ const d=cv(p1[selId],p2[selId]); out+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="5"/><path d="${d}" fill="none" stroke="#dc2626" stroke-width="2.6"/>`; }
+  if(hovId!==null&&hovId!==selId&&p1[hovId]&&p2[hovId]){ const d=cv(p1[hovId],p2[hovId]); out+=`<path d="${d}" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-dasharray="4 3"/>`; }
+  svg.innerHTML=out;
+}
+
+function updateHighlight(){
+  const task=TASKS[curIdx], actId=hovId!==null?hovId:selId, it=items.find(x=>x.id===actId)||items[0];
+  const isHov=hovId!==null&&hovId!==selId;
+  document.querySelectorAll(".opt-tile, .side-item").forEach(el=>{
+    const id=Number(el.dataset.id);
+    el.classList.toggle("selected", id===selId);
+    el.classList.toggle("hovered", id===hovId&&id!==selId);
+  });
+  if(orient==="2d"&&it){
+    document.querySelectorAll("#matrix-box .mcell").forEach(cell=>{
+      cell.classList.toggle("hl-col", Number(cell.dataset.c)===it._c);
+      cell.classList.toggle("hl-row", Number(cell.dataset.r)===it._r);
+    });
+  }
+  if(orient==="v") drawVSVG();
+  if(it){
+    document.getElementById("side-det").innerHTML=`
+      <div class="row-between" style="margin-bottom:4px;">
+        <b style="font-size:13px;color:${isHov?"#1d4ed8":"#991b1b"};">${isHov?"预览":"当前选中"} · 方案 #${it.num}</b>
+        <span class="side-badge ${it.eff?"eff":"dom"}">${it.eff?"有效方案":"可改进"}</span>
+      </div>
+      ${task.pts.map((p,i)=>`<div class="bar-row"><span class="bar-lbl">${p.l}</span><div class="bar-track"><div class="bar-fill" style="width:${it.wPct[i]}%;background:${isHov?"#2563eb":"#0f766e"};"></div></div><span class="bar-val">${it.wPct[i]}%</span></div>`).join("")}`;
+  }
+}
+
+document.querySelectorAll("#orient-seg .seg-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#orient-seg .seg-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+  orient=b.dataset.o; build();
+});
+document.querySelectorAll("#lay-seg .seg-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#lay-seg .seg-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+  layout=b.dataset.l; build();
+});
+document.getElementById("dens-sel").onchange=e=>{ density=e.target.value; build(); };
+["chk-num","chk-eff"].forEach(id=>document.getElementById(id).onchange=build);
+window.addEventListener("resize",()=>{ if(orient==="v") drawVSVG(); });
+
+build();
+</script>
+</body>
+</html>

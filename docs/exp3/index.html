@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>共同资产配置 · 三大系列连续版（纯色 / 等高线）</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --border:#e2e8f0; --accent:#0f766e;
+  }
+  body {
+    margin:0; padding:12px 12px 32px 12px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:13.5px; line-height:1.45;
+  }
+  .wrap { max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .row-between { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+  .muted { color:var(--muted); font-size:12px; }
+
+  .series-row { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:6px; }
+  .slabel { font-size:11.5px; font-weight:800; padding:3px 7px; border-radius:6px; min-width:74px; text-align:center; }
+  .slabel.s1 { background:#eff6ff; color:#1d4ed8; }
+  .slabel.s2 { background:#fff7ed; color:#c2410c; }
+  .slabel.s3 { background:#f0fdfa; color:#0f766e; }
+  .tbtn {
+    padding:5px 10px; border-radius:8px; border:1.5px solid var(--border);
+    background:#fff; color:var(--ink); font-size:12px; font-weight:700; cursor:pointer;
+  }
+  .tbtn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  .seg-group { display:inline-flex; border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; }
+  .seg-btn { padding:5px 10px; font-size:12px; font-weight:700; border:none; border-right:1px solid #cbd5e1; background:#fff; color:var(--ink); cursor:pointer; }
+  .seg-btn:last-child { border-right:none; }
+  .seg-btn.active { background:var(--accent); color:#fff; }
+  .sbtn { padding:3px 8px; font-size:11.5px; font-weight:700; border-radius:6px; border:1px solid #cbd5e1; background:#fff; color:#334155; cursor:pointer; }
+  .sbtn.active { background:#1e293b; color:#fff; border-color:#1e293b; }
+  .wcan { width:34px; height:34px; display:block; cursor:crosshair; touch-action:none; }
+  .chk { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; cursor:pointer; }
+
+  .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  @media (max-width:680px) { .grid3 { grid-template-columns:1fr; } }
+  .mcard {
+    background:#fff; border:1px solid var(--border); border-radius:12px; padding:8px 9px;
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .mhead { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  .mtitle { font-size:13px; font-weight:800; margin:0; }
+  .cbar { display:flex; align-items:center; gap:4px; font-size:11px; color:var(--muted); }
+  .grad { width:44px; height:8px; border-radius:999px; border:1px solid rgba(15,23,42,0.16); display:inline-block; }
+  canvas.mcan {
+    width:100%; height:auto; display:block; background:#fff;
+    border:1px solid var(--border); border-radius:9px; touch-action:none; cursor:crosshair;
+  }
+  canvas.mcan.rotatable { cursor:grab; }
+
+  .wgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-top:8px; }
+  .wbox {
+    border:1.5px solid var(--border); border-radius:10px; padding:8px 10px; background:#f8fafc;
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .wbox.nz { border-color:var(--accent); background:#f0fdfa; }
+  .wbox input[type=range] { width:100%; accent-color:var(--accent); margin:0; }
+  .wbox input[type=number] {
+    width:62px; padding:3px 6px; text-align:center; font-size:14px; font-weight:800;
+    border:1.5px solid #cbd5e1; border-radius:7px; background:#fff;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card row-between">
+    <div>
+      <b style="font-size:16px;">共同资产配置 · 连续版（三大系列）</b>
+      <span class="muted" style="margin-left:8px;">图一、图二颜色越深表示越偏好；图三颜色越深表示越有效</span>
+    </div>
+    <div class="row">
+      <a href="/exp4/" class="sbtn" style="text-decoration:none;color:#0f766e;border-color:#0f766e;">切换到离散版（无三角）→</a>
+    </div>
+  </div>
+
+  <!-- Series Task Selector -->
+  <div class="card">
+    <div class="series-row" id="row-s1"><span class="slabel s1">系列一</span></div>
+    <div class="series-row" id="row-s2"><span class="slabel s2">系列二</span></div>
+    <div class="series-row" id="row-s3"><span class="slabel s3">系列三</span></div>
+  </div>
+
+  <!-- Display & Color Controls -->
+  <div class="card row-between">
+    <div class="row">
+      <div class="seg-group" id="style-seg">
+        <button type="button" class="seg-btn active" data-st="heat">纯色热力</button>
+        <button type="button" class="seg-btn" data-st="contour">等高线版</button>
+      </div>
+      <label class="chk" id="fill-wrap" style="display:none;"><input type="checkbox" id="c-fill" checked> 阶梯色带</label>
+      <select id="c-lv" style="display:none;font-size:12px;padding:3px 6px;border-radius:6px;border:1px solid #cbd5e1;">
+        <option value="10" selected>10 档</option>
+        <option value="5">5 档</option>
+      </select>
+    </div>
+    <div class="row">
+      <canvas id="w0" class="wcan"></canvas>
+      <label class="chk"><input type="checkbox" id="link12" checked> 玩家 1 & 2 同色</label>
+      <canvas id="w1" class="wcan" style="display:none;"></canvas>
+      <canvas id="w2" class="wcan"></canvas>
+      <button type="button" class="sbtn" id="g-all">黑白灰</button>
+    </div>
+  </div>
+
+  <!-- Three Synchronized Maps -->
+  <div class="grid3">
+    <section class="mcard">
+      <div class="mhead"><h3 class="mtitle" id="t0">图一：玩家 1</h3><span class="cbar">最差<i class="grad" id="g0"></i>最好</span></div>
+      <canvas id="c0" class="mcan"></canvas>
+    </section>
+    <section class="mcard">
+      <div class="mhead"><h3 class="mtitle" id="t1">图二：玩家 2</h3><span class="cbar">最差<i class="grad" id="g1"></i>最好</span></div>
+      <canvas id="c1" class="mcan"></canvas>
+    </section>
+    <section class="mcard">
+      <div class="mhead"><h3 class="mtitle" id="t2">图三：有效性</h3><span class="cbar">最低<i class="grad" id="g2"></i>有效</span></div>
+      <canvas id="c2" class="mcan"></canvas>
+    </section>
+  </div>
+
+  <!-- Project Proportions Only -->
+  <div class="card">
+    <div class="row-between">
+      <b style="font-size:14px;" id="cur-title">当前方案分配比例</b>
+      <span class="muted" id="cur-hint">点击或拖动图内任意位置调整比例（总和 100%）</span>
+    </div>
+    <div class="wgrid" id="wgrid"></div>
+  </div>
+</div>
+
+<script>
+const TASKS = [
+  { card:"S1-75",  series:"s1", label:"S1-75",  pts:[{l:"A",x:0,y:0.75},{l:"B",x:0,y:1.0},{l:"C",x:1.0,y:0}] },
+  { card:"S1-50",  series:"s1", label:"S1-50",  pts:[{l:"A",x:0,y:0.50},{l:"B",x:0,y:1.0},{l:"C",x:1.0,y:0}] },
+  { card:"S1-25",  series:"s1", label:"S1-25",  pts:[{l:"A",x:0,y:0.25},{l:"B",x:0,y:1.0},{l:"C",x:1.0,y:0}] },
+  { card:"S2-25",  series:"s2", label:"S2-25",  pts:[{l:"A",x:0,y:1.0},{l:"B",x:1.0,y:0},{l:"C",x:1.0,y:0.25}] },
+  { card:"S2-50",  series:"s2", label:"S2-50",  pts:[{l:"A",x:0,y:1.0},{l:"B",x:1.0,y:0},{l:"C",x:1.0,y:0.50}] },
+  { card:"S2-75",  series:"s2", label:"S2-75",  pts:[{l:"A",x:0,y:1.0},{l:"B",x:1.0,y:0},{l:"C",x:1.0,y:0.75}] },
+  { card:"S3-100", series:"s3", label:"S3-100", pts:[{l:"B",x:0,y:0},{l:"A",x:1.0,y:0},{l:"C",x:0,y:1.0}] },
+  { card:"S3-75",  series:"s3", label:"S3-75",  pts:[{l:"B",x:0,y:0},{l:"A",x:0.75,y:0},{l:"D",x:0.5,y:0.5},{l:"C",x:0,y:1.0}] },
+  { card:"S3-625", series:"s3", label:"S3-625", pts:[{l:"B",x:0,y:0},{l:"A",x:0.625,y:0},{l:"D",x:0.5,y:0.5},{l:"C",x:0,y:1.0}] },
+  { card:"S3-50",  series:"s3", label:"S3-50",  pts:[{l:"B",x:0,y:0},{l:"A",x:0.50,y:0},{l:"D",x:0.5,y:0.5},{l:"C",x:0,y:1.0}] },
+];
+
+const DPR=Math.min(Math.max(window.devicePixelRatio||2,2),3);
+const L_LIGHT=0.98, L_DARK=0.24;
+function lin2srgb(c){ c=Math.max(0,Math.min(1,c)); return c<=0.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-0.055; }
+function oklch2lin(L,C,h){
+  const a=C*Math.cos(h), b=C*Math.sin(h);
+  const l_=L+0.3963377774*a+0.2158037573*b, m_=L-0.1055613458*a-0.0638541728*b, s_=L-0.0894841775*a-1.2914855480*b;
+  const l=l_*l_*l_, m=m_*m_*m_, s=s_*s_*s_;
+  return [+4.0767416621*l-3.3077115913*m+0.2309699292*s, -1.2684380046*l+2.6097574011*m-0.3413193965*s, -0.0041960863*l-0.7034186147*m+1.7076147010*s];
+}
+function maxChroma(L,h){ let lo=0,hi=0.36; for(let k=0;k<12;k++){ const mid=(lo+hi)/2, [r,g,b]=oklch2lin(L,mid,h); if(r>=-1e-4&&r<=1+1e-4&&g>=-1e-4&&g<=1+1e-4&&b>=-1e-4&&b<=1+1e-4) lo=mid; else hi=mid; } return lo; }
+const lutCache={};
+function getLUT(hue,grey){
+  const k=grey?"grey":`h${Math.round(hue)%360}`; if(lutCache[k]) return lutCache[k];
+  const lut=new Uint8ClampedArray(768), h=hue*Math.PI/180;
+  for(let i=0;i<256;i++){
+    const t=i/255, L=L_LIGHT+(L_DARK-L_LIGHT)*t, C=grey?0:Math.min(0.145*Math.sin(Math.PI*Math.pow(t,0.78)),maxChroma(L,h)*0.9);
+    const [r,g,b]=oklch2lin(L,C,h); lut[i*3]=Math.round(lin2srgb(r)*255); lut[i*3+1]=Math.round(lin2srgb(g)*255); lut[i*3+2]=Math.round(lin2srgb(b)*255);
+  }
+  return (lutCache[k]=lut);
+}
+function samp(lut,t){ const i=Math.max(0,Math.min(255,Math.round(t*255)))*3; return [lut[i],lut[i+1],lut[i+2]]; }
+function lutGrad(lut){ const st=[]; for(let k=0;k<=10;k++){ const [r,g,b]=samp(lut,k/10); st.push(`rgb(${r},${g},${b}) ${k*10}%`); } return `linear-gradient(90deg,${st.join(",")})`; }
+
+function round100(raw){
+  const ex=raw.map((v,i)=>({i,val:v*100})), fl=ex.map(e=>({i:e.i,f:Math.floor(e.val),r:e.val-Math.floor(e.val)}));
+  let rem=100-fl.reduce((s,e)=>s+e.f,0); fl.sort((a,b)=>b.r-a.r);
+  for(let k=0;k<rem;k++) fl[k%fl.length].f++;
+  const out=new Array(raw.length).fill(0); fl.forEach(e=>out[e.i]=e.f); return out;
+}
+function hull(pts){
+  const s=[...pts].sort((a,b)=>a.x-b.x||a.y-b.y); if(s.length<=2) return s;
+  const x=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x), lo=[], hi=[];
+  for(const p of s){ while(lo.length>=2&&x(lo[lo.length-2],lo[lo.length-1],p)<=1e-10)lo.pop(); lo.push(p); }
+  for(let i=s.length-1;i>=0;i--){ const p=s[i]; while(hi.length>=2&&x(hi[hi.length-2],hi[hi.length-1],p)<=1e-10)hi.pop(); hi.push(p); }
+  lo.pop(); hi.pop(); return lo.concat(hi);
+}
+function pArea(p){ if(p.length<3) return 0; let a=0; for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length]; a+=p[i].x*q.y-q.x*p[i].y;} return Math.abs(a)*0.5; }
+function clipH(p,fn,inter){ if(!p.length) return []; const out=[]; for(let i=0;i<p.length;i++){ const A=p[i],B=p[(i+1)%p.length],iA=fn(A),iB=fn(B); if(iA&&iB)out.push(B); else if(iA&&!iB)out.push(inter(A,B)); else if(!iA&&iB){out.push(inter(A,B));out.push(B);} } return out; }
+const cXge=(p,x)=>clipH(p,q=>q.x>=x-1e-10,(A,B)=>({x,y:A.y+(B.y-A.y)*(x-A.x)/((B.x-A.x)||1e-12)}));
+const cYge=(p,y)=>clipH(p,q=>q.y>=y-1e-10,(A,B)=>({x:A.x+(B.x-A.x)*(y-A.y)/((B.y-A.y)||1e-12),y}));
+function meas2D(h,tot,u1,u2){
+  const px=cXge(h,u1), py=cYge(h,u2), pxy=px.length?cYge(px,u2):[];
+  return { b1:Math.max(0,Math.min(1,pArea(px)/tot)), b2:Math.max(0,Math.min(1,pArea(py)/tot)), dom:Math.max(0,Math.min(1,pArea(pxy)/tot)) };
+}
+
+const LOG_W=290, LOG_H=258, EQ_V=[{x:32,y:222},{x:258,y:222},{x:145,y:26}];
+const FW=LOG_W*2, FH=LOG_H*2, EQ_F=EQ_V.map(v=>({x:v.x*2,y:v.y*2}));
+const TET_V=[{x:1,y:-0.65,z:-0.58},{x:-1,y:-0.65,z:-0.58},{x:0,y:-0.65,z:1.15},{x:0,y:1.18,z:0}];
+const f3Cache={}, bmpCache={}, msqCache={}, l4Cache={};
+
+function get4PLattice(task){
+  if(l4Cache[task.card]) return l4Cache[task.card];
+  const N=14, pts=[], u1=task.pts.map(p=>p.x), u2=task.pts.map(p=>p.y);
+  for(let i=0;i<=N;i++) for(let j=0;j<=N-i;j++) for(let k=0;k<=N-i-j;k++){
+    const m=N-i-j-k, w=[i/N,j/N,k/N,m/N];
+    pts.push({
+      x3:w[0]*TET_V[0].x+w[1]*TET_V[1].x+w[2]*TET_V[2].x+w[3]*TET_V[3].x,
+      y3:w[0]*TET_V[0].y+w[1]*TET_V[1].y+w[2]*TET_V[2].y+w[3]*TET_V[3].y,
+      z3:w[0]*TET_V[0].z+w[1]*TET_V[1].z+w[2]*TET_V[2].z+w[3]*TET_V[3].z,
+      v1:w[0]*u1[0]+w[1]*u1[1]+w[2]*u1[2]+w[3]*u1[3],
+      v2:w[0]*u2[0]+w[1]*u2[1]+w[2]*u2[2]+w[3]*u2[3],
+      onB:(i===0||j===0||k===0||m===0), t1:0,t2:0,t3:1
+    });
+  }
+  const T=pts.length, domR=new Float32Array(T); let mx=0;
+  for(let a=0;a<T;a++){
+    let b1=0,b2=0,dm=0; const pa=pts[a];
+    for(let b=0;b<T;b++){ const pb=pts[b]; if(pb.v1>pa.v1+1e-6)b1++; if(pb.v2>pa.v2+1e-6)b2++; if(pb.v1>=pa.v1-1e-6&&pb.v2>=pa.v2-1e-6&&pb.v1+pb.v2>pa.v1+pa.v2+1e-5)dm++; }
+    pa.t1=1-b1/T; pa.t2=1-b2/T; domR[a]=dm/T; if(domR[a]>mx) mx=domR[a];
+  }
+  for(let a=0;a<T;a++) pts[a].t3=mx>1e-6?Math.max(0,Math.min(1,1-domR[a]/mx)):1;
+  return (l4Cache[task.card]=pts);
+}
+
+function get3PField(task){
+  if(f3Cache[task.card]) return f3Cache[task.card];
+  const h=hull(task.pts), tot=pArea(h), u1=task.pts.map(p=>p.x), u2=task.pts.map(p=>p.y);
+  const [A,B,C]=EQ_F, det=(B.y-C.y)*(A.x-C.x)+(C.x-B.x)*(A.y-C.y);
+  const x0=Math.max(0,Math.floor(Math.min(A.x,B.x,C.x)-3)), x1=Math.min(FW-1,Math.ceil(Math.max(A.x,B.x,C.x)+3));
+  const y0=Math.max(0,Math.floor(Math.min(A.y,B.y,C.y)-3)), y1=Math.min(FH-1,Math.ceil(Math.max(A.y,B.y,C.y)+3));
+  const n=FW*FH, mask=new Uint8Array(n), t1=new Float32Array(n), t2=new Float32Array(n), domR=new Float32Array(n); let maxDom=0;
+  for(let py=y0;py<=y1;py++) for(let px=x0;px<=x1;px++){
+    const w0=((B.y-C.y)*(px-C.x)+(C.x-B.x)*(py-C.y))/det, w1=((C.y-A.y)*(px-C.x)+(A.x-C.x)*(py-C.y))/det, w2=1-w0-w1;
+    if(w0>=-0.025&&w1>=-0.025&&w2>=-0.025){
+      const c0=Math.max(0,w0),c1=Math.max(0,w1),c2=Math.max(0,w2),s=c0+c1+c2||1, p0=c0/s,p1=c1/s,p2=c2/s;
+      const m=meas2D(h,tot,p0*u1[0]+p1*u1[1]+p2*u1[2],p0*u2[0]+p1*u2[1]+p2*u2[2]);
+      const idx=py*FW+px; mask[idx]=1; t1[idx]=1-m.b1; t2[idx]=1-m.b2; domR[idx]=m.dom;
+      if(w0>=0&&w1>=0&&w2>=0&&m.dom>maxDom) maxDom=m.dom;
+    }
+  }
+  const t3=new Float32Array(n);
+  for(let i=0;i<n;i++) if(mask[i]) t3[i]=maxDom>1e-6?Math.max(0,Math.min(1,1-domR[i]/maxDom)):1;
+  return (f3Cache[task.card]={mask,t1,t2,t3,maxDom});
+}
+
+function get3PBitmap(task,mType,lut,colKey,quant){
+  const ck=`${task.card}_${mType}_${colKey}_q${quant}`; if(bmpCache[ck]) return bmpCache[ck];
+  const f=get3PField(task), arr=mType===0?f.t1:(mType===1?f.t2:f.t3);
+  const off=document.createElement("canvas"); off.width=FW; off.height=FH;
+  const octx=off.getContext("2d"), img=octx.createImageData(FW,FH), d=img.data;
+  for(let i=0,p=0;i<f.mask.length;i++,p+=4) if(f.mask[i]){
+    let v=arr[i]; if(quant>0) v=(Math.min(quant-1,Math.floor(v*quant))+0.5)/quant;
+    const [r,g,b]=samp(lut,v); d[p]=r; d[p+1]=g; d[p+2]=b; d[p+3]=255;
+  }
+  octx.putImageData(img,0,0); return (bmpCache[ck]=off);
+}
+
+function get3PContours(task,mType,nLv){
+  const ck=`${task.card}_${mType}_L${nLv}`; if(msqCache[ck]) return msqCache[ck];
+  const f=get3PField(task), maxDom=f.maxDom, h=hull(task.pts), tot=pArea(h), u1=task.pts.map(p=>p.x), u2=task.pts.map(p=>p.y);
+  const [A,B,C]=EQ_V, det=(B.y-C.y)*(A.x-C.x)+(C.x-B.x)*(A.y-C.y), G=110;
+  const x0=Math.min(A.x,B.x,C.x)-2, x1=Math.max(A.x,B.x,C.x)+2, y0=Math.min(A.y,B.y,C.y)-2, y1=Math.max(A.y,B.y,C.y)+2;
+  const vals=new Float32Array((G+1)*(G+1)), ins=new Uint8Array((G+1)*(G+1));
+  for(let gy=0;gy<=G;gy++){
+    const py=y0+(gy/G)*(y1-y0);
+    for(let gx=0;gx<=G;gx++){
+      const px=x0+(gx/G)*(x1-x0);
+      const w0=((B.y-C.y)*(px-C.x)+(C.x-B.x)*(py-C.y))/det, w1=((C.y-A.y)*(px-C.x)+(A.x-C.x)*(py-C.y))/det, w2=1-w0-w1;
+      const idx=gy*(G+1)+gx; ins[idx]=(w0>=-0.03&&w1>=-0.03&&w2>=-0.03)?1:0;
+      const c0=Math.max(0,w0),c1=Math.max(0,w1),c2=Math.max(0,w2),s=c0+c1+c2||1, p0=c0/s,p1=c1/s,p2=c2/s;
+      const m=meas2D(h,tot,p0*u1[0]+p1*u1[1]+p2*u1[2],p0*u2[0]+p1*u2[1]+p2*u2[2]);
+      vals[idx]=mType===0?(1-m.b1):(mType===1?(1-m.b2):(maxDom>1e-6?1-m.dom/maxDom:1));
+    }
+  }
+  const res=[];
+  for(let k=1;k<nLv;k++){
+    const lv=k/nLv, segs=[];
+    for(let gy=0;gy<G;gy++){
+      const py0=y0+(gy/G)*(y1-y0), py1=y0+((gy+1)/G)*(y1-y0);
+      for(let gx=0;gx<G;gx++){
+        const i00=gy*(G+1)+gx, i10=i00+1, i01=i00+(G+1), i11=i01+1;
+        if(!(ins[i00]||ins[i10]||ins[i01]||ins[i11])) continue;
+        const px0=x0+(gx/G)*(x1-x0), px1=x0+((gx+1)/G)*(x1-x0);
+        const pts=[];
+        const ip=(xa,ya,va,xb,yb,vb)=>{ if((va-lv)*(vb-lv)<=0&&Math.abs(va-vb)>1e-9){ const t=(lv-va)/(vb-va); if(t>=0&&t<=1) pts.push([xa+t*(xb-xa),ya+t*(yb-ya)]); } };
+        ip(px0,py0,vals[i00],px1,py0,vals[i10]); ip(px1,py0,vals[i10],px1,py1,vals[i11]);
+        ip(px1,py1,vals[i11],px0,py1,vals[i01]); ip(px0,py1,vals[i01],px0,py0,vals[i00]);
+        if(pts.length>=2) segs.push([pts[0][0],pts[0][1],pts[1][0],pts[1][1]]);
+        if(pts.length===4) segs.push([pts[2][0],pts[2][1],pts[3][0],pts[3][1]]);
+      }
+    }
+    res.push({lv,segs});
+  }
+  return (msqCache[ck]=res);
+}
+
+let curIdx=0, weights=[34,33,33], style="heat", rotY=0.52, rotX=0.34;
+let cState={linked:true, hues:[255,38,152], grey:[false,false,false]};
+const CVS=[0,1,2].map(i=>{ const c=document.getElementById(`c${i}`); c.width=LOG_W*DPR; c.height=LOG_H*DPR; return c; });
+function effCol(m){ const s=(m===1&&cState.linked)?0:m; return { lut:getLUT(cState.hues[s],cState.grey[s]), key:cState.grey[s]?"grey":`h${Math.round(cState.hues[s])%360}` }; }
+function defW(n){ const b=Math.floor(100/n), a=new Array(n).fill(b); a[0]+=100-b*n; return a; }
+
+function drawWheel(cv,idx){
+  const sz=34; cv.width=sz*DPR; cv.height=sz*DPR; const ctx=cv.getContext("2d"); ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,sz,sz);
+  for(let d=0;d<360;d+=3){ const [r,g,b]=samp(getLUT(d,false),0.55); ctx.beginPath(); ctx.arc(17,17,15.5,(d-1.8)*Math.PI/180,(d+1.8)*Math.PI/180); ctx.arc(17,17,8.8,(d+1.8)*Math.PI/180,(d-1.8)*Math.PI/180,true); ctx.closePath(); ctx.fillStyle=`rgb(${r},${g},${b})`; ctx.fill(); }
+  const [cr,cg,cb]=samp(getLUT(cState.hues[idx],cState.grey[idx]),0.72); ctx.beginPath(); ctx.arc(17,17,7,0,Math.PI*2); ctx.fillStyle=`rgb(${cr},${cg},${cb})`; ctx.fill();
+}
+
+function renderTasks(){
+  ["s1","s2","s3"].forEach(sr=>{
+    const row=document.getElementById("row-"+sr);
+    const lbl=row.querySelector(".slabel").outerHTML;
+    row.innerHTML = lbl + TASKS.map((t,i)=>t.series===sr?`<button type="button" class="tbtn ${i===curIdx?"active":""}" data-i="${i}">${t.label}</button>`:"").join("");
+  });
+  document.querySelectorAll(".tbtn").forEach(b=>b.onclick=()=>{
+    curIdx=Number(b.dataset.i); weights=defW(TASKS[curIdx].pts.length); renderAll();
+  });
+}
+
+function renderMaps(){
+  const task=TASKS[curIdx], isC=style==="contour", fill=document.getElementById("c-fill").checked, nLv=Number(document.getElementById("c-lv").value);
+  document.getElementById("fill-wrap").style.display=isC?"inline-flex":"none";
+  document.getElementById("c-lv").style.display=isC?"inline-block":"none";
+  document.getElementById("w1").style.display=cState.linked?"none":"block";
+  document.getElementById("cur-title").textContent=`当前任务：${task.card}`;
+  document.getElementById("cur-hint").textContent=task.pts.length===4?"拖拽可旋转四面体，在下方调整比例（总和 100%）":"点击或拖动图内任意位置调整比例（总和 100%）";
+
+  [0,1,2].forEach(i=>{
+    drawWheel(document.getElementById(`w${i}`), i);
+    const {lut,key}=effCol(i);
+    document.getElementById(`g${i}`).style.background=lutGrad(lut);
+    const [r,g,b]=samp(lut,0.9); document.getElementById(`t${i}`).style.color=`rgb(${r},${g},${b})`;
+    const cv=CVS[i], ctx=cv.getContext("2d"); cv.classList.toggle("rotatable",task.pts.length===4);
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,LOG_W,LOG_H);
+    if(task.pts.length===3){
+      const [A,B,C]=EQ_V;
+      ctx.save(); ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.clip();
+      if(isC&&!fill){ ctx.fillStyle="#fff"; ctx.fillRect(0,0,LOG_W,LOG_H); }
+      else { ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high"; ctx.drawImage(get3PBitmap(task,i,lut,key,isC?nLv:0),0,0,LOG_W,LOG_H); }
+      if(isC){
+        for(const grp of get3PContours(task,i,nLv)){
+          const [r2,g2,b2]=samp(lut,Math.min(1,grp.lv*0.92+0.12));
+          ctx.strokeStyle=fill?"rgba(15,23,42,0.42)":`rgb(${r2},${g2},${b2})`; ctx.lineWidth=fill?1.05:1.75;
+          ctx.beginPath(); for(const s of grp.segs){ ctx.moveTo(s[0],s[1]); ctx.lineTo(s[2],s[3]); } ctx.stroke();
+        }
+      }
+      ctx.restore();
+      ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.strokeStyle="#334155"; ctx.lineWidth=1.6; ctx.stroke();
+      ctx.fillStyle="#0f172a"; ctx.font="800 13.5px sans-serif"; ctx.textAlign="center";
+      ctx.fillText(task.pts[0].l,A.x-14,A.y+8); ctx.fillText(task.pts[1].l,B.x+14,B.y+8); ctx.fillText(task.pts[2].l,C.x,C.y-9);
+      const f=weights.map(w=>w/100), mx=f[0]*A.x+f[1]*B.x+f[2]*C.x, my=f[0]*A.y+f[1]*B.y+f[2]*C.y;
+      ctx.beginPath(); ctx.arc(mx,my,8.5,0,Math.PI*2); ctx.fillStyle="rgba(255,255,255,0.82)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(mx,my,5.2,0,Math.PI*2); ctx.fillStyle="#dc2626"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1.8; ctx.stroke();
+    } else {
+      const pts=get4PLattice(task), cY=Math.cos(rotY),sY=Math.sin(rotY),cX=Math.cos(rotX),sX=Math.sin(rotX),sc=78;
+      const proj=v=>{ const x1=v.x*cY-v.z*sY,z1=v.x*sY+v.z*cY,y2=v.y*cX-z1*sX,z2=v.y*sX+z1*cX; return {x:LOG_W/2+x1*sc,y:LOG_H/2-y2*sc+10,z:z2}; };
+      const pr=pts.map(p=>({p,q:proj({x:p.x3,y:p.y3,z:p.z3})})).sort((a,b)=>a.q.z-b.q.z);
+      for(const it of pr){
+        let v=i===0?it.p.t1:(i===1?it.p.t2:it.p.t3); if(isC) v=(Math.min(nLv-1,Math.floor(v*nLv))+0.5)/nLv;
+        const [rr,gg,bb]=samp(lut,v); ctx.fillStyle=`rgba(${rr},${gg},${bb},${it.p.onB?0.9:0.34})`;
+        ctx.beginPath(); ctx.arc(it.q.x,it.q.y,it.p.onB?5.6:4.2,0,Math.PI*2); ctx.fill();
+      }
+      const pv=TET_V.map(proj); ctx.strokeStyle="rgba(15,23,42,0.58)"; ctx.lineWidth=1.3;
+      [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(pv[a].x,pv[a].y); ctx.lineTo(pv[b].x,pv[b].y); ctx.stroke(); });
+      pv.forEach((v,k)=>{ ctx.font="800 13px sans-serif"; ctx.fillStyle="#0f172a"; ctx.textAlign="center"; ctx.fillText(task.pts[k].l,v.x+(v.x>=LOG_W/2?13:-13),v.y+(v.y<=LOG_H/2?-8:14)); });
+      let x3=0,y3=0,z3=0; for(let k=0;k<4;k++){ const f=weights[k]/100; x3+=f*TET_V[k].x; y3+=f*TET_V[k].y; z3+=f*TET_V[k].z; }
+      const pm=proj({x:x3,y:y3,z:z3}); ctx.beginPath(); ctx.arc(pm.x,pm.y,5.2,0,Math.PI*2); ctx.fillStyle="#dc2626"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1.8; ctx.stroke();
+    }
+  });
+}
+
+function renderWeights(){
+  const t=TASKS[curIdx];
+  document.getElementById("wgrid").innerHTML = t.pts.map((p,i)=>`
+    <div class="wbox ${weights[i]>0?"nz":""}">
+      <div class="row-between"><b>项目 ${p.l}</b><input type="number" min="0" max="100" value="${weights[i]}" data-ni="${i}"></div>
+      <input type="range" min="0" max="100" value="${weights[i]}" data-i="${i}">
+    </div>`).join("");
+  const setOne=(idx,nv)=>{
+    nv=Math.max(0,Math.min(100,Math.round(nv||0)));
+    const rem=100-nv, os=weights.reduce((s,w,j)=>j===idx?s:s+w,0);
+    const raw=weights.map((w,j)=>j===idx?nv/100:(os>0?(w/os)*(rem/100):(rem/100)/(weights.length-1)));
+    weights=round100(raw); weights[idx]=nv; const d=100-weights.reduce((a,b)=>a+b,0);
+    if(d!==0){ const j=weights.findIndex((w,k)=>k!==idx&&w+d>=0); if(j>=0) weights[j]+=d; }
+    renderMaps(); renderWeights();
+  };
+  document.querySelectorAll("#wgrid input[type=range]").forEach(inp=>inp.oninput=()=>setOne(Number(inp.dataset.i),Number(inp.value)));
+  document.querySelectorAll("#wgrid input[type=number]").forEach(inp=>inp.onchange=()=>setOne(Number(inp.dataset.ni),Number(inp.value)));
+}
+
+function renderAll(){ renderTasks(); renderMaps(); renderWeights(); }
+
+document.querySelectorAll("#style-seg .seg-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#style-seg .seg-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+  style=b.dataset.st; renderMaps();
+});
+["c-fill","c-lv"].forEach(id=>document.getElementById(id).onchange=renderMaps);
+document.getElementById("link12").onchange=e=>{ cState.linked=e.target.checked; renderMaps(); };
+document.getElementById("g-all").onclick=()=>{ const nv=!cState.grey[0]; cState.grey=[nv,nv,nv]; document.getElementById("g-all").classList.toggle("active",nv); renderMaps(); };
+[0,1,2].forEach(i=>{
+  const cv=document.getElementById(`w${i}`); let d=false;
+  const pk=e=>{ const r=cv.getBoundingClientRect(); let deg=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI; if(deg<0)deg+=360; cState.hues[i]=Math.round(deg); cState.grey[i]=false; renderMaps(); };
+  cv.onpointerdown=e=>{d=true;cv.setPointerCapture(e.pointerId);pk(e);}; cv.onpointermove=e=>{if(d)pk(e);}; cv.onpointerup=()=>d=false;
+});
+CVS.forEach(cv=>{
+  let act=false,lx=0,ly=0;
+  const pick=e=>{
+    const t=TASKS[curIdx], r=cv.getBoundingClientRect(), px=(e.clientX-r.left)*(LOG_W/r.width), py=(e.clientY-r.top)*(LOG_H/r.height);
+    if(t.pts.length===3){
+      const [A,B,C]=EQ_V, det=(B.y-C.y)*(A.x-C.x)+(C.x-B.x)*(A.y-C.y);
+      let w0=((B.y-C.y)*(px-C.x)+(C.x-B.x)*(py-C.y))/det, w1=((C.y-A.y)*(px-C.x)+(A.x-C.x)*(py-C.y))/det, w2=1-w0-w1;
+      w0=Math.max(0,w0); w1=Math.max(0,w1); w2=Math.max(0,w2); const s=w0+w1+w2||1;
+      weights=round100([w0/s,w1/s,w2/s]); renderMaps(); renderWeights();
+    }
+  };
+  cv.onpointerdown=e=>{act=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);if(TASKS[curIdx].pts.length===3)pick(e);};
+  cv.onpointermove=e=>{if(!act)return;if(TASKS[curIdx].pts.length===3)pick(e);else{rotY+=(e.clientX-lx)*0.012;rotX+=(e.clientY-ly)*0.012;lx=e.clientX;ly=e.clientY;renderMaps();}};
+  cv.onpointerup=()=>act=false;
+});
+
+renderAll();
+</script>
+</body>
+</html>
