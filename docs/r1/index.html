@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>第一回 · 共同决策实验</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#0f766e; }
+  body {
+    margin:0; padding:10px 10px 30px 10px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:14px; line-height:1.45;
+  }
+  .wrap { max-width:740px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:11px 13px; }
+  .row-between { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .muted { color:var(--muted); font-size:12px; }
+  .gstrip { display:flex; flex-wrap:wrap; gap:6px; }
+  .gbtn {
+    padding:6px 11px; border-radius:8px; border:1.5px solid var(--border);
+    background:#fff; color:var(--ink); font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .gbtn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  canvas.stage {
+    width:100%; height:auto; display:block; background:#fff;
+    border:1.5px solid #cbd5e1; border-radius:11px; touch-action:none; cursor:crosshair;
+  }
+  .code-box {
+    background:#f0fdfa; border:1.5px solid #5eead4; border-radius:11px;
+    padding:11px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .code-big {
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:26px; font-weight:900; letter-spacing:2px; color:#b91c1c;
+  }
+  .wgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; margin-top:8px; }
+  .wbox {
+    border:1.5px solid var(--border); border-radius:10px; padding:8px 10px; background:#f8fafc;
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .wbox.nz { border-color:var(--accent); background:#f0fdfa; }
+  .wbox input[type=range] { width:100%; accent-color:var(--accent); margin:0; }
+  .wbox input[type=number] {
+    width:58px; padding:3px 5px; text-align:center; font-size:14px; font-weight:800;
+    border:1.5px solid #cbd5e1; border-radius:7px; background:#fff;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card row-between">
+    <b style="font-size:16px;">第一回（共 10 题）</b>
+    <span class="muted">本页仅用于查看，请将最终商定比例登记在纸质记录表上</span>
+  </div>
+  <div class="card"><div class="gstrip" id="gstrip"></div></div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:8px;">
+      <b id="stage-title" style="font-size:15px;">Game 1</b>
+      <span class="muted">点击或拖动图形内任意位置查看对应项目比例</span>
+    </div>
+    <canvas id="stage-cv" class="stage"></canvas>
+  </div>
+  <div class="card">
+    <div class="row-between">
+      <b style="font-size:14px;">当前方案比例（请抄写到纸质记录表）</b>
+      <span class="muted" id="r1-summary" style="font-weight:700;color:#0f172a;"></span>
+    </div>
+    <div class="wgrid" id="wgrid"></div>
+  </div>
+</div>
+<script>
+const GAMES = [{"name": "Game 1", "T": {"a1": 0.58, "a2": 0.25, "c1": 0.34, "c2": 0.67}, "pts": [{"l": "B", "x": 0.0, "y": 0.0}, {"l": "A", "x": 1.0, "y": 0.0}, {"l": "C", "x": 0.0, "y": 1.0}]}, {"name": "Game 2", "T": {"a1": 0.78, "a2": 0.78, "c1": 0.11, "c2": 0.11}, "pts": [{"l": "A", "x": 0.0, "y": 1.0}, {"l": "B", "x": 1.0, "y": 0.0}, {"l": "C", "x": 1.0, "y": 0.5}]}, {"name": "Game 3", "T": {"a1": 0.56, "a2": 0.26, "c1": 0.36, "c2": 0.66}, "pts": [{"l": "A", "x": 0.0, "y": 1.0}, {"l": "B", "x": 1.0, "y": 0.0}, {"l": "C", "x": 1.0, "y": 0.25}]}, {"name": "Game 4", "T": {"a1": 0.78, "a2": 0.78, "c1": 0.11, "c2": 0.11}, "pts": [{"l": "B", "x": 0.0, "y": 0.0}, {"l": "A", "x": 0.75, "y": 0.0}, {"l": "D", "x": 0.5, "y": 0.5}, {"l": "C", "x": 0.0, "y": 1.0}]}, {"name": "Game 5", "T": {"a1": 0.54, "a2": 0.26, "c1": 0.08, "c2": 0.66}, "pts": [{"l": "B", "x": 0.0, "y": 0.0}, {"l": "A", "x": 0.625, "y": 0.0}, {"l": "D", "x": 0.5, "y": 0.5}, {"l": "C", "x": 0.0, "y": 1.0}]}, {"name": "Game 6", "T": {"a1": 0.78, "a2": 0.78, "c1": 0.11, "c2": 0.11}, "pts": [{"l": "A", "x": 0.0, "y": 1.0}, {"l": "B", "x": 1.0, "y": 0.0}, {"l": "C", "x": 1.0, "y": 0.75}]}, {"name": "Game 7", "T": {"a1": 0.27, "a2": 0.62, "c1": 0.08, "c2": 0.3}, "pts": [{"l": "A", "x": 0.0, "y": 1.0}, {"l": "B", "x": 1.0, "y": 0.0}, {"l": "C", "x": 1.0, "y": 0.5}]}, {"name": "Game 8", "T": {"a1": 0.48, "a2": 0.29, "c1": 0.44, "c2": 0.1}, "pts": [{"l": "B", "x": 0.0, "y": 0.0}, {"l": "A", "x": 0.5, "y": 0.0}, {"l": "D", "x": 0.5, "y": 0.5}, {"l": "C", "x": 0.0, "y": 1.0}]}, {"name": "Game 9", "T": {"a1": 0.5, "a2": 0.27, "c1": 0.44, "c2": 0.08}, "pts": [{"l": "A", "x": 0.0, "y": 1.0}, {"l": "B", "x": 1.0, "y": 0.0}, {"l": "C", "x": 1.0, "y": 0.75}]}, {"name": "Game 10", "T": {"a1": 0.26, "a2": 0.6, "c1": 0.65, "c2": 0.32}, "pts": [{"l": "B", "x": 0.0, "y": 0.0}, {"l": "A", "x": 0.75, "y": 0.0}, {"l": "D", "x": 0.5, "y": 0.5}, {"l": "C", "x": 0.0, "y": 1.0}]}];
+const DPR = Math.min(Math.max(window.devicePixelRatio || 2, 2), 3);
+const cv = document.getElementById("stage-cv"), CW = 440, CH = 420;
+cv.width = CW * DPR; cv.height = CH * DPR;
+let cur = 0, weights = [];
+
+function round100(raw){
+  const ex=raw.map((v,i)=>({i,val:v*100})), fl=ex.map(e=>({i:e.i,f:Math.floor(e.val),r:e.val-Math.floor(e.val)}));
+  let rem=100-fl.reduce((s,e)=>s+e.f,0); fl.sort((a,b)=>b.r-a.r);
+  for(let k=0;k<rem;k++) fl[k%fl.length].f++;
+  const out=new Array(raw.length).fill(0); fl.forEach(e=>out[e.i]=e.f); return out;
+}
+function hull(pts){
+  const s=[...pts].sort((a,b)=>a.x-b.x||a.y-b.y); if(s.length<=2) return s;
+  const x=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x), lo=[], hi=[];
+  for(const p of s){ while(lo.length>=2&&x(lo[lo.length-2],lo[lo.length-1],p)<=1e-10)lo.pop(); lo.push(p); }
+  for(let i=s.length-1;i>=0;i--){ const p=s[i]; while(hi.length>=2&&x(hi[hi.length-2],hi[hi.length-1],p)<=1e-10)hi.pop(); hi.push(p); }
+  lo.pop(); hi.pop(); return lo.concat(hi);
+}
+function normBounds(pts){
+  const minX=Math.min(...pts.map(p=>p.x)), maxX=Math.max(...pts.map(p=>p.x));
+  const minY=Math.min(...pts.map(p=>p.y)), maxY=Math.max(...pts.map(p=>p.y));
+  return { minX, maxX, minY, maxY, rx:(maxX-minX)||1, ry:(maxY-minY)||1 };
+}
+function defW(n){ const b=Math.floor(100/n), a=new Array(n).fill(b); a[0]+=100-b*n; return a; }
+
+function renderStrip(){
+  document.getElementById("gstrip").innerHTML = GAMES.map((g,i)=>`<button type="button" class="gbtn ${i===cur?"active":""}" data-i="${i}">${g.name}</button>`).join("");
+  document.querySelectorAll(".gbtn").forEach(b=>b.onclick=()=>{ cur=Number(b.dataset.i); weights=defW(GAMES[cur].pts.length); renderAll(); });
+}
+function drawStage(){
+  const ctx=cv.getContext("2d"); ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,CW,CH);
+  const g=GAMES[cur], T=g.T, nb=normBounds(g.pts);
+  document.getElementById("stage-title").textContent = `第一回 · ${g.name}`;
+  const pad=40, sz=Math.min(CW,CH)-pad*2, ox=(CW-sz)/2, oy=(CH-sz)/2-6;
+  const fx=u=>ox+u*sz, fy=v=>oy+(1-v)*sz;
+  const tx=x=>fx(T.c1+((x-nb.minX)/nb.rx)*T.a1), ty=y=>fy(T.c2+((y-nb.minY)/nb.ry)*T.a2);
+
+  ctx.fillStyle="#fafcff"; ctx.fillRect(ox,oy,sz,sz);
+  ctx.strokeStyle="#cbd5e1"; ctx.lineWidth=1.2; ctx.strokeRect(ox,oy,sz,sz);
+
+  ctx.strokeStyle="#1d4ed8"; ctx.lineWidth=2.2;
+  ctx.beginPath(); ctx.moveTo(ox,oy+sz+18); ctx.lineTo(ox+sz-6,oy+sz+18); ctx.stroke();
+  ctx.fillStyle="#1d4ed8"; ctx.beginPath(); ctx.moveTo(ox+sz,oy+sz+18); ctx.lineTo(ox+sz-9,oy+sz+14); ctx.lineTo(ox+sz-9,oy+sz+22); ctx.fill();
+  ctx.font="700 12px sans-serif"; ctx.textAlign="center"; ctx.fillText("玩家 1 更好", ox+sz/2, oy+sz+34);
+
+  ctx.strokeStyle="#c2410c"; ctx.lineWidth=2.2;
+  ctx.beginPath(); ctx.moveTo(ox-18,oy+sz); ctx.lineTo(ox-18,oy+6); ctx.stroke();
+  ctx.fillStyle="#c2410c"; ctx.beginPath(); ctx.moveTo(ox-18,oy); ctx.lineTo(ox-22,oy+9); ctx.lineTo(ox-14,oy+9); ctx.fill();
+  ctx.save(); ctx.translate(ox-31,oy+sz/2); ctx.rotate(-Math.PI/2); ctx.fillText("玩家 2 更好",0,0); ctx.restore();
+
+  const h=hull(g.pts);
+  ctx.beginPath(); ctx.moveTo(tx(h[0].x),ty(h[0].y)); for(let i=1;i<h.length;i++) ctx.lineTo(tx(h[i].x),ty(h[i].y)); ctx.closePath();
+  ctx.fillStyle="rgba(15,118,110,0.11)"; ctx.fill(); ctx.strokeStyle="#334155"; ctx.lineWidth=2; ctx.stroke();
+
+  g.pts.forEach(p=>{
+    const px=tx(p.x), py=ty(p.y); ctx.beginPath(); ctx.arc(px,py,4.2,0,Math.PI*2); ctx.fillStyle="#0f172a"; ctx.fill();
+    ctx.font="800 13px sans-serif"; ctx.textAlign="center";
+    ctx.fillText(p.l, px+(p.x<=nb.minX+0.01?-13:13), py+(p.y<=nb.minY+0.01?15:-8));
+  });
+  const u1=g.pts.reduce((s,p,i)=>s+(weights[i]/100)*p.x,0), u2=g.pts.reduce((s,p,i)=>s+(weights[i]/100)*p.y,0);
+  const mx=tx(u1), my=ty(u2);
+  ctx.beginPath(); ctx.arc(mx,my,9,0,Math.PI*2); ctx.fillStyle="rgba(220,38,38,0.2)"; ctx.fill();
+  ctx.beginPath(); ctx.arc(mx,my,5.4,0,Math.PI*2); ctx.fillStyle="#dc2626"; ctx.fill();
+  ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.stroke();
+  cv._m = { ox, oy, sz, T, nb, pts: g.pts };
+}
+function renderWeights(){
+  const g=GAMES[cur];
+  document.getElementById("r1-summary").textContent = g.pts.map((p,i)=>`${p.l} ${weights[i]}%`).join(" · ");
+  document.getElementById("wgrid").innerHTML = g.pts.map((p,i)=>`
+    <div class="wbox ${weights[i]>0?"nz":""}">
+      <div class="row-between"><b>项目 ${p.l}</b><input type="number" min="0" max="100" value="${weights[i]}" data-ni="${i}"></div>
+      <input type="range" min="0" max="100" value="${weights[i]}" data-i="${i}">
+    </div>`).join("");
+  const setOne=(idx,nv)=>{
+    nv=Math.max(0,Math.min(100,Math.round(nv||0)));
+    const rem=100-nv, os=weights.reduce((s,w,j)=>j===idx?s:s+w,0);
+    const raw=weights.map((w,j)=>j===idx?nv/100:(os>0?(w/os)*(rem/100):(rem/100)/(weights.length-1)));
+    weights=round100(raw); weights[idx]=nv; const d=100-weights.reduce((a,b)=>a+b,0);
+    if(d!==0){ const j=weights.findIndex((w,k)=>k!==idx&&w+d>=0); if(j>=0) weights[j]+=d; }
+    drawStage(); renderWeights();
+  };
+  document.querySelectorAll("#wgrid input[type=range]").forEach(inp=>inp.oninput=()=>setOne(Number(inp.dataset.i),Number(inp.value)));
+  document.querySelectorAll("#wgrid input[type=number]").forEach(inp=>inp.onchange=()=>setOne(Number(inp.dataset.ni),Number(inp.value)));
+}
+function pick(e){
+  const m=cv._m; if(!m) return;
+  const r=cv.getBoundingClientRect(), px=(e.clientX-r.left)*(CW/r.width), py=(e.clientY-r.top)*(CH/r.height);
+  const u=(px-m.ox)/m.sz, v=1-(py-m.oy)/m.sz;
+  const ux=m.nb.minX+((u-m.T.c1)/m.T.a1)*m.nb.rx, uy=m.nb.minY+((v-m.T.c2)/m.T.a2)*m.nb.ry;
+  const pts=m.pts;
+  if(pts.length===3){
+    const [A,B,C]=pts, det=(B.y-C.y)*(A.x-C.x)+(C.x-B.x)*(A.y-C.y);
+    let w0=((B.y-C.y)*(ux-C.x)+(C.x-B.x)*(uy-C.y))/det, w1=((C.y-A.y)*(ux-C.x)+(A.x-C.x)*(uy-C.y))/det, w2=1-w0-w1;
+    w0=Math.max(0,w0); w1=Math.max(0,w1); w2=Math.max(0,w2); const s=w0+w1+w2||1; weights=round100([w0/s,w1/s,w2/s]);
+  } else {
+    let bestW=[25,25,25,25], bd=1e9;
+    for(let a=0;a<=20;a++) for(let b=0;b<=20-a;b++) for(let c=0;c<=20-a-b;c++){
+      const d=20-a-b-c, x=(a*pts[0].x+b*pts[1].x+c*pts[2].x+d*pts[3].x)/20, y=(a*pts[0].y+b*pts[1].y+c*pts[2].y+d*pts[3].y)/20;
+      const dist=(x-ux)*(x-ux)+(y-uy)*(y-uy); if(dist<bd){ bd=dist; bestW=[a*5,b*5,c*5,d*5]; }
+    }
+    weights=bestW;
+  }
+  drawStage(); renderWeights();
+}
+let drag=false;
+cv.onpointerdown=e=>{ drag=true; cv.setPointerCapture(e.pointerId); pick(e); };
+cv.onpointermove=e=>{ if(drag) pick(e); };
+cv.onpointerup=()=>drag=false;
+function renderAll(){ renderStrip(); drawStage(); renderWeights(); }
+weights=defW(GAMES[0].pts.length); renderAll();
+</script>
+</body>
+</html>
